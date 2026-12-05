@@ -1,6 +1,8 @@
 import "../styles/relief.css";
+import { Provider } from "react-redux";
+import store from "@/redux/store";
 import { CartProvider } from "@/components/relief/CartContext";
 
 export default function App({ Component, pageProps }) {
-  return <CartProvider><Component {...pageProps} /></CartProvider>;
+  return <Provider store={store}><CartProvider><Component {...pageProps} /></CartProvider></Provider>;
 }

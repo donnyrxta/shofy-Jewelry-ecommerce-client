@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { useSelector } from "react-redux";
-import useCartInfo from "@/hooks/use-cart-info";
+import { useCart } from "./CartContext";
 
 export default function ReliefHeader() {
-  const { quantity } = useCartInfo();
-  const { cart_products = [] } = useSelector((state) => state.cart);
+  const { quantity } = useCart();
   return (
     <>
       <div className="zmi-announcement">HAND-FINISHED RELIEF MAPS · PRINTED TO ORDER IN ZIMBABWE</div>
