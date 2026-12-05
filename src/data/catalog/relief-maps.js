@@ -127,7 +127,7 @@ export const reliefMaps = [
     images: [],
     renderCaption: "Image shown will be a sheet image from the archived map source, not a photograph of a finished print.",
     description: "A relief-map request for Mutare. Confirm the area and production details with Zimbabwe Mining Intelligence before payment.",
-    sourceAssets: [source("MINES MAPS REPORTS/GEOLOGICAL Maps/B32_Mutare.tif", "3dd4ebf9e22981ad3e0e50cb8a811075014565565e6e21975fca37a3b5f793a", 7936, 6425, "B32 Mutare")],
+    sourceAssets: [source("MINES MAPS REPORTS/GEOLOGICAL Maps/B32_Mutare.tif", "3dd4ebf9e22981ad3e0e50cb8a81107501456588eb4f491d68d1b8903ca5d56e", 7936, 6425, "B32 Mutare")],
     disclaimer: TECHNICAL_DISCLAIMER,
   },
   {

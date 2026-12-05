@@ -12,6 +12,7 @@ Prior observed session delta from Gate 1: approximately 21.1 MiB of interface tr
 | Timestamp | Action | Purpose | Estimated | Measured download | Measured upload | Running total | Reusable output | Avoidable? |
 |---|---|---|---:|---:|---:|---:|---|---|
 | Gate 1 | Local audit and cached dry-run | Establish repository, cache and compatibility facts | 0 MB intentional | 0 MB intentional | 0 MB intentional | ~0.052 MB intentional; ~21.1 MiB observed interface delta | Local audit notes and cache | No |
-| 2026-12-05 | Shofy reference HTML fetch | Confirm named reference remains reachable | <1 MB | measured in prior session; no asset fetch | negligible | pending counter measurement | `/tmp/shofy-reference.html` | No |
+| 2026-12-05 | Shofy reference HTML fetch | Confirm named reference remains reachable | <1 MB | measured in prior session; no asset fetch | negligible | included in observed session delta | `/tmp/shofy-reference.html` | No |
+| 2026-12-05 | `npm ci --offline --ignore-scripts --no-audit --no-fund` | Establish local install without network | 0 MB | ~0.001 MB counter delta | ~0.002 MB counter delta | unchanged for intentional transfer | `/tmp/shofy-npm-ci.log` | No |
 
-No dependency install, build, deployment or asset upload has run in this implementation phase yet.
+The offline install stopped with `ENOTCACHED` for `yup@1.1.1`; no online fallback occurred. The first local build remains blocked until the missing package is supplied in an unmetered window or through an approved bounded fetch.
