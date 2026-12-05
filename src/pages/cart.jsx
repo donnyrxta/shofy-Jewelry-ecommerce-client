@@ -1,21 +1,8 @@
-import React from 'react';
-import SEO from '@/components/seo';
-import HeaderTwo from '@/layout/headers/header-2';
-import Footer from '@/layout/footers/footer';
-import Wrapper from '@/layout/wrapper';
-import CartArea from '@/components/cart-wishlist/cart-area';
-import CommonBreadcrumb from '@/components/breadcrumb/common-breadcrumb';
+import SEO from "@/components/seo";
+import ReliefLayout from "@/components/relief/ReliefLayout";
+import { useCart } from "@/components/relief/CartContext";
 
-const CartPage = () => {
-  return (
-    <Wrapper>
-      <SEO pageTitle="Cart" />
-      <HeaderTwo style_2={true} />
-      <CommonBreadcrumb title="Shopping Cart" subtitle="Shopping Cart" />
-      <CartArea/>
-      <Footer primary_style={true} />
-    </Wrapper>
-  );
-};
-
-export default CartPage;
+export default function CartPage() {
+  const { items, remove, update, subtotal } = useCart();
+  return <ReliefLayout><SEO pageTitle="Order request basket" /><main className="zmi-page"><div className="container"><p className="zmi-eyebrow">01GOLD / ORDER REQUEST</p><h1>Your relief map basket.</h1>{items.length === 0 ? <p className="zmi-section-lede">Your order request basket is empty. <a href="/shop">Explore relief maps ↗</a></p> : <div className="zmi-cart-list">{items.map((item) => <div className="zmi-cart-row" key={item._id}><img src={item.img} alt="" /><div><h2>{item.title}</h2><p>{item.priceUsd ? `From US$400 · ${item.size}` : `Price to confirm · ${item.size}`}</p></div><label>Quantity<select value={item.orderQuantity} onChange={(e) => update(item._id, Number(e.target.value))}>{Array.from({length:10},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}</select></label><button onClick={() => remove(item._id)}>Remove</button></div>)}<div className="zmi-cart-summary"><span>Displayed subtotal {items.some((item) => !Number.isFinite(item.priceUsd)) ? "(priced items only)" : ""}</span><strong>US${subtotal.toLocaleString()}</strong><a className="zmi-button zmi-button-primary" href="/checkout">CONTINUE TO ORDER DETAILS</a></div></div>}</div></main></ReliefLayout>;
+}

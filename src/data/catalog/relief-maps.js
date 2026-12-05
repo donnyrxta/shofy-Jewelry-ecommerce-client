@@ -1,6 +1,6 @@
 import { TECHNICAL_DISCLAIMER } from "./product-schema.js";
 
-const sourceImage = "/products/maps/kwekwe-gold-belt/hero-1200.webp";
+const sourceImage = "/products/maps/kwekwe-gold-belt/sheet-1200.webp";
 
 const source = (path, sha256, width, height, sheetTitle) => ({
   path,

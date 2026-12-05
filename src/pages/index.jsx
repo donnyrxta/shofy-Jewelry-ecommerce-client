@@ -1,34 +1,18 @@
 import SEO from "@/components/seo";
-import Wrapper from "@/layout/wrapper";
-import HeaderFour from '@/layout/headers/header-4';
-import JewelryBanner from '@/components/banner/jewelry-banner';
-import JewelryShopBanner from '@/components/shop-banner/jewelry-shop-banner';
-import JewelryAbout from '@/components/about/jewelry-about';
-import PopularProducts from '@/components/products/jewelry/popular-products';
-import ProductArea from '@/components/products/jewelry/product-area';
-import JewelryCollectionBanner from '@/components/shop-banner/jewelry-collection-banner';
-import BestSellerPrd from '@/components/products/jewelry/best-seller-prd';
-import JewelryBrands from '@/components/brand/jewelry-brands';
-import InstagramAreaFour from '@/components/instagram/instagram-area-4';
-import FeatureAreaThree from '@/components/features/feature-area-3';
-import FooterTwo from '@/layout/footers/footer-2';
+import ReliefLayout from "@/components/relief/ReliefLayout";
+import ReliefHero from "@/components/relief/ReliefHero";
+import ReliefFeatureStrip from "@/components/relief/ReliefFeatureStrip";
+import ReliefProductGrid from "@/components/relief/ReliefProductGrid";
+import { getCatalogueProducts } from "@/data/catalog/catalogue-adapter";
 
 export default function Home() {
-  return (
-    <Wrapper>
-      <SEO pageTitle='Home'/>
-      <HeaderFour/>
-      <JewelryBanner/>
-      <FeatureAreaThree />
-      <JewelryShopBanner/>
-      <JewelryAbout/>
-      <PopularProducts/>
-      <ProductArea/>
-      <JewelryCollectionBanner/>
-      <BestSellerPrd/>
-      <JewelryBrands/>
-      <InstagramAreaFour/>
-      <FooterTwo/>
-    </Wrapper>
-  )
+  const flagship = getCatalogueProducts().find((product) => product.launchStatus === "flagship") ?? getCatalogueProducts()[0];
+  return <ReliefLayout>
+    <SEO pageTitle="01GOLD Relief Maps" />
+    <ReliefHero product={flagship} />
+    <ReliefFeatureStrip />
+    <section className="zmi-section"><div className="container"><p className="zmi-eyebrow">EXPLORE THE GROUND</p><h2>Relief maps from source-backed areas.</h2><p className="zmi-section-lede">Choose a listed area to inspect its map source and request a made-to-order relief. Kwekwe is the current priced offer; other verified areas are available to request while production details are confirmed.</p></div><ReliefProductGrid /></section>
+    <section className="zmi-proof"><div className="container"><p className="zmi-eyebrow">FROM SHEET TO OBJECT</p><h2>Map face, raised terrain, physical surface.</h2><p>Each listing starts with an archived geological map source. The customer-facing visual is labelled according to what has actually been produced: render, sheet image or request-area reference.</p><a className="zmi-button zmi-button-secondary" href="/contact">HOW IT IS MADE ↗</a></div></section>
+    <section className="zmi-section zmi-ordering"><div className="container"><p className="zmi-eyebrow">HOW ORDERING WORKS</p><h2>Order details confirmed directly.</h2><div className="zmi-steps"><span><b>01</b>Choose the relief map.</span><span><b>02</b>Send a structured order request.</span><span><b>03</b>We confirm details and send a Linkwa payment link manually.</span><span><b>04</b>Your relief is printed to order after payment confirmation.</span></div></div></section>
+  </ReliefLayout>;
 }

@@ -1,32 +1,15 @@
-import React,{useEffect} from 'react';
-import Cookies from 'js-cookie';
-import { useRouter } from 'next/router';
-// internal
-import SEO from '@/components/seo';
-import Wrapper from '@/layout/wrapper';
-import HeaderTwo from '@/layout/headers/header-2';
-import Footer from '@/layout/footers/footer';
-import CommonBreadcrumb from '@/components/breadcrumb/common-breadcrumb';
-import CheckoutArea from '@/components/checkout/checkout-area';
+import { useState } from "react";
+import SEO from "@/components/seo";
+import ReliefLayout from "@/components/relief/ReliefLayout";
+import { useCart } from "@/components/relief/CartContext";
+import { buildOrderMessage, orderReference, validateOrder } from "@/data/catalog/order-request";
 
-
-const CheckoutPage = () => {
-  const router = useRouter();
-  useEffect(() => {
-    const isAuthenticate = Cookies.get("userInfo");
-    if(!isAuthenticate){
-      router.push("/login")
-    }
-  },[router])
-  return (
-    <Wrapper>
-      <SEO pageTitle="Checkout" />
-      <HeaderTwo style_2={true} />
-      <CommonBreadcrumb title="Checkout" subtitle="Checkout" bg_clr={true} />
-      <CheckoutArea/>
-      <Footer style_2={true} />
-    </Wrapper>
-  );
-};
-
-export default CheckoutPage;
+export default function CheckoutPage() {
+  const { items } = useCart();
+  const [form, setForm] = useState({ name: "", whatsapp: "", email: "", deliveryLocation: "", notes: "", manualPaymentAccepted: false, disclaimerAccepted: false });
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState("");
+  const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+  const submit = (event) => { event.preventDefault(); const next = validateOrder(form); setErrors(next); if (Object.keys(next).length) return; const message = buildOrderMessage({ ...form, items, reference: orderReference(), utm: typeof window !== "undefined" ? sessionStorage.getItem("01gold_utm") || "direct" : "direct" }); setSubmitted(message); window.open(`https://wa.me/27660085136?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer"); };
+  return <ReliefLayout><SEO pageTitle="Order details" /><main className="zmi-page"><div className="container"><p className="zmi-eyebrow">01GOLD / ORDER DETAILS</p><h1>Send your order request.</h1><p className="zmi-section-lede">This is an order request, not an automatic payment. We confirm the details and send a Linkwa payment link manually.</p>{items.length === 0 ? <p>Your basket is empty. <a href="/shop">Choose a relief map ↗</a></p> : <form className="zmi-order-form" onSubmit={submit} noValidate><div className="zmi-order-items">{items.map((item) => <p key={item._id}>{item.title} · {item.size} · Quantity {item.orderQuantity}</p>)}</div>{[["name","Name","text"],["whatsapp","WhatsApp number","tel"],["email","Email (optional)","email"],["deliveryLocation","Delivery city and country","text"]].map(([key,label,type]) => <label key={key}>{label}<input type={type} value={form[key]} onChange={(e) => set(key,e.target.value)} />{errors[key] && <small>{errors[key]}</small>}</label>)}<label>Notes (optional)<textarea value={form.notes} onChange={(e) => set("notes",e.target.value)} maxLength={500} /></label><label className="zmi-consent"><input type="checkbox" checked={form.manualPaymentAccepted} onChange={(e) => set("manualPaymentAccepted",e.target.checked)} />I understand this is an order request, not an automatic payment. Zimbabwe Mining Intelligence will confirm the order details and send a Linkwa payment link manually.</label>{errors.manualPaymentAccepted && <small>{errors.manualPaymentAccepted}</small>}<label className="zmi-consent"><input type="checkbox" checked={form.disclaimerAccepted} onChange={(e) => set("disclaimerAccepted",e.target.checked)} />I understand this service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.</label>{errors.disclaimerAccepted && <small>{errors.disclaimerAccepted}</small>}<button className="zmi-button zmi-button-primary" type="submit">SEND ORDER REQUEST ON WHATSAPP ↗</button>{submitted && <pre className="zmi-order-result">{submitted}</pre>}</form>}</div></main></ReliefLayout>;
+}

@@ -2,7 +2,8 @@ export const TECHNICAL_DISCLAIMER =
   "This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.";
 
 export function toShofyProduct(record) {
-  const image = record.images?.[0] ?? "/favicon.png";
+  const images = record.images?.length ? record.images : [`/products/maps/${record.slug}/sheet-1200.webp`];
+  const image = images[0];
   return {
     _id: record.id,
     id: record.id,
@@ -21,7 +22,7 @@ export function toShofyProduct(record) {
     category: { name: "Relief Maps" },
     tags: [record.area, record.province].filter(Boolean),
     img: image,
-    imageURLs: record.images.map((url) => ({
+    imageURLs: images.map((url) => ({
       img: url,
       url,
       color: { name: "Geological surface", clrCode: "#7e8069" },

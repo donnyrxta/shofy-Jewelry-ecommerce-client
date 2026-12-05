@@ -1,23 +1,6 @@
-import React from "react";
 import SEO from "@/components/seo";
-import HeaderTwo from "@/layout/headers/header-2";
-import Wrapper from "@/layout/wrapper";
-import Footer from "@/layout/footers/footer";
-import ContactBreadcrumb from "@/components/breadcrumb/contact-breadcrumb";
-import ContactArea from "@/components/contact/contact-area";
-import ContactMap from "@/components/contact/contact-map";
+import ReliefLayout from "@/components/relief/ReliefLayout";
 
-const ContactPage = () => {
-  return (
-    <Wrapper>
-      <SEO pageTitle="Contact" />
-      <HeaderTwo style_2={true} />
-      <ContactBreadcrumb />
-      <ContactArea/>
-      <ContactMap/>
-      <Footer primary_style={true} />
-    </Wrapper>
-  );
-};
-
-export default ContactPage;
+export default function ContactPage() {
+  return <ReliefLayout><SEO pageTitle="How it is made" /><main className="zmi-page"><div className="container"><p className="zmi-eyebrow">01GOLD / HOW IT IS MADE</p><h1>From sheet to raised object.</h1><p className="zmi-section-lede">Each map begins with a source-backed geological sheet. The mapped face is prepared for presentation as a relief-map object, with product imagery labelled according to what has actually been produced.</p><div className="zmi-detail-section"><h2>Want your own area raised?</h2><p>Send the nearest town, area or optional coordinates through a structured request. We will confirm whether the map can be prepared and what details are needed before a payment link is issued.</p><a className="zmi-button zmi-button-primary" href="/checkout">REQUEST AN AREA ↗</a></div><div className="zmi-detail-section"><h2>What the map does not prove.</h2><p>This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.</p></div></div></main></ReliefLayout>;
+}

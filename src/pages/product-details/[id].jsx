@@ -1,51 +1,16 @@
-import React from 'react';
-// internal
-import SEO from '@/components/seo';
-import HeaderTwo from '@/layout/headers/header-2';
-import Footer from '@/layout/footers/footer';
-import Wrapper from '@/layout/wrapper';
-import ErrorMsg from '@/components/common/error-msg';
-import { useGetProductQuery } from '@/redux/features/productApi';
-import ProductDetailsBreadcrumb from '@/components/breadcrumb/product-details-breadcrumb';
-import ProductDetailsArea from '@/components/product-details/product-details-area';
-import PrdDetailsLoader from '@/components/loader/prd-details-loader';
+import { useState } from "react";
+import SEO from "@/components/seo";
+import ReliefLayout from "@/components/relief/ReliefLayout";
+import { getCatalogueProduct, getRelatedCatalogueProducts } from "@/data/catalog/catalogue-adapter";
+import { useCart } from "@/components/relief/CartContext";
 
-const ProductDetailsPage = ({ query }) => {
-  const { data: product, isLoading, isError } = useGetProductQuery(query.id);
-  // decide what to render
-  let content = null;
-  if (isLoading) {
-    content = <PrdDetailsLoader loading={isLoading}/>;
-  }
-  if (!isLoading && isError) {
-    content = <ErrorMsg msg="There was an error" />;
-  }
-  if (!isLoading && !isError && product) {
-    content = (
-      <>
-        <ProductDetailsBreadcrumb category={product.category.name} title={product.title} />
-        <ProductDetailsArea productItem={product} />
-      </>
-    );
-  }
-  return (
-    <Wrapper>
-      <SEO pageTitle="Product Details" />
-      <HeaderTwo style_2={true} />
-      {content}
-      <Footer primary_style={true} />
-    </Wrapper>
-  );
-};
+export default function ProductDetailsPage({ product, related }) {
+  const { add } = useCart();
+  const [message, setMessage] = useState("");
+  if (!product) return <ReliefLayout><main className="zmi-page"><div className="container"><h1>Relief map not found.</h1></div></main></ReliefLayout>;
+  const priced = Number.isFinite(product.priceUsd);
+  const image = product.imageURLs[0]?.url;
+  return <ReliefLayout><SEO pageTitle={`${product.title} — 01GOLD`} /><main className="zmi-detail"><div className="container"><div className="zmi-detail-grid"><div className="zmi-detail-image"><img src={image} alt={`${product.title} geological map`} /></div><div className="zmi-detail-copy"><p className="zmi-eyebrow">{product.children}</p><h1>{product.title}</h1><p className="zmi-detail-lede">{product.description}</p><div className="zmi-detail-price">{priced ? "From US$400" : "Price confirmed after request"}<span>A3 · Printed to order</span></div><p className="zmi-render-caption">{product.renderCaption}</p><button className="zmi-button zmi-button-primary" onClick={() => { if (priced) { add(product); setMessage("Added to your order request."); } else { setMessage("This area is ready to request. Send the details for a price confirmation."); } }}>{priced ? "ADD TO ORDER REQUEST" : "REQUEST THIS AREA"}</button>{message && <p className="zmi-success" role="status">{message} <a href="/cart">Continue to order details ↗</a></p>}<div className="zmi-provenance"><strong>Source-backed product</strong><span>{product.sourceAssetCount} archived map source{product.sourceAssetCount === 1 ? "" : "s"} recorded for this area.</span><span>{product.disclaimer}</span></div></div></div><section className="zmi-detail-section"><p className="zmi-eyebrow">ORDERING</p><h2>Confirmed directly, paid by manual Linkwa link.</h2><p>Send the order request, we confirm the details and delivery with you, then create and send a Linkwa payment link manually. This site does not take card details.</p></section>{related.length > 0 && <section className="zmi-detail-section"><p className="zmi-eyebrow">RELATED AREAS</p><div className="zmi-related">{related.map((item) => <a href={`/product-details/${item._id}`} key={item._id}>{item.title} ↗</a>)}</div></section>}</div></main></ReliefLayout>;
+}
 
-export default ProductDetailsPage;
-
-export const getServerSideProps = async (context) => {
-  const { query } = context;
-
-  return {
-    props: {
-      query,
-    },
-  };
-};
+export function getServerSideProps({ params }) { const product = getCatalogueProduct(params.id); return { props: { product: product || null, related: product ? getRelatedCatalogueProducts(product._id) : [] } }; }
