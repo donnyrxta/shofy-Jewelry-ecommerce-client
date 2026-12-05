@@ -3,40 +3,15 @@ import { useCart } from "./CartContext";
 
 export default function ReliefHeader() {
   const { quantity } = useCart();
-  return (
-    <>
-      <div className="zmi-announcement">HAND-FINISHED RELIEF MAPS · PRINTED TO ORDER IN ZIMBABWE</div>
-      <header className="tp-header-area tp-header-style-2 tp-header-height zmi-header">
-        <div className="tp-header-bottom-2 tp-header-sticky">
-          <div className="container">
-            <div className="row align-items-center">
-              <div className="col-xl-2 col-lg-3 col-md-4 col-6">
-                <Link className="zmi-logo" href="/" aria-label="01GOLD home">01G<span>®</span></Link>
-              </div>
-              <div className="col-xl-5 d-none d-xl-block">
-                <nav className="zmi-nav" aria-label="Main navigation">
-                  <Link href="/">Home</Link>
-                  <Link href="/shop">Relief maps</Link>
-                  <Link href="/contact">How it is made</Link>
-                  <Link href="/checkout">Order details</Link>
-                </nav>
-              </div>
-              <div className="col-xl-5 col-lg-9 col-md-8 col-6">
-                <div className="zmi-header-actions">
-                  <form className="zmi-search" action="/search" method="get">
-                    <label className="sr-only" htmlFor="catalogue-search">Search relief maps</label>
-                    <input id="catalogue-search" name="q" placeholder="Search relief maps" />
-                    <button type="submit" aria-label="Search">⌕</button>
-                  </form>
-                  <Link className="zmi-cart" href="/cart" aria-label={`Order request basket, ${quantity} items`}>
-                    Basket <span>{quantity}</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-    </>
-  );
+  return <>
+    <div className="zmi-announcement">HAND-FINISHED RELIEF MAPS · PRINTED TO ORDER IN ZIMBABWE</div>
+    <header className="zmi-header">
+      <div className="zmi-header-top"><div className="zmi-header-wrap"><span>3D geological relief maps of Zimbabwe</span><span>Printed by Zimbabwe Mining Intelligence</span></div></div>
+      <div className="zmi-header-main"><div className="zmi-header-wrap zmi-header-row">
+        <Link className="zmi-logo-link" href="/" aria-label="ZMI Relief Maps home"><img src="/assets/brand/ZMI_primary_stacked.svg" width="148" height="50" alt="Zimbabwe Mining Intelligence" /></Link>
+        <nav className="zmi-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/shop">Relief maps</Link><Link href="/contact">How it is made</Link><Link href="/checkout">Order details</Link></nav>
+        <div className="zmi-header-actions"><form className="zmi-search" action="/search" method="get"><label className="sr-only" htmlFor="catalogue-search">Search relief maps</label><input id="catalogue-search" name="q" placeholder="Search relief maps…" /><button type="submit" aria-label="Search relief maps">⌕</button></form><Link className="zmi-cart" href="/cart" aria-label={`Order request basket, ${quantity} items`}>Basket <span>{quantity}</span></Link><Link className="zmi-menu" href="/shop" aria-label="Browse relief maps">☰</Link></div>
+      </div></div>
+    </header>
+  </>;
 }
