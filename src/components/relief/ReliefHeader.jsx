@@ -29,7 +29,7 @@ export default function ReliefHeader() {
                     <button type="submit" aria-label="Search">⌕</button>
                   </form>
                   <Link className="zmi-cart" href="/cart" aria-label={`Order request basket, ${quantity} items`}>
-                    Basket <span>{quantity || cart_products.length}</span>
+                    Basket <span>{quantity}</span>
                   </Link>
                 </div>
               </div>
