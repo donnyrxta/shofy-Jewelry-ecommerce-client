@@ -1,0 +1,60 @@
+import { collections } from "./collections.js";
+import { publicReliefMaps, pricedReliefMaps } from "./relief-maps.js";
+import { toShofyProduct } from "./product-schema.js";
+
+const products = publicReliefMaps.map(toShofyProduct);
+
+export function getCatalogueProducts() {
+  return products;
+}
+
+export function getCatalogueProduct(id) {
+  return products.find((product) => product._id === id || product.slug === id);
+}
+
+export function getRelatedCatalogueProducts(id) {
+  const product = getCatalogueProduct(id);
+  if (!product) return [];
+  return products.filter((candidate) => candidate._id !== product._id && candidate.parent === product.parent).slice(0, 4);
+}
+
+export function getCatalogueCollections() {
+  return collections.map((collection) => ({
+    ...collection,
+    products: collection.products.map((record) => toShofyProduct(record)),
+  }));
+}
+
+export function searchCatalogue(query = "") {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return products;
+  return products.filter((product) =>
+    [product.title, product.description, product.parent, product.children, ...product.tags]
+      .join(" ")
+      .toLowerCase()
+      .includes(needle),
+  );
+}
+
+export function getPricedCatalogueProducts() {
+  return pricedReliefMaps.map(toShofyProduct);
+}
+
+export function resolveCatalogueRequest(url) {
+  const path = typeof url === "string" ? url : url?.url ?? "";
+  if (path === "catalogue/all") return { data: getCatalogueProducts() };
+  if (path.startsWith("catalogue/search?")) {
+    const query = new URLSearchParams(path.split("?", 2)[1]).get("q") ?? "";
+    return { data: searchCatalogue(query) };
+  }
+  if (path.startsWith("catalogue/product/")) {
+    return getCatalogueProduct(path.split("/").pop() ?? "") ?? null;
+  }
+  if (path.startsWith("catalogue/related/")) {
+    return { data: getRelatedCatalogueProducts(path.split("/").pop() ?? "") };
+  }
+  if (path === "catalogue/collections") return { result: getCatalogueCollections() };
+  if (path === "catalogue/brands") return { data: [{ _id: "01gold", name: "01GOLD" }] };
+  if (path === "catalogue/empty") return { data: [] };
+  return null;
+}
