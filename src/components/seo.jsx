@@ -1,7 +1,7 @@
 import Head from "next/head";
 
-export default function SEO({ pageTitle = "01GOLD Relief Maps", description = "Source-backed raised-relief geological maps, printed to order by Zimbabwe Mining Intelligence." }) {
-  const title = pageTitle === "01GOLD Relief Maps" ? pageTitle : `${pageTitle} · 01GOLD`;
+export default function SEO({ pageTitle = "ZMI Relief Maps | 3D Geological Relief Maps of Zimbabwe", description = "Hand-finished raised-relief maps of Zimbabwe's mining ground, printed to order by Zimbabwe Mining Intelligence. Kwekwe Gold Belt, A3, from US$400." }) {
+  const title = pageTitle.includes("ZMI Relief Maps") ? pageTitle : `${pageTitle} · ZMI Relief Maps`;
   return <Head>
     <title>{title}</title>
     <meta name="description" content={description} />

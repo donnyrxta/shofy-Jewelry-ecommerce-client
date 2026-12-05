@@ -12,9 +12,9 @@ const source = (path, sha256, width, height, sheetTitle) => ({
 
 export const reliefMaps = [
   {
-    id: "b20-kwekwe",
+    id: "kwekwe-gold-belt-relief-map",
     slug: "kwekwe-gold-belt",
-    name: "Kwekwe Gold Belt",
+    name: "Kwekwe Gold Belt Relief Map",
     area: "Kwekwe",
     province: "Midlands",
     collection: "Gold Belts",

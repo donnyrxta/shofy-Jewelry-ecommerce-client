@@ -9,7 +9,7 @@ import { getCatalogueProducts } from "@/data/catalog/catalogue-adapter";
 export default function Home() {
   const flagship = getCatalogueProducts().find((product) => product.launchStatus === "flagship") ?? getCatalogueProducts()[0];
   return <ReliefLayout>
-    <SEO pageTitle="01GOLD Relief Maps" />
+    <SEO />
     <ReliefHero product={flagship} />
     <ReliefFeatureStrip />
     <section className="zmi-section"><div className="container"><p className="zmi-eyebrow">EXPLORE THE GROUND</p><h2>Relief maps from source-backed areas.</h2><p className="zmi-section-lede">Choose a listed area to inspect its map source and request a made-to-order relief. Kwekwe is the current priced offer; other verified areas are available to request while production details are confirmed.</p></div><ReliefProductGrid /></section>
