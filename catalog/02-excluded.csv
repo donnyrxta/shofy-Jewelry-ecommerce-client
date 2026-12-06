@@ -1,0 +1,16 @@
+path,filename,reason,sha256,bytes,openable,archive_members
+MINES MAPS REPORTS/.DS_Store,.DS_Store,system artefact,f738a24209434f7534f3d5992b8cb0dc827265c13f0f471f661b6e40f76f1758,12292,false,
+MINES MAPS REPORTS/Bulletins/B12 Shabani.TIF,B12 Shabani.TIF,failed to decode/open,3ee078104cf07544f125bf16d885b7e0524193a6798c71fd5da7e95bf45d99b7,7418244,false,
+MINES MAPS REPORTS/Bulletins/B33 Jumbo Mine.TIF,B33 Jumbo Mine.TIF,failed to decode/open,4428dff1a4d222cdf55b3b00bff3b3611cd3ee93d6261a46aa97a77f0873b3dc,4753356,false,
+MINES MAPS REPORTS/Bulletins/B43 Between Mberengwa and W Nicholson.TIF,B43 Between Mberengwa and W Nicholson.TIF,failed to decode/open,e2c299f9472775a0f9dad97515b1c3dba17d914848943cea1dbd333eadc2f2ff,9014356,false,
+MINES MAPS REPORTS/Bulletins/B56 Mvuma and Felixburgh.TIF,B56 Mvuma and Felixburgh.TIF,failed to decode/open,67a82c704a5f544d8c00a02622897eaf9b0e9957318403e8cdcf34b72850c845,5279532,false,
+MINES MAPS REPORTS/Bulletins/B59 South and West of Shurugwi.TIF,B59 South and West of Shurugwi.TIF,failed to decode/open,bb3ec3b910125a8b76df455daa2e804f4bfb923486ee1a57f2303cefe24c34aa,10051428,false,
+MINES MAPS REPORTS/Bulletins/B62 Mashava.TIF,B62 Mashava.TIF,failed to decode/open,184a7e26a5729e76f7c590d9487fbab15ae86989afc9fbebd87e8f3b57f47f2e,9111484,false,
+MINES MAPS REPORTS/Bulletins/B73 Mt Darwin.TIF,B73 Mt Darwin.TIF,failed to decode/open,047b960c080f690f16bb958b2732408e4738777b4b03d93c76031acab0d1a00e,4810700,false,
+MINES MAPS REPORTS/Bulletins/B84 East Charter.TIF,B84 East Charter.TIF,failed to decode/open,ec62956011a32afcbb20bb737c90c09d769bbb6f7d54d74ce697df1c4a63185a,3570028,false,
+MINES MAPS REPORTS/Bulletins/B94 Harare Greenstone Belt.TIF,B94 Harare Greenstone Belt.TIF,failed to decode/open,d07cd5c9e8e94e66b62c550f4f6966de3f5738ae9fa504f365d4caab7f1837fa,14941540,false,
+MINES MAPS REPORTS/Bulletins/Thumbs.db,Thumbs.db,system artefact,6d16553409f8c992f50b4b3701924d126f21a74ae99ebb3ed6a788504434aa0e,620032,false,
+MINES MAPS REPORTS/GEOLOGICAL Maps/.DS_Store,.DS_Store,system artefact,fcac2bd0590e6df898265790138adc933432fa92cfb6a587866f640408119f56,8196,false,
+MINES MAPS REPORTS/GEOLOGICAL Maps/B47-2.zip,B47-2.zip,archive retained as provenance; excluded from product assets,9ab3801096c474aa809b9c8a919903b17e0e1acf00b73eaf8ffadd18c3a01761,3650775,true,B47-2.jpg [3850702 bytes]
+MINES MAPS REPORTS/GEOLOGICAL Maps/Thumbs.db,Thumbs.db,system artefact,18f543bbce0d3f1691099b493657b1edaa4bf1014016188cbf84b6b62cf7ab92,6144,false,
+MINES MAPS REPORTS/GEOLOGICAL Maps/b101.zip,b101.zip,archive retained as provenance; excluded from product assets,4dfaae1d975b32d94b9effa72b86bd11cd718b59023a228f39a1dda3bf0d3e4a,16766987,true,b101.pdf [17827069 bytes]

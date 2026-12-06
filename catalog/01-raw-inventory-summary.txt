@@ -1,0 +1,20 @@
+total_files=194
+total_bytes=4305071105
+unique_sha256=194
+duplicate_groups=0
+duplicate_files=0
+openable_true=181
+openable_false=13
+
+DUPLICATES
+
+PROBLEMS
+MINES MAPS REPORTS/Bulletins/B12 Shabani.TIF	Missing dimensions
+MINES MAPS REPORTS/Bulletins/B33 Jumbo Mine.TIF	Missing dimensions
+MINES MAPS REPORTS/Bulletins/B43 Between Mberengwa and W Nicholson.TIF	Missing dimensions
+MINES MAPS REPORTS/Bulletins/B56 Mvuma and Felixburgh.TIF	Missing dimensions
+MINES MAPS REPORTS/Bulletins/B59 South and West of Shurugwi.TIF	Missing dimensions
+MINES MAPS REPORTS/Bulletins/B62 Mashava.TIF	Missing dimensions
+MINES MAPS REPORTS/Bulletins/B73 Mt Darwin.TIF	Missing dimensions
+MINES MAPS REPORTS/Bulletins/B84 East Charter.TIF	Missing dimensions
+MINES MAPS REPORTS/Bulletins/B94 Harare Greenstone Belt.TIF	Missing dimensions

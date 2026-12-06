@@ -1,29 +1,12 @@
 import Link from "next/link";
 
 export default function ReliefFooter() {
-  return (
-    <footer className="zmi-footer">
-      <div className="container">
-        <div className="zmi-footer-grid">
-          <div>
-            <Link className="zmi-logo" href="/">01G<span>®</span></Link>
-            <p>GOLDCOUNTRY, RAISED. Physical relief maps printed to order by Zimbabwe Mining Intelligence.</p>
-          </div>
-          <div>
-            <h3>Explore</h3>
-            <Link href="/shop">Relief maps</Link>
-            <Link href="/contact">How it is made</Link>
-            <Link href="/checkout">Order details</Link>
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <a href="https://wa.me/27660085136">WhatsApp the shop</a>
-            <Link href="/contact">Questions and custom areas</Link>
-          </div>
-        </div>
-        <p className="zmi-disclaimer">This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.</p>
-        <div className="zmi-footer-bottom">© {new Date().getFullYear()} Zimbabwe Mining Intelligence · THE GROUND, RAISED.</div>
-      </div>
-    </footer>
-  );
+  return <footer className="zmi-shofy-footer">
+    <div className="container"><div className="row">
+      <div className="col-xl-5 col-lg-5 col-md-6 mb-40"><Link href="/" aria-label="ZMI Relief Maps home"><img className="zmi-footer-mark" src="/assets/brand/ZMI_horizontal.svg" width="520" height="74" alt="Zimbabwe Mining Intelligence. Know the ground." /></Link><p className="zmi-footer-lede">ZMI Relief Maps — 3D geological relief maps of Zimbabwe. Printed to order by Zimbabwe Mining Intelligence.</p></div>
+      <div className="col-xl-2 col-lg-2 col-md-3 col-6 mb-40"><h3>Explore</h3><Link href="/shop">Relief maps</Link><Link href="/contact">How it is made</Link><Link href="/checkout">Order details</Link></div>
+      <div className="col-xl-2 col-lg-2 col-md-3 col-6 mb-40"><h3>Trust</h3><Link href="/contact">Source & provenance</Link><Link href="/contact">Technical limits</Link><Link href="/contact">Questions</Link></div>
+      <div className="col-xl-3 col-lg-3 col-md-6 mb-40"><h3>Talk to us</h3><a href="https://wa.me/27660085136">WhatsApp the shop</a><span>Manual Linkwa payment after confirmation.</span></div>
+    </div><p className="zmi-footer-disclaimer">This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.</p><div className="zmi-footer-bottom">© {new Date().getFullYear()} Zimbabwe Mining Intelligence Desk · THE GROUND, RAISED.</div></div>
+  </footer>;
 }
