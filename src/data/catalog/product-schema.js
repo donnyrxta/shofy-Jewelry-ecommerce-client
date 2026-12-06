@@ -18,7 +18,7 @@ export function toShofyProduct(record) {
     productType: "relief-map",
     parent: "Relief Maps",
     children: record.collection,
-    brand: { name: "01GOLD" },
+    brand: { name: "ZMI Relief Maps" }
     category: { name: "Relief Maps" },
     tags: [record.area, record.province].filter(Boolean),
     img: image,

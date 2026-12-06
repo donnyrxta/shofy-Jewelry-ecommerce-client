@@ -8,6 +8,6 @@ export default function SEO({ pageTitle = "ZMI Relief Maps | 3D Geological Relie
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F7F2" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="/assets/brand/ZMI_favicon.svg" />
   </Head>;
 }
