@@ -15,7 +15,7 @@ export default function ReliefHero({ product }) {
             <p className="zmi-trust">PRINTED BY ZIMBABWE MINING INTELLIGENCE</p>
           </div>
           <Link className="zmi-hero-object" href={`/product-details/${product._id}`}>
-            <Image src={product.img} alt="Kwekwe Gold Belt geological map sheet presented as a relief-map product" width={1200} height={794} priority />
+            <Image src={product.img} alt="Kwekwe Gold Belt geological relief map" width={1100} height={709} priority />
           </Link>
         </div>
       </div>

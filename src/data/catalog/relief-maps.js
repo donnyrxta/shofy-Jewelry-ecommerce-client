@@ -22,7 +22,7 @@ export const reliefMaps = [
     sizes: ["A3"],
     launchStatus: "flagship",
     imageKind: "sheet-image",
-    images: [sourceImage],
+    images: ["/products/maps/kwekwe-gold-belt/render.webp", sourceImage],
     renderCaption: "Image shown is a sheet image from the archived map source, not a photograph of a finished print.",
     description: "The Kwekwe greenstone belt as a hand-finished relief you can read with your eyes and your fingertips. Printed to order in Zimbabwe.",
     sourceAssets: [source("MINES MAPS REPORTS/GEOLOGICAL Maps/B20.TIF", "309eaecb48fe7a0dc9f8c31ca438d48e9e2233be24554f3b77981c88d2517de3", 7394, 4892, "B20 Kwekwe")],
