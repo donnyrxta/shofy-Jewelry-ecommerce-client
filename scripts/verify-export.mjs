@@ -5,7 +5,10 @@ import { getCatalogueProducts } from "../src/data/catalog/catalogue-adapter.js";
 
 const out = path.resolve(process.cwd(), "out");
 const routes = ["index.html", "shop.html", "cart.html", "checkout.html", "contact.html", "search.html", "order-request-sent.html", "404.html"];
-for (const product of getCatalogueProducts()) routes.push(`product-details/${product._id}.html`);
+for (const product of getCatalogueProducts()) {
+  routes.push(`product-details/${product._id}.html`);
+  routes.push(`products/${product.slug}.html`);
+}
 for (const route of routes) assert.equal(existsSync(path.join(out, route)), true, `missing exported route: ${route}`);
 const publicImages = new Set();
 for (const product of getCatalogueProducts()) {
@@ -23,8 +26,10 @@ for (const product of getCatalogueProducts()) {
 assert.ok(publicImages.size >= 15, `expected supplied media library to be used, found ${publicImages.size} assets`);
 assert.equal(existsSync(path.join(out, "products/maps")), false, "private per-map/source image directory leaked into export");
 const home = readFileSync(path.join(out, "index.html"), "utf8");
-assert.match(home, /ZMI Relief Maps/);
+assert.match(home, /01GOLD geological relief maps of Zimbabwe/i);
 assert.match(home, /ZMI_primary_stacked\.svg/);
+assert.match(home, /FAQPage/);
+assert.match(home, /sitemap/);
 assert.doesNotMatch(home, /\/products\/maps\/kwekwe-gold-belt\/render\.webp/);
 assert.doesNotMatch(home, /\/demo\//i);
 console.log(`EXPORT CHECKS PASSED — ${routes.length} routes, ${getCatalogueProducts().length} products`);

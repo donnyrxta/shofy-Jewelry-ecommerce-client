@@ -88,8 +88,10 @@ try {
     assert(cards.every((card) => /Shamva/i.test(card)), `wrong result: ${cards.join(" | ")}`);
   });
 
-  await check("adding a product opens a working cart drawer", async () => {
-    await page.goto(`${base}/product-details/kwekwe-gold-belt-relief-map.html`, { waitUntil: "networkidle" });
+  await check("canonical product route exposes metadata and opens a working cart drawer", async () => {
+    await page.goto(`${base}/products/kwekwe-gold-belt.html`, { waitUntil: "networkidle" });
+    assert(await page.locator('link[rel="canonical"]').getAttribute("href") === "https://shop.miningintelligence.co.zw/products/kwekwe-gold-belt", "canonical product URL is wrong");
+    assert((await page.locator('script[type="application/ld+json"]').count()) > 0, "product schema is missing");
     await page.locator("[data-add-product]").click();
     const drawer = page.locator("[data-cart-drawer]");
     assert(await drawer.isVisible(), "cart drawer is not visible");

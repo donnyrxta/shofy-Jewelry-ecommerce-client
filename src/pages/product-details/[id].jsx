@@ -6,8 +6,10 @@ import ReliefLayout from "@/components/relief/ReliefLayout";
 import { getCatalogueProduct, getCatalogueProducts, getRelatedCatalogueProducts } from "@/data/catalog/catalogue-adapter";
 import { useCart } from "@/components/relief/CartContext";
 import { mediaForRecord } from "@/data/catalog/media";
+import ReliefFaq from "@/components/relief/ReliefFaq";
+import { breadcrumbSchema, faqSchema, productSchema } from "@/data/catalog/seo-content";
 
-export default function ProductDetailsPage({ product, related }) {
+export function ProductDetailsPage({ product, related, canonicalPath = `/products/${product?.slug || ""}` }) {
   const { add } = useCart();
   const [message, setMessage] = useState("");
   if (!product) return <ReliefLayout><main className="zmi-page"><div className="container"><h1>Relief map not found.</h1><Link className="zmi-button zmi-button-primary" href="/shop">Browse relief maps</Link></div></main></ReliefLayout>;
@@ -17,9 +19,15 @@ export default function ProductDetailsPage({ product, related }) {
     add(product);
     setMessage(`${product.title} added to your order request.`);
   };
-  return <ReliefLayout><SEO pageTitle={`${product.title} — ZMI Relief Maps`} /><main className="zmi-detail"><div className="container">
+  const faqs = [
+    { question: "Is this a geological report?", answer: "No. This is a physical raised-relief map object, not a geological report or professional opinion." },
+    { question: "Is the image a finished print?", answer: "No. The current catalogue uses a reusable illustrative mockup. It is not a photograph of a completed print or a map-accurate terrain render." },
+    { question: "How do I order this map?", answer: "Send an order request through the shop. Zimbabwe Mining Intelligence confirms the map, production and delivery details on WhatsApp, then sends a Linkwa payment link manually." },
+    { question: "Does this map establish title, grade, resources or reserves?", answer: product.disclaimer },
+  ];
+  return <ReliefLayout><SEO pageTitle={`${product.title} Relief Map, A3 From US$400 | 01GOLD`} description={`Request ${product.title} as an A3 made-to-order raised-relief geological map object. The public image is an illustrative mockup; final details are confirmed before payment.`} canonicalPath={canonicalPath} image={product.img} schemas={[productSchema(product), breadcrumbSchema([{ name: "01GOLD", path: "/" }, { name: "Shop", path: "/shop" }, { name: product.title, path: canonicalPath }]), faqSchema(faqs)]} /><main className="zmi-detail"><div className="container">
     <nav className="zmi-breadcrumbs" aria-label="Breadcrumb"><Link href="/shop">Relief maps</Link><span>/</span><span>{product.area || product.tags[0]}</span></nav>
-    <div className="zmi-detail-grid"><div className="zmi-detail-visual"><div className="zmi-detail-image"><Image src={product.img} alt={`${product.title} illustrative raised-relief mockup`} width={1200} height={900} priority sizes="(max-width: 991px) 100vw, 58vw" /><span className="zmi-detail-overlay"><strong>{product.title}</strong><small>{product.bulletinId} · {product.province || "Zimbabwe"}</small></span></div><div className="zmi-detail-gallery">{gallery.map((image) => <Image key={image} src={image} alt="" width={180} height={120} sizes="180px" />)}</div><span>{product.bulletinId} · Illustrative product mockup</span></div>
+    <div className="zmi-detail-grid"><div className="zmi-detail-visual"><div className="zmi-detail-image"><Image src={product.img} alt={`${product.title} illustrative mockup of an A3 raised-relief geological map`} width={1200} height={900} priority sizes="(max-width: 991px) 100vw, 58vw" /><span className="zmi-detail-overlay"><strong>{product.title}</strong><small>{product.bulletinId} · {product.province || "Zimbabwe"}</small></span></div><div className="zmi-detail-gallery">{gallery.map((image) => <Image key={image} src={image} alt="" width={180} height={120} sizes="180px" />)}</div><span>{product.bulletinId} · Illustrative product mockup</span></div>
       <div className="zmi-detail-copy"><p className="zmi-eyebrow">{product.children} / {product.bulletinId}</p><h1>{product.title}</h1><p className="zmi-detail-lede">{product.description}</p><div className="zmi-detail-price">{priced ? <><span>From</span> US$400</> : "Price on request"}<small>A3 · Printed to order</small></div>
         <p className="zmi-render-caption">{product.renderCaption}</p>
         <div className="zmi-detail-actions"><button className="zmi-button zmi-button-primary" data-add-product type="button" onClick={addProduct}>{priced ? "Add to order request" : "Request this area"}</button><Link className="zmi-button zmi-button-secondary" href="/contact">How it is made</Link></div>
@@ -29,10 +37,13 @@ export default function ProductDetailsPage({ product, related }) {
       </div>
     </div>
     <section className="zmi-detail-section"><div><p className="zmi-eyebrow">Ordering</p><h2>Confirmed directly. Paid by Linkwa.</h2></div><p>Send the order request and delivery details. Zimbabwe Mining Intelligence confirms the map, production and delivery with you, then sends a Linkwa payment link manually. This site does not take card details.</p></section>
-    {related.length > 0 && <section className="zmi-detail-section"><p className="zmi-eyebrow">Related areas</p><h2>Other ground to inspect.</h2><div className="zmi-related">{related.map((item) => <Link href={`/product-details/${item._id}`} key={item._id}><span>{item.bulletinId}</span>{item.title}<b aria-hidden="true">↗</b></Link>)}</div></section>}
+    <section className="zmi-detail-section"><ReliefFaq faqs={faqs} id="product-questions" /></section>
+    {related.length > 0 && <section className="zmi-detail-section"><p className="zmi-eyebrow">Related areas</p><h2>Other ground to inspect.</h2><div className="zmi-related">{related.map((item) => <Link href={`/products/${item.slug}`} key={item._id}><span>{item.bulletinId}</span>{item.title}<b aria-hidden="true">↗</b></Link>)}</div></section>}
     <div className="zmi-mobile-order"><div><strong>{product.title}</strong><span>{priced ? "From US$400 · A3" : "A3 · Price on request"}</span></div><button className="zmi-button zmi-button-primary" type="button" onClick={addProduct}>Request order</button></div>
   </div></main></ReliefLayout>;
 }
+
+export default ProductDetailsPage;
 
 export function getStaticPaths() {
   return { paths: getCatalogueProducts().map((product) => ({ params: { id: product._id } })), fallback: false };

@@ -9,7 +9,7 @@ export default function SearchPage() {
   const router = useRouter();
   const query = typeof router.query.q === "string" ? router.query.q : "";
   const products = searchCatalogue(query);
-  return <ReliefLayout><SEO pageTitle="Search relief maps" /><main className="zmi-page"><div className="container">
+  return <ReliefLayout><SEO pageTitle="Search Zimbabwe Geological Relief Maps | 01GOLD" description="Search approved Zimbabwe geological map areas by place, province, collection or source description." canonicalPath="/search" noIndex /><main className="zmi-page"><div className="container">
     <div className="zmi-page-heading"><p className="zmi-eyebrow">ZMI Relief Maps / Search</p><h1>Find your ground.</h1><p className="zmi-section-lede">Search by area, province, collection or geological description.</p></div>
     <form className="zmi-search-page-form" action="/search" method="get"><label htmlFor="catalogue-search-page">Search the map catalogue</label><div><input id="catalogue-search-page" key={query} name="q" defaultValue={query} placeholder="Try Kwekwe, Midlands or coalfield" /><button className="zmi-button zmi-button-primary" type="submit">Search maps</button></div></form>
     <div className="zmi-search-summary" aria-live="polite">{query ? <p><strong>{products.length}</strong> {products.length === 1 ? "result" : "results"} for “{query}”</p> : <p>Browse all {products.length} printable map areas.</p>}</div>

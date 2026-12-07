@@ -41,7 +41,7 @@ export default function CheckoutPage() {
 
   const fieldProps = (key) => ({ id: key, name: key, value: form[key], onChange: (event) => set(key, event.target.value), "aria-invalid": Boolean(errors[key]), "aria-describedby": errors[key] ? `${key}-error` : undefined });
 
-  return <ReliefLayout><SEO pageTitle="Order details" /><main className="zmi-page"><div className="container">
+  return <ReliefLayout><SEO pageTitle="Request an 01GOLD Geological Relief Map | ZMI" description="Send a structured order request for an 01GOLD geological relief map. Details are confirmed on WhatsApp before a manual Linkwa payment link is sent." canonicalPath="/checkout" noIndex /><main className="zmi-page"><div className="container">
     <div className="zmi-page-heading"><p className="zmi-eyebrow">ZMI Relief Maps / Order details</p><h1>Send your order request.</h1><p className="zmi-section-lede">This is an order request, not an automatic payment. We confirm the details and send a Linkwa payment link manually.</p></div>
     <div className="zmi-checkout-grid"><form className="zmi-order-form" onSubmit={submit} noValidate>
       <section className="zmi-form-section" aria-labelledby="contact-details-title"><h2 id="contact-details-title">Your details</h2><div className="zmi-form-grid">{fields.map(([key, label, type, autoComplete]) => <label key={key} htmlFor={key}>{label}<input {...fieldProps(key)} type={type} autoComplete={autoComplete} />{errors[key] && <small id={`${key}-error`} className="zmi-field-error">{errors[key]}</small>}</label>)}</div></section>
