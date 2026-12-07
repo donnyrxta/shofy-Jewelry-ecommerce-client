@@ -27,7 +27,7 @@ export function orderReference(date = new Date(), random = Math.random) {
 
 export function buildOrderMessage({ reference, items = [], name, whatsapp, email = "", deliveryLocation, customArea = "", coordinates = "", notes = "", notesTruncated = false, utm = "direct" }) {
   const lines = [
-    "01GOLD order request",
+    "ZMI Relief Maps order request",
     "",
     `Order ref: ${reference}`,
     `Attribution: ${utm}`,

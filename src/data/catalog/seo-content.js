@@ -4,11 +4,11 @@ export const SITE_ID = `${SITE_URL}/#website`;
 
 export const COMMON_FAQS = [
   {
-    question: "What is 01GOLD?",
-    answer: "01GOLD is a line of made-to-order raised-relief geological map objects from Zimbabwe Mining Intelligence. Each listing starts with an approved map area and a source-sheet reference; the final relief geometry and finish are confirmed before production.",
+    question: "What are ZMI Relief Maps?",
+    answer: "ZMI Relief Maps are made-to-order raised-relief geological map objects from Zimbabwe Mining Intelligence. Each listing starts with an approved map area and a source-sheet reference; the final relief geometry and finish are confirmed before production.",
   },
   {
-    question: "How do I order a 01GOLD relief map?",
+    question: "How do I order a ZMI Relief Map?",
     answer: "Choose a map area and send an order request through the shop. Zimbabwe Mining Intelligence confirms the map, production and delivery details on WhatsApp, then sends a Linkwa payment link manually. Nothing is charged automatically on this website.",
   },
   {
@@ -20,8 +20,8 @@ export const COMMON_FAQS = [
     answer: "No. The current catalogue uses reusable illustrative mockups to show the intended physical format and finish direction. They are not photographs of completed prints or map-accurate terrain renders.",
   },
   {
-    question: "Does a 01GOLD relief map establish title, grade, resources or reserves?",
-    answer: "No. A 01GOLD relief map is a physical map object. It does not establish title, grade, resources or reserves, and it does not replace fieldwork, assays or qualified professional review.",
+    question: "Does a ZMI Relief Map establish title, grade, resources or reserves?",
+    answer: "No. A ZMI Relief Map is a physical map object. It does not establish title, grade, resources or reserves, and it does not replace fieldwork, assays or qualified professional review.",
   },
 ];
 
@@ -51,7 +51,7 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": SITE_ID,
-    name: "01GOLD Relief Maps",
+    name: "ZMI Relief Maps",
     url: `${SITE_URL}/`,
     publisher: { "@id": ORGANIZATION_ID },
   };
@@ -89,7 +89,7 @@ export function productSchema(product) {
     "@type": "Product",
     "@id": `${absoluteUrl(path)}#product`,
     name: product.title,
-    brand: { "@type": "Brand", name: "01GOLD" },
+    brand: { "@type": "Brand", name: "ZMI Relief Maps" },
     manufacturer: { "@id": ORGANIZATION_ID },
     description: `${product.title} is a made-to-order A3 raised-relief geological map object. The public image is an illustrative mockup; final relief geometry and finish are confirmed before production.`,
     category: "Geological relief map",

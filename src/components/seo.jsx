@@ -2,8 +2,8 @@ import Head from "next/head";
 import { absoluteUrl, organizationSchema, websiteSchema } from "@/data/catalog/seo-content";
 
 export default function SEO({
-  pageTitle = "01GOLD Geological Relief Maps of Zimbabwe | ZMI",
-  description = "01GOLD makes made-to-order raised-relief geological map objects of Zimbabwe. The Kwekwe Gold Belt is available in A3 from US$400; delivery is confirmed separately.",
+  pageTitle = "ZMI Relief Maps | 3D Geological Maps of Zimbabwe",
+  description = "ZMI Relief Maps presents made-to-order raised-relief geological map objects of Zimbabwe. The Kwekwe Gold Belt is available in A3 from US$400.",
   canonicalPath = "/",
   image = "/products/mockups/hard-rock-1200.webp",
   schemas = [],
@@ -21,7 +21,7 @@ export default function SEO({
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/assets/brand/ZMI_favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="01GOLD Relief Maps" />
+    <meta property="og:site_name" content="ZMI Relief Maps" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

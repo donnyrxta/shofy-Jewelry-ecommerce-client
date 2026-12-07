@@ -54,7 +54,7 @@ export function resolveCatalogueRequest(url) {
     return { data: getRelatedCatalogueProducts(path.split("/").pop() ?? "") };
   }
   if (path === "catalogue/collections") return { result: getCatalogueCollections() };
-  if (path === "catalogue/brands") return { data: [{ _id: "01gold", name: "01GOLD" }] };
+  if (path === "catalogue/brands") return { data: [{ _id: "zmi-relief-maps", name: "ZMI Relief Maps" }] };
   if (path === "catalogue/empty") return { data: [] };
   return null;
 }
