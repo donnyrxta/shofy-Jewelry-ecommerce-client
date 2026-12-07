@@ -11,7 +11,7 @@ test("order intake validates and builds a structured WhatsApp request", () => {
   const reference = orderReference(new Date(2026, 11, 5, 16, 30), () => 0);
   assert.match(reference, /^01G-20261205-1630-[A-Z0-9]{4}$/);
   const message = buildOrderMessage({ ...valid, reference, utm: "meta_kwekwe_v2", items: [kwekwe] });
-  assert.match(message, /01GOLD order request/);
+  assert.match(message, /ZMI Relief Maps order request/);
   assert.match(message, /Attribution: meta_kwekwe_v2/);
   assert.match(message, /Kwekwe Gold Belt Relief Map · B20 · A3 · Quantity 1 · From US\$400 each/);
   assert.match(message, /Linkwa payment link manually/);

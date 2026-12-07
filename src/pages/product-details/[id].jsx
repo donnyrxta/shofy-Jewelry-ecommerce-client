@@ -8,6 +8,9 @@ import { useCart } from "@/components/relief/CartContext";
 import { mediaForRecord } from "@/data/catalog/media";
 import ReliefFaq from "@/components/relief/ReliefFaq";
 import { breadcrumbSchema, faqSchema, productSchema } from "@/data/catalog/seo-content";
+import { formatOptionsForProduct } from "@/data/catalog/format-options";
+import ReliefFormatSelector from "@/components/relief/ReliefFormatSelector";
+import ReliefPriceProof from "@/components/relief/ReliefPriceProof";
 
 export function ProductDetailsPage({ product, related, canonicalPath = `/products/${product?.slug || ""}` }) {
   const { add } = useCart();
@@ -15,9 +18,14 @@ export function ProductDetailsPage({ product, related, canonicalPath = `/product
   if (!product) return <ReliefLayout><main className="zmi-page"><div className="container"><h1>Relief map not found.</h1><Link className="zmi-button zmi-button-primary" href="/shop">Browse relief maps</Link></div></main></ReliefLayout>;
   const priced = Number.isFinite(product.priceUsd);
   const gallery = mediaForRecord(product);
-  const addProduct = () => {
-    add(product);
-    setMessage(`${product.title} added to your order request.`);
+  const formats = formatOptionsForProduct(product);
+  const addProduct = (format = formats.find((item) => item.orderable)) => {
+    if (!format?.orderable) {
+      setMessage(`${format?.name || "This format"} is enquiry only. Use the request form to confirm it.`);
+      return;
+    }
+    add({ ...product, selectedFormat: format.id, selectedFormatName: format.name });
+    setMessage(`${product.displayTitle} added to your order request.`);
   };
   const faqs = [
     { question: "Is this a geological report?", answer: "No. This is a physical raised-relief map object, not a geological report or professional opinion." },
@@ -36,10 +44,11 @@ export function ProductDetailsPage({ product, related, canonicalPath = `/product
         <div className="zmi-provenance"><strong>Map area: {product.area} · {product.bulletinId}</strong><span>Public imagery is a reusable illustrative mockup. Product-specific relief geometry is confirmed before production.</span><span>{product.disclaimer}</span></div>
       </div>
     </div>
-    <section className="zmi-detail-section"><div><p className="zmi-eyebrow">Ordering</p><h2>Confirmed directly. Paid by Linkwa.</h2></div><p>Send the order request and delivery details. Zimbabwe Mining Intelligence confirms the map, production and delivery with you, then sends a Linkwa payment link manually. This site does not take card details.</p></section>
+    <section className="zmi-detail-section"><ReliefFormatSelector product={product} formats={formats} onOrder={addProduct} /></section>
+    <section className="zmi-detail-section"><ReliefPriceProof product={product} /></section>
     <section className="zmi-detail-section"><ReliefFaq faqs={faqs} id="product-questions" /></section>
     {related.length > 0 && <section className="zmi-detail-section"><p className="zmi-eyebrow">Related areas</p><h2>Other ground to inspect.</h2><div className="zmi-related">{related.map((item) => <Link href={`/products/${item.slug}`} key={item._id}><span>{item.bulletinId}</span>{item.title}<b aria-hidden="true">↗</b></Link>)}</div></section>}
-    <div className="zmi-mobile-order"><div><strong>{product.displayTitle}</strong><span>{priced ? "From US$400 · A3" : "A3 · Price on request"}</span></div><button className="zmi-button zmi-button-primary" type="button" onClick={addProduct}>Request order</button></div>
+    <div className="zmi-mobile-order"><div><strong>{product.displayTitle}</strong><span>{priced ? "From US$400 · A3" : "A3 · Price on request"}</span></div><button className="zmi-button zmi-button-primary" type="button" onClick={() => addProduct()}>Request order</button></div>
   </div></main></ReliefLayout>;
 }
 
