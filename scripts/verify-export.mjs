@@ -10,7 +10,7 @@ for (const route of routes) assert.equal(existsSync(path.join(out, route)), true
 const publicImages = new Set();
 for (const product of getCatalogueProducts()) {
   for (const image of product.imageURLs) {
-    assert.match(image.url, /^\/products\/mockups\/(hard-rock|coal|mineral)-1200\.webp$/);
+    assert.match(image.url, /^\/products\/media\/(catalogue|concept|gemini)-|^\/products\/media\/zmi-hero/);
     assert.equal(/sheet-1200|source|render\.webp/i.test(image.url), false, `source image exposed: ${image.url}`);
     const file = path.join(process.cwd(), "public", image.url);
     assert.equal(existsSync(file), true, `missing product image: ${image.url}`);
@@ -20,7 +20,7 @@ for (const product of getCatalogueProducts()) {
   }
   assert.equal("sourceAssets" in product, false, `${product.title} leaked archive source metadata`);
 }
-assert.equal(publicImages.size, 3, `expected exactly three reusable mockup assets, found ${publicImages.size}`);
+assert.ok(publicImages.size >= 15, `expected supplied media library to be used, found ${publicImages.size} assets`);
 assert.equal(existsSync(path.join(out, "products/maps")), false, "private per-map/source image directory leaked into export");
 const home = readFileSync(path.join(out, "index.html"), "utf8");
 assert.match(home, /ZMI Relief Maps/);

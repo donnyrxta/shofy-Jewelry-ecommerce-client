@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ZMI_HERO_MEDIA } from "@/data/catalog/media";
 
 export default function ReliefHero({ product }) {
   return <section className="zmi-hero" data-enter>
@@ -14,8 +15,8 @@ export default function ReliefHero({ product }) {
         <p className="zmi-source-note">Illustrative product mockup · B20 Kwekwe</p>
       </div>
       <Link className="zmi-hero-object" href={`/product-details/${product._id}`} aria-label="Inspect the Kwekwe Gold Belt relief mockup">
-        <Image src={product.img} alt="Illustrative raised-relief product mockup for the Kwekwe Gold Belt" width={1200} height={794} priority sizes="(max-width: 991px) 100vw, 52vw" />
-        <span className="zmi-image-corner" aria-hidden="true">B20 / KWEKWE</span>
+        <Image src={ZMI_HERO_MEDIA} alt="ZMI raised-relief geological map product hero" width={1120} height={1400} priority sizes="(max-width: 991px) 100vw, 52vw" />
+        <span className="zmi-image-corner">B20 / KWEKWE</span><span className="zmi-hero-overlay"><strong>Kwekwe Gold Belt</strong><small>Illustrative relief mockup · A3</small></span>
       </Link>
     </div></div>
   </section>;

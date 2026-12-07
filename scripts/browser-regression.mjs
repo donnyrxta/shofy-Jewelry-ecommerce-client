@@ -59,7 +59,7 @@ try {
     assert(Math.abs(layout.logoY - layout.navY) < 45 && Math.abs(layout.logoY - layout.actionsY) < 45, `header is stacked vertically: ${JSON.stringify(layout)}`);
   });
 
-  await check("hero headline fits and Kwekwe uses a reusable mockup", async () => {
+  await check("hero headline fits and uses the supplied ZMI hero image", async () => {
     const hero = await page.evaluate(() => {
       const h1 = document.querySelector(".zmi-hero h1");
       const copy = document.querySelector(".zmi-hero-copy");
@@ -69,7 +69,7 @@ try {
       return { textRight: range.getBoundingClientRect().right, copyRight: copy.getBoundingClientRect().right, src: image?.getAttribute("src") };
     });
     assert(hero.textRight <= hero.copyRight + 2, `headline overflows its column: ${JSON.stringify(hero)}`);
-    assert(hero.src?.includes("/products/mockups/hard-rock-1200.webp"), `wrong Kwekwe hero image: ${hero.src}`);
+    assert(hero.src?.includes("/products/media/zmi-hero.webp"), `wrong supplied hero image: ${hero.src}`);
   });
 
   await check("every catalogue image renders without exposing source sheets", async () => {

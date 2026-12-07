@@ -1,8 +1,10 @@
+import { mediaForRecord } from "./media.js";
+
 export const TECHNICAL_DISCLAIMER =
   "This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.";
 
 export function toShofyProduct(record) {
-  const images = record.images?.length ? record.images : ["/products/mockups/hard-rock-1200.webp"];
+  const images = mediaForRecord(record);
   const image = images[0];
   return {
     _id: record.id,

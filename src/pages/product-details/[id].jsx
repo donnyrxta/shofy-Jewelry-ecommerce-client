@@ -5,19 +5,21 @@ import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
 import { getCatalogueProduct, getCatalogueProducts, getRelatedCatalogueProducts } from "@/data/catalog/catalogue-adapter";
 import { useCart } from "@/components/relief/CartContext";
+import { mediaForRecord } from "@/data/catalog/media";
 
 export default function ProductDetailsPage({ product, related }) {
   const { add } = useCart();
   const [message, setMessage] = useState("");
   if (!product) return <ReliefLayout><main className="zmi-page"><div className="container"><h1>Relief map not found.</h1><Link className="zmi-button zmi-button-primary" href="/shop">Browse relief maps</Link></div></main></ReliefLayout>;
   const priced = Number.isFinite(product.priceUsd);
+  const gallery = mediaForRecord(product);
   const addProduct = () => {
     add(product);
     setMessage(`${product.title} added to your order request.`);
   };
   return <ReliefLayout><SEO pageTitle={`${product.title} — ZMI Relief Maps`} /><main className="zmi-detail"><div className="container">
     <nav className="zmi-breadcrumbs" aria-label="Breadcrumb"><Link href="/shop">Relief maps</Link><span>/</span><span>{product.area || product.tags[0]}</span></nav>
-    <div className="zmi-detail-grid"><div className="zmi-detail-visual"><div className="zmi-detail-image"><Image src={product.img} alt={`${product.title} illustrative raised-relief mockup`} width={1200} height={900} priority sizes="(max-width: 991px) 100vw, 58vw" /></div><span>{product.bulletinId} · Illustrative product mockup</span></div>
+    <div className="zmi-detail-grid"><div className="zmi-detail-visual"><div className="zmi-detail-image"><Image src={product.img} alt={`${product.title} illustrative raised-relief mockup`} width={1200} height={900} priority sizes="(max-width: 991px) 100vw, 58vw" /><span className="zmi-detail-overlay"><strong>{product.title}</strong><small>{product.bulletinId} · {product.province || "Zimbabwe"}</small></span></div><div className="zmi-detail-gallery">{gallery.map((image) => <Image key={image} src={image} alt="" width={180} height={120} sizes="180px" />)}</div><span>{product.bulletinId} · Illustrative product mockup</span></div>
       <div className="zmi-detail-copy"><p className="zmi-eyebrow">{product.children} / {product.bulletinId}</p><h1>{product.title}</h1><p className="zmi-detail-lede">{product.description}</p><div className="zmi-detail-price">{priced ? <><span>From</span> US$400</> : "Price on request"}<small>A3 · Printed to order</small></div>
         <p className="zmi-render-caption">{product.renderCaption}</p>
         <div className="zmi-detail-actions"><button className="zmi-button zmi-button-primary" data-add-product type="button" onClick={addProduct}>{priced ? "Add to order request" : "Request this area"}</button><Link className="zmi-button zmi-button-secondary" href="/contact">How it is made</Link></div>
