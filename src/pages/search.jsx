@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useRouter } from "next/router";
 import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
@@ -12,6 +13,6 @@ export default function SearchPage() {
     <div className="zmi-page-heading"><p className="zmi-eyebrow">ZMI Relief Maps / Search</p><h1>Find your ground.</h1><p className="zmi-section-lede">Search by area, province, collection or geological description.</p></div>
     <form className="zmi-search-page-form" action="/search" method="get"><label htmlFor="catalogue-search-page">Search the map catalogue</label><div><input id="catalogue-search-page" key={query} name="q" defaultValue={query} placeholder="Try Kwekwe, Midlands or coalfield" /><button className="zmi-button zmi-button-primary" type="submit">Search maps</button></div></form>
     <div className="zmi-search-summary" aria-live="polite">{query ? <p><strong>{products.length}</strong> {products.length === 1 ? "result" : "results"} for “{query}”</p> : <p>Browse all {products.length} printable map areas.</p>}</div>
-    {products.length ? <ReliefProductGrid products={products} /> : <div className="zmi-empty-state"><h2>No map areas found.</h2><p>Try a broader area or province, or request a custom area directly.</p><a className="zmi-button zmi-button-primary" href="/checkout">Request your area</a></div>}
+    {products.length ? <ReliefProductGrid products={products} /> : <div className="zmi-empty-state"><h2>No map areas found.</h2><p>Try a broader area or province, or request a custom area directly.</p><Link className="zmi-button zmi-button-primary" href="/checkout">Request your area</Link></div>}
   </div></main></ReliefLayout>;
 }
