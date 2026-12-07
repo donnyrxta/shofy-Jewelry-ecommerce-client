@@ -4,7 +4,8 @@ import path from "node:path";
 import { getCatalogueProducts } from "../src/data/catalog/catalogue-adapter.js";
 
 const out = path.resolve(process.cwd(), "out");
-const routes = ["index.html", "shop.html", "cart.html", "checkout.html", "contact.html", "search.html", "order-request-sent.html", "404.html"];
+const routes = ["index.html", "shop.html", "cart.html", "checkout.html", "contact.html", "corporate.html", "search.html", "order-request-sent.html", "404.html"];
+for (const bulletin of [...new Set(getCatalogueProducts().map((product) => product.bulletinId.toLowerCase()))]) routes.push(`sources/${bulletin}.html`);
 for (const product of getCatalogueProducts()) {
   routes.push(`product-details/${product._id}.html`);
   routes.push(`products/${product.slug}.html`);
@@ -26,7 +27,7 @@ for (const product of getCatalogueProducts()) {
 assert.ok(publicImages.size >= 15, `expected supplied media library to be used, found ${publicImages.size} assets`);
 assert.equal(existsSync(path.join(out, "products/maps")), false, "private per-map/source image directory leaked into export");
 const home = readFileSync(path.join(out, "index.html"), "utf8");
-assert.match(home, /01GOLD geological relief maps of Zimbabwe/i);
+assert.match(home, /ZMI geological relief maps of Zimbabwe/i);
 assert.match(home, /ZMI_primary_stacked\.svg/);
 assert.match(home, /FAQPage/);
 assert.match(home, /sitemap/);

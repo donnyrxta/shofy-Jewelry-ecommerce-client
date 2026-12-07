@@ -6,7 +6,9 @@ const urls = [
   ["/", "1.0"],
   ["/shop", "0.9"],
   ["/contact", "0.7"],
+  ["/corporate", "0.7"],
   ["/checkout", "0.6"],
+  ...[...new Set(getCatalogueProducts().map((product) => product.bulletinId.toLowerCase()))].map((bulletin) => [`/sources/${bulletin}`, "0.7"]),
   ...getCatalogueProducts().map((product) => [`/products/${product.slug}`, "0.8"]),
 ];
 const lastmod = new Date().toISOString().slice(0, 10);

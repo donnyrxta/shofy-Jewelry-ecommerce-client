@@ -12,6 +12,10 @@ export function getCatalogueProduct(id) {
   return products.find((product) => product._id === id || product.slug === id);
 }
 
+export function getCatalogueProductsByBulletin(bulletinId) {
+  return products.filter((product) => product.bulletinId.toLowerCase() === String(bulletinId).toLowerCase());
+}
+
 export function getRelatedCatalogueProducts(id) {
   const product = getCatalogueProduct(id);
   if (!product) return [];

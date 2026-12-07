@@ -8,8 +8,10 @@ test("format selector exposes three options with only the verified current forma
   const formats = formatOptionsForProduct(product);
   assert.deepEqual(formats.map(({ id }) => id), ["plate", "slab", "section"]);
   assert.equal(formats.filter((format) => format.orderable).length, 1);
-  assert.equal(formats.find((format) => format.id === "section").priceLabel, "From US$400");
+  assert.equal(formats.find((format) => format.id === "section").priceLabel, "From US$395");
   assert.equal(formats.find((format) => format.id === "section").orderable, true);
+  assert.equal(formats.find((format) => format.id === "plate").priceLabel, "US$1,950");
   assert.equal(formats.find((format) => format.id === "plate").orderable, false);
+  assert.equal(formats.find((format) => format.id === "slab").priceLabel, "US$780");
   assert.equal(formats.find((format) => format.id === "slab").orderable, false);
 });

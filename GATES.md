@@ -21,3 +21,13 @@ Scope: ship a truthful, responsive, premium ZMI relief-map storefront on the exi
 
 - [ ] G4: final visual review covers home, shop, product, cart, checkout and order-sent screens
   EVIDENCE: pending
+
+- [ ] G5: channel, source and Tier 0 catalogue contracts pass
+  CHECK: node --test scripts/channel-offers.test.mjs
+  EXPECT: # fail 0
+  EVIDENCE: pending
+
+- [ ] G6: corporate and source routes are included in the generated export manifest
+  CHECK: node scripts/verify-export.mjs
+  EXPECT: EXPORT CHECKS PASSED
+  EVIDENCE: pending

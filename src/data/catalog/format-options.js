@@ -1,19 +1,18 @@
 export function formatOptionsForProduct(product) {
-  const sectionLabel = Number.isFinite(product.priceUsd) ? `From US$${product.priceUsd}` : "Price confirmed after request";
   return [
     {
       id: "plate",
       name: "The Plate",
-      description: "A future premium format requiring verified mounting, numbering and certificate records.",
-      priceLabel: "Enquire",
+      description: "A premium format requiring verified mounting, numbering and certificate records.",
+      priceLabel: "US$1,950",
       actionLabel: "Ask about the Plate",
       orderable: false,
     },
     {
       id: "slab",
       name: "The Slab",
-      description: "A future larger-format offer requiring verified object and production specifications.",
-      priceLabel: "Enquire",
+      description: "A larger relief format requiring verified object and production specifications.",
+      priceLabel: "US$780",
       actionLabel: "Ask about the Slab",
       orderable: false,
     },
@@ -21,7 +20,7 @@ export function formatOptionsForProduct(product) {
       id: "section",
       name: "The Section",
       description: "The current A3 made-to-order relief format listed for this area.",
-      priceLabel: sectionLabel,
+      priceLabel: Number.isFinite(product.priceUsd) ? `From US$${product.priceUsd}` : "Price confirmed after request",
       actionLabel: product.launchStatus === "flagship" ? "Add to order request" : "Request this area",
       orderable: true,
       recommended: true,
