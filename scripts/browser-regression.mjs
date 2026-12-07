@@ -59,7 +59,7 @@ try {
     assert(Math.abs(layout.logoY - layout.navY) < 45 && Math.abs(layout.logoY - layout.actionsY) < 45, `header is stacked vertically: ${JSON.stringify(layout)}`);
   });
 
-  await check("hero headline fits and Kwekwe uses its own source sheet", async () => {
+  await check("hero headline fits and Kwekwe uses a reusable mockup", async () => {
     const hero = await page.evaluate(() => {
       const h1 = document.querySelector(".zmi-hero h1");
       const copy = document.querySelector(".zmi-hero-copy");
@@ -69,21 +69,23 @@ try {
       return { textRight: range.getBoundingClientRect().right, copyRight: copy.getBoundingClientRect().right, src: image?.getAttribute("src") };
     });
     assert(hero.textRight <= hero.copyRight + 2, `headline overflows its column: ${JSON.stringify(hero)}`);
-    assert(hero.src?.includes("/kwekwe-gold-belt/sheet-1200.webp"), `wrong Kwekwe hero image: ${hero.src}`);
+    assert(hero.src?.includes("/products/mockups/hard-rock-1200.webp"), `wrong Kwekwe hero image: ${hero.src}`);
   });
 
-  await check("every catalogue image renders", async () => {
+  await check("every catalogue image renders without exposing source sheets", async () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await sleep(800);
     const broken = await page.evaluate(() => [...document.images].filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
     assert(broken.length === 0, `broken images: ${broken.join(", ")}`);
+    const publicImages = await page.evaluate(() => [...document.images].map((image) => image.currentSrc || image.src));
+    assert(publicImages.every((url) => !/sheet-1200|source|render\.webp/i.test(url)), `source image exposed: ${publicImages.join(", ")}`);
   });
 
   await check("search filters the catalogue from the query string", async () => {
     await page.goto(`${base}/search.html?q=Shamva`, { waitUntil: "networkidle" });
     const cards = await page.locator(".zmi-product-card").allTextContents();
-    assert(cards.length === 1, `expected one result, got ${cards.length}`);
-    assert(cards[0].includes("Shamva and Mazowe"), `wrong result: ${cards[0]}`);
+    assert(cards.length >= 2, `expected the Shamva listings, got ${cards.length}`);
+    assert(cards.every((card) => /Shamva/i.test(card)), `wrong result: ${cards.join(" | ")}`);
   });
 
   await check("adding a product opens a working cart drawer", async () => {
@@ -131,8 +133,8 @@ try {
     assert(!cart || cart === "[]", "cart was not cleared by Done");
   });
 
-  await check("no forbidden backend, payment, auth or font requests occur", async () => {
-    const forbidden = requests.filter((url) => /shofy-backend|stripe\.com|accounts\.google|fonts\.googleapis/i.test(url));
+  await check("no source sheets or forbidden backend, payment, auth or font requests occur", async () => {
+    const forbidden = requests.filter((url) => /sheet-1200|source|render\.webp|shofy-backend|stripe\.com|accounts\.google|fonts\.googleapis/i.test(url));
     assert(forbidden.length === 0, forbidden.join(", "));
   });
 } catch (error) {

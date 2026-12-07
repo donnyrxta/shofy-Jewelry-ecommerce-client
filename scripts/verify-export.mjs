@@ -7,14 +7,21 @@ const out = path.resolve(process.cwd(), "out");
 const routes = ["index.html", "shop.html", "cart.html", "checkout.html", "contact.html", "search.html", "order-request-sent.html", "404.html"];
 for (const product of getCatalogueProducts()) routes.push(`product-details/${product._id}.html`);
 for (const route of routes) assert.equal(existsSync(path.join(out, route)), true, `missing exported route: ${route}`);
+const publicImages = new Set();
 for (const product of getCatalogueProducts()) {
   for (const image of product.imageURLs) {
+    assert.match(image.url, /^\/products\/mockups\/(hard-rock|coal|mineral)-1200\.webp$/);
+    assert.equal(/sheet-1200|source|render\.webp/i.test(image.url), false, `source image exposed: ${image.url}`);
     const file = path.join(process.cwd(), "public", image.url);
     assert.equal(existsSync(file), true, `missing product image: ${image.url}`);
     assert.equal(existsSync(path.join(out, image.url)), true, `image absent from export: ${image.url}`);
     assert.ok(statSync(file).size < 500_000, `product image is too large: ${image.url}`);
+    publicImages.add(image.url);
   }
+  assert.equal("sourceAssets" in product, false, `${product.title} leaked archive source metadata`);
 }
+assert.equal(publicImages.size, 3, `expected exactly three reusable mockup assets, found ${publicImages.size}`);
+assert.equal(existsSync(path.join(out, "products/maps")), false, "private per-map/source image directory leaked into export");
 const home = readFileSync(path.join(out, "index.html"), "utf8");
 assert.match(home, /ZMI Relief Maps/);
 assert.match(home, /ZMI_primary_stacked\.svg/);

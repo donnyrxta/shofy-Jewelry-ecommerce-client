@@ -2,7 +2,7 @@ export const TECHNICAL_DISCLAIMER =
   "This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.";
 
 export function toShofyProduct(record) {
-  const images = record.images?.length ? record.images : [`/products/maps/${record.slug}/sheet-1200.webp`];
+  const images = record.images?.length ? record.images : ["/products/mockups/hard-rock-1200.webp"];
   const image = images[0];
   return {
     _id: record.id,
@@ -19,7 +19,7 @@ export function toShofyProduct(record) {
     parent: "Relief Maps",
     children: record.collection,
     brand: { name: "ZMI Relief Maps" },
-    bulletinId: record.bulletinId ?? record.sourceAssets[0]?.path.match(/(B\d+)/i)?.[1]?.toUpperCase() ?? "Map source",
+    bulletinId: record.bulletinId,
     category: { name: "Relief Maps" },
     tags: [record.area, record.province].filter(Boolean),
     img: image,
@@ -37,8 +37,6 @@ export function toShofyProduct(record) {
     launchStatus: record.launchStatus,
     imageKind: record.imageKind,
     renderCaption: record.renderCaption,
-    sourceAssets: record.sourceAssets,
-    sourceAssetCount: record.sourceAssets.length,
     disclaimer: TECHNICAL_DISCLAIMER,
   };
 }
