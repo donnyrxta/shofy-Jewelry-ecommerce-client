@@ -1,0 +1,45 @@
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import SEO from "@/components/seo";
+import ReliefLayout from "@/components/relief/ReliefLayout";
+import { useCart } from "@/components/relief/CartContext";
+
+export default function OrderRequestSentPage() {
+  const router = useRouter();
+  const { clear } = useCart();
+  const [message, setMessage] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
+  const reference = typeof router.query.ref === "string" ? router.query.ref : "";
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.sessionStorage.getItem("zmi_order_request") || "null");
+      if (saved?.message) setMessage(saved.message);
+    } catch { setMessage(""); }
+  }, []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopyStatus("Order request copied.");
+    } catch {
+      const textarea = document.querySelector("[data-order-fallback]");
+      textarea?.focus();
+      textarea?.select();
+      setCopyStatus("Select and copy the order request text.");
+    }
+  };
+
+  const done = () => {
+    clear();
+    window.sessionStorage.removeItem("zmi_order_request");
+    router.push("/shop");
+  };
+
+  return <ReliefLayout><SEO pageTitle="Order request prepared" /><main className="zmi-page zmi-sent-page"><div className="container"><div className="zmi-sent-card"><p className="zmi-eyebrow">Order request / {reference || "Ready"}</p><h1>Your request is ready for WhatsApp.</h1><p className="zmi-section-lede">We have your order request {reference}. We will confirm the details on WhatsApp and send a Linkwa payment link manually. <strong>Nothing has been charged.</strong></p>
+    {message ? <><label className="zmi-fallback-label" htmlFor="order-fallback">Copyable order request</label><textarea id="order-fallback" data-order-fallback className="zmi-order-result" readOnly value={message} onFocus={(event) => event.target.select()} /><div className="zmi-actions"><button className="zmi-button zmi-button-secondary" data-copy-order type="button" onClick={copy}>Copy request</button><a className="zmi-button zmi-button-primary" href={`https://wa.me/27660085136?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">Open WhatsApp</a></div>{copyStatus && <p role="status">{copyStatus}</p>}</> : <p>Your copyable request is not available in this browser session. You can still return to the catalogue or contact us directly.</p>}
+    <div className="zmi-sent-next"><p>Done with this request?</p><button className="zmi-button zmi-button-primary" data-order-done type="button" onClick={done}>Done — return to maps</button></div>
+    <Link className="zmi-text-link" href="/checkout">Edit order details</Link>
+  </div></div></main></ReliefLayout>;
+}

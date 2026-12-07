@@ -1,0 +1,150 @@
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("/home/gully/.agents/skills/replica/scripts/node_modules/playwright");
+const port = 4176;
+const base = process.env.ZMI_PREVIEW_URL || `http://127.0.0.1:${port}`;
+const server = process.env.ZMI_PREVIEW_URL ? null : spawn(process.execPath, ["scripts/static-server.mjs"], { env: { ...process.env, PORT: String(port) }, stdio: ["ignore", "pipe", "pipe"] });
+const failures = [];
+const requests = [];
+let browser;
+
+const check = async (name, run) => {
+  try {
+    await run();
+    console.log(`PASS ${name}`);
+  } catch (error) {
+    failures.push(`${name}: ${error.message}`);
+    console.error(`FAIL ${name}: ${error.message}`);
+  }
+};
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+try {
+  if (server) {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("Static server did not start")), 10000);
+      server.stdout.on("data", (data) => {
+        if (data.toString().includes("STATIC SERVER READY")) { clearTimeout(timer); resolve(); }
+      });
+      server.stderr.on("data", (data) => process.stderr.write(data));
+      server.once("error", reject);
+    });
+  }
+  browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.addInitScript(() => {
+    window.open = (url) => { window.__openedOrderUrl = url; return null; };
+  });
+  const page = await context.newPage();
+  page.on("request", (request) => requests.push(request.url()));
+
+  await check("desktop header uses the official logo on one aligned row", async () => {
+    await page.goto(`${base}/`, { waitUntil: "networkidle" });
+    const layout = await page.evaluate(() => {
+      const logo = document.querySelector(".zmi-shofy-brand img");
+      const nav = document.querySelector(".zmi-shofy-nav");
+      const actions = document.querySelector(".zmi-shofy-actions");
+      if (!logo || !nav || !actions) return { missing: true };
+      const l = logo.getBoundingClientRect();
+      const n = nav.getBoundingClientRect();
+      const a = actions.getBoundingClientRect();
+      return { src: logo.getAttribute("src"), logoY: l.y, navY: n.y, actionsY: a.y, naturalWidth: logo.naturalWidth };
+    });
+    assert(!layout.missing, "header elements are missing");
+    assert(layout.src?.includes("ZMI_primary_stacked.svg"), `wrong header logo: ${layout.src}`);
+    assert(layout.naturalWidth > 0, "header logo did not render");
+    assert(Math.abs(layout.logoY - layout.navY) < 45 && Math.abs(layout.logoY - layout.actionsY) < 45, `header is stacked vertically: ${JSON.stringify(layout)}`);
+  });
+
+  await check("hero headline fits and Kwekwe uses its own source sheet", async () => {
+    const hero = await page.evaluate(() => {
+      const h1 = document.querySelector(".zmi-hero h1");
+      const copy = document.querySelector(".zmi-hero-copy");
+      const image = document.querySelector(".zmi-hero-object img");
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      return { textRight: range.getBoundingClientRect().right, copyRight: copy.getBoundingClientRect().right, src: image?.getAttribute("src") };
+    });
+    assert(hero.textRight <= hero.copyRight + 2, `headline overflows its column: ${JSON.stringify(hero)}`);
+    assert(hero.src?.includes("/kwekwe-gold-belt/sheet-1200.webp"), `wrong Kwekwe hero image: ${hero.src}`);
+  });
+
+  await check("every catalogue image renders", async () => {
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await sleep(800);
+    const broken = await page.evaluate(() => [...document.images].filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
+    assert(broken.length === 0, `broken images: ${broken.join(", ")}`);
+  });
+
+  await check("search filters the catalogue from the query string", async () => {
+    await page.goto(`${base}/search.html?q=Shamva`, { waitUntil: "networkidle" });
+    const cards = await page.locator(".zmi-product-card").allTextContents();
+    assert(cards.length === 1, `expected one result, got ${cards.length}`);
+    assert(cards[0].includes("Shamva and Mazowe"), `wrong result: ${cards[0]}`);
+  });
+
+  await check("adding a product opens a working cart drawer", async () => {
+    await page.goto(`${base}/product-details/kwekwe-gold-belt-relief-map.html`, { waitUntil: "networkidle" });
+    await page.locator("[data-add-product]").click();
+    const drawer = page.locator("[data-cart-drawer]");
+    assert(await drawer.isVisible(), "cart drawer is not visible");
+    assert((await drawer.textContent()).includes("Kwekwe Gold Belt"), "cart drawer does not contain the selected product");
+    await page.locator("[data-cart-close]").click();
+    assert(!(await drawer.isVisible()), "cart drawer did not close");
+  });
+
+  await check("mobile menu and layout work at 390px", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${base}/`, { waitUntil: "networkidle" });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "page has horizontal overflow");
+    const toggle = page.locator("[data-menu-toggle]");
+    assert(await toggle.count() === 1, "mobile menu button is missing");
+    await toggle.click();
+    assert(await toggle.getAttribute("aria-expanded") === "true", "menu does not expose its expanded state");
+    assert(await page.locator("[data-mobile-menu]").isVisible(), "mobile menu did not open");
+    await toggle.click();
+  });
+
+  await check("custom-area order reaches the sent page with a copy fallback", async () => {
+    await page.goto(`${base}/checkout.html`, { waitUntil: "networkidle" });
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[name="name"]').fill("Ada Mapmaker");
+    await page.locator('[name="whatsapp"]').fill("+263771234567");
+    await page.locator('[name="deliveryLocation"]').fill("Kwekwe, Zimbabwe");
+    await page.locator('[name="customArea"]').fill("Battlefields");
+    await page.locator('[name="manualPaymentAccepted"]').check();
+    await page.locator('[name="disclaimerAccepted"]').check();
+    await page.locator('.zmi-order-form button[type="submit"]').click();
+    await page.waitForURL(/order-request-sent/, { timeout: 8000 });
+    assert((await page.locator("main").textContent()).includes("Nothing has been charged"), "payment clarification is missing");
+    const fallback = await page.locator("[data-order-fallback]").inputValue();
+    assert(fallback.includes("Custom area: Battlefields"), "custom area is missing from the fallback");
+    assert(await page.locator("[data-copy-order]").count() === 1, "copy button is missing");
+    assert(await page.evaluate(() => window.__openedOrderUrl?.startsWith("https://wa.me/27660085136?text=")), "WhatsApp order URL was not opened");
+    await page.locator("[data-order-done]").click();
+    await page.waitForURL(/shop/);
+    const cart = await page.evaluate(() => localStorage.getItem("01gold_order_request_cart"));
+    assert(!cart || cart === "[]", "cart was not cleared by Done");
+  });
+
+  await check("no forbidden backend, payment, auth or font requests occur", async () => {
+    const forbidden = requests.filter((url) => /shofy-backend|stripe\.com|accounts\.google|fonts\.googleapis/i.test(url));
+    assert(forbidden.length === 0, forbidden.join(", "));
+  });
+} catch (error) {
+  failures.push(`browser setup: ${error.stack || error.message}`);
+  console.error(error);
+} finally {
+  if (browser) await browser.close();
+  if (server) server.kill("SIGTERM");
+}
+
+if (failures.length) {
+  console.error(`\n${failures.length} browser check(s) failed.`);
+  process.exit(1);
+}
+console.log("BROWSER REGRESSION PASSED");

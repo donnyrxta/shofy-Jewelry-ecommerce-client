@@ -1,4 +1,17 @@
+import { useRouter } from "next/router";
 import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
 import ReliefProductGrid from "@/components/relief/ReliefProductGrid";
-export default function SearchPage() { return <ReliefLayout><SEO pageTitle="Search relief maps" /><main className="zmi-page"><div className="container"><p className="zmi-eyebrow">01GOLD / SEARCH</p><h1>Find an area.</h1><p className="zmi-section-lede">Use the catalogue to browse source-backed relief-map areas.</p></div><ReliefProductGrid /></main></ReliefLayout>; }
+import { searchCatalogue } from "@/data/catalog/catalogue-adapter";
+
+export default function SearchPage() {
+  const router = useRouter();
+  const query = typeof router.query.q === "string" ? router.query.q : "";
+  const products = searchCatalogue(query);
+  return <ReliefLayout><SEO pageTitle="Search relief maps" /><main className="zmi-page"><div className="container">
+    <div className="zmi-page-heading"><p className="zmi-eyebrow">ZMI Relief Maps / Search</p><h1>Find your ground.</h1><p className="zmi-section-lede">Search by area, province, collection or geological description.</p></div>
+    <form className="zmi-search-page-form" action="/search" method="get"><label htmlFor="catalogue-search-page">Search the map catalogue</label><div><input id="catalogue-search-page" key={query} name="q" defaultValue={query} placeholder="Try Kwekwe, Midlands or coalfield" /><button className="zmi-button zmi-button-primary" type="submit">Search maps</button></div></form>
+    <div className="zmi-search-summary" aria-live="polite">{query ? <p><strong>{products.length}</strong> {products.length === 1 ? "result" : "results"} for “{query}”</p> : <p>Browse all {products.length} printable map areas.</p>}</div>
+    {products.length ? <ReliefProductGrid products={products} /> : <div className="zmi-empty-state"><h2>No map areas found.</h2><p>Try a broader area or province, or request a custom area directly.</p><a className="zmi-button zmi-button-primary" href="/checkout">Request your area</a></div>}
+  </div></main></ReliefLayout>;
+}

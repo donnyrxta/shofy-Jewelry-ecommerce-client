@@ -1,16 +1,58 @@
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/router";
 import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
 import { useCart } from "@/components/relief/CartContext";
-import { buildOrderMessage, orderReference, validateOrder } from "@/data/catalog/order-request";
+import { buildWhatsAppUrl, orderReference, validateOrder } from "@/data/catalog/order-request";
+
+const initialForm = { name: "", whatsapp: "", email: "", deliveryLocation: "", customArea: "", coordinates: "", notes: "", manualPaymentAccepted: false, disclaimerAccepted: false };
+const fields = [
+  ["name", "Name", "text", "name"],
+  ["whatsapp", "WhatsApp number", "tel", "tel"],
+  ["email", "Email (optional)", "email", "email"],
+  ["deliveryLocation", "Delivery city and country", "text", "address-level2"],
+];
 
 export default function CheckoutPage() {
-  const { items } = useCart();
-  const [form, setForm] = useState({ name: "", whatsapp: "", email: "", deliveryLocation: "", notes: "", manualPaymentAccepted: false, disclaimerAccepted: false });
+  const { items, subtotal } = useCart();
+  const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState("");
+  const router = useRouter();
   const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
-  const submit = (event) => { event.preventDefault(); const next = validateOrder(form); setErrors(next); if (Object.keys(next).length) return; const message = buildOrderMessage({ ...form, items, reference: orderReference(), utm: typeof window !== "undefined" ? sessionStorage.getItem("01gold_utm") || "direct" : "direct" }); setSubmitted(message); window.open(`https://wa.me/27660085136?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer"); };
-  return <ReliefLayout><SEO pageTitle="Order details" /><main className="zmi-page"><div className="container"><p className="zmi-eyebrow">01GOLD / ORDER DETAILS</p><h1>Send your order request.</h1><p className="zmi-section-lede">This is an order request, not an automatic payment. We confirm the details and send a Linkwa payment link manually.</p>{items.length === 0 ? <p>Your basket is empty. <Link href="/shop">Choose a relief map ↗</Link></p> : <form className="zmi-order-form" onSubmit={submit} noValidate><div className="zmi-order-items">{items.map((item) => <p key={item._id}>{item.title} · {item.size} · Quantity {item.orderQuantity}</p>)}</div>{[["name","Name","text"],["whatsapp","WhatsApp number","tel"],["email","Email (optional)","email"],["deliveryLocation","Delivery city and country","text"]].map(([key,label,type]) => <label key={key}>{label}<input type={type} value={form[key]} onChange={(e) => set(key,e.target.value)} />{errors[key] && <small>{errors[key]}</small>}</label>)}<label>Notes (optional)<textarea value={form.notes} onChange={(e) => set("notes",e.target.value)} maxLength={500} /></label><label className="zmi-consent"><input type="checkbox" checked={form.manualPaymentAccepted} onChange={(e) => set("manualPaymentAccepted",e.target.checked)} />I understand this is an order request, not an automatic payment. Zimbabwe Mining Intelligence will confirm the order details and send a Linkwa payment link manually.</label>{errors.manualPaymentAccepted && <small>{errors.manualPaymentAccepted}</small>}<label className="zmi-consent"><input type="checkbox" checked={form.disclaimerAccepted} onChange={(e) => set("disclaimerAccepted",e.target.checked)} />I understand this service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.</label>{errors.disclaimerAccepted && <small>{errors.disclaimerAccepted}</small>}<button className="zmi-button zmi-button-primary" type="submit">SEND ORDER REQUEST ON WHATSAPP ↗</button>{submitted && <pre className="zmi-order-result">{submitted}</pre>}</form>}</div></main></ReliefLayout>;
+
+  const submit = (event) => {
+    event.preventDefault();
+    const nextErrors = validateOrder(form, items);
+    setErrors(nextErrors);
+    const keys = Object.keys(nextErrors);
+    if (keys.length) {
+      document.getElementById(keys[0])?.focus();
+      return;
+    }
+    const reference = orderReference();
+    const payload = { ...form, items, reference, utm: window.sessionStorage.getItem("01gold_utm") || "direct" };
+    const url = buildWhatsAppUrl(payload);
+    const message = decodeURIComponent(url.split("?text=")[1]);
+    window.sessionStorage.setItem("zmi_order_request", JSON.stringify({ reference, message }));
+    window.open(url, "_blank", "noopener,noreferrer");
+    router.push(`/order-request-sent?ref=${encodeURIComponent(reference)}`);
+  };
+
+  const fieldProps = (key) => ({ id: key, name: key, value: form[key], onChange: (event) => set(key, event.target.value), "aria-invalid": Boolean(errors[key]), "aria-describedby": errors[key] ? `${key}-error` : undefined });
+
+  return <ReliefLayout><SEO pageTitle="Order details" /><main className="zmi-page"><div className="container">
+    <div className="zmi-page-heading"><p className="zmi-eyebrow">ZMI Relief Maps / Order details</p><h1>Send your order request.</h1><p className="zmi-section-lede">This is an order request, not an automatic payment. We confirm the details and send a Linkwa payment link manually.</p></div>
+    <div className="zmi-checkout-grid"><form className="zmi-order-form" onSubmit={submit} noValidate>
+      <section className="zmi-form-section" aria-labelledby="contact-details-title"><h2 id="contact-details-title">Your details</h2><div className="zmi-form-grid">{fields.map(([key, label, type, autoComplete]) => <label key={key} htmlFor={key}>{label}<input {...fieldProps(key)} type={type} autoComplete={autoComplete} />{errors[key] && <small id={`${key}-error`} className="zmi-field-error">{errors[key]}</small>}</label>)}</div></section>
+      <section className="zmi-form-section" aria-labelledby="custom-area-title"><h2 id="custom-area-title">Your own area <span>{items.length ? "(optional)" : "(required for an empty basket)"}</span></h2><p>Send the nearest town, claim area or coordinates for a source and production check.</p><div className="zmi-form-grid"><label htmlFor="customArea">Area or nearest town<input {...fieldProps("customArea")} type="text" placeholder="e.g. Battlefields" />{errors.customArea && <small id="customArea-error" className="zmi-field-error">{errors.customArea}</small>}</label><label htmlFor="coordinates">Coordinates (optional)<input {...fieldProps("coordinates")} type="text" inputMode="decimal" />{errors.coordinates && <small id="coordinates-error" className="zmi-field-error">{errors.coordinates}</small>}</label></div></section>
+      <section className="zmi-form-section" aria-labelledby="notes-title"><h2 id="notes-title">Order notes</h2><label htmlFor="notes">Notes (optional)<textarea {...fieldProps("notes")} maxLength={500} />{errors.notes && <small id="notes-error" className="zmi-field-error">{errors.notes}</small>}<span className="zmi-character-count">{form.notes.length}/500</span></label></section>
+      <div className="zmi-consents"><label className="zmi-consent" htmlFor="manualPaymentAccepted"><input id="manualPaymentAccepted" name="manualPaymentAccepted" type="checkbox" checked={form.manualPaymentAccepted} onChange={(event) => set("manualPaymentAccepted", event.target.checked)} aria-invalid={Boolean(errors.manualPaymentAccepted)} aria-describedby={errors.manualPaymentAccepted ? "manualPaymentAccepted-error" : undefined} /><span>I understand this is an order request, not an automatic payment. Zimbabwe Mining Intelligence will confirm the order details and send a Linkwa payment link manually.</span></label>{errors.manualPaymentAccepted && <small id="manualPaymentAccepted-error" className="zmi-field-error">{errors.manualPaymentAccepted}</small>}
+        <label className="zmi-consent" htmlFor="disclaimerAccepted"><input id="disclaimerAccepted" name="disclaimerAccepted" type="checkbox" checked={form.disclaimerAccepted} onChange={(event) => set("disclaimerAccepted", event.target.checked)} aria-invalid={Boolean(errors.disclaimerAccepted)} aria-describedby={errors.disclaimerAccepted ? "disclaimerAccepted-error" : undefined} /><span>I understand this service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.</span></label>{errors.disclaimerAccepted && <small id="disclaimerAccepted-error" className="zmi-field-error">{errors.disclaimerAccepted}</small>}</div>
+      {Object.keys(errors).length > 0 && <p className="zmi-form-status" role="alert">Check the {Object.keys(errors).length} highlighted {Object.keys(errors).length === 1 ? "field" : "fields"}.</p>}
+      <button className="zmi-button zmi-button-primary" type="submit">Send order request on WhatsApp <span aria-hidden="true">↗</span></button><p className="zmi-form-note">A copyable fallback appears on the next screen. Nothing is charged.</p>
+    </form>
+    <aside className="zmi-checkout-summary"><p className="zmi-eyebrow">Request summary</p>{items.length ? <><div className="zmi-checkout-items">{items.map((item) => <div key={item._id}><img src={item.img} alt="" /><p><strong>{item.title}</strong><span>{item.bulletinId} · A3 · Qty {item.orderQuantity}</span></p><b>{Number.isFinite(item.priceUsd) ? `US$${item.priceUsd * item.orderQuantity}` : "On request"}</b></div>)}</div><div className="zmi-checkout-total"><span>Priced items subtotal</span><strong>US${subtotal.toLocaleString()}</strong></div></> : <div className="zmi-checkout-empty"><p>No listed maps in your basket.</p><p>Use the custom-area fields to start a request, or <Link href="/shop">choose a relief map</Link>.</p></div>}<div className="zmi-checkout-assurance"><p><strong>Manual confirmation</strong>Map, production and delivery details are checked before payment.</p><p><strong>No card details</strong>Payment follows through a Linkwa link sent manually.</p></div></aside>
+    </div>
+  </div></main></ReliefLayout>;
 }

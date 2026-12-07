@@ -9,10 +9,28 @@ import { useCart } from "@/components/relief/CartContext";
 export default function ProductDetailsPage({ product, related }) {
   const { add } = useCart();
   const [message, setMessage] = useState("");
-  if (!product) return <ReliefLayout><main className="zmi-page"><div className="container"><h1>Relief map not found.</h1></div></main></ReliefLayout>;
+  if (!product) return <ReliefLayout><main className="zmi-page"><div className="container"><h1>Relief map not found.</h1><Link className="zmi-button zmi-button-primary" href="/shop">Browse relief maps</Link></div></main></ReliefLayout>;
   const priced = Number.isFinite(product.priceUsd);
-  const image = product.imageURLs[0]?.url;
-  return <ReliefLayout><SEO pageTitle={`${product.title} — ZMI Relief Maps`} /><main className="zmi-detail"><div className="container"><div className="zmi-detail-grid"><div className="zmi-detail-image"><Image src={image} alt={`${product.title} geological map`} width={1200} height={800} /></div><div className="zmi-detail-copy"><p className="zmi-eyebrow">{product.children}</p><h1>{product.title}</h1><p className="zmi-detail-lede">{product.description}</p><div className="zmi-detail-price">{priced ? "From US$400" : "Price confirmed after request"}<span>A3 · Printed to order</span></div><p className="zmi-render-caption">{product.renderCaption}</p><button className="zmi-button zmi-button-primary" onClick={() => { if (priced) { add(product); setMessage("Added to your order request."); } else { setMessage("This area is ready to request. Send the details for a price confirmation."); } }}>{priced ? "ADD TO ORDER REQUEST" : "REQUEST THIS AREA"}</button>{message && <p className="zmi-success" role="status">{message} <Link href="/cart">Continue to order details ↗</Link></p>}<div className="zmi-provenance"><strong>Source-backed product</strong><span>{product.sourceAssetCount} archived map source{product.sourceAssetCount === 1 ? "" : "s"} recorded for this area.</span><span>{product.disclaimer}</span></div></div></div><section className="zmi-detail-section"><p className="zmi-eyebrow">ORDERING</p><h2>Confirmed directly, paid by manual Linkwa link.</h2><p>Send the order request, we confirm the details and delivery with you, then create and send a Linkwa payment link manually. This site does not take card details.</p></section>{related.length > 0 && <section className="zmi-detail-section"><p className="zmi-eyebrow">RELATED AREAS</p><div className="zmi-related">{related.map((item) => <Link href={`/product-details/${item._id}`} key={item._id}>{item.title} ↗</Link>)}</div></section>}</div></main></ReliefLayout>;
+  const source = product.sourceAssets[0];
+  const addProduct = () => {
+    add(product);
+    setMessage(`${product.title} added to your order request.`);
+  };
+  return <ReliefLayout><SEO pageTitle={`${product.title} — ZMI Relief Maps`} /><main className="zmi-detail"><div className="container">
+    <nav className="zmi-breadcrumbs" aria-label="Breadcrumb"><Link href="/shop">Relief maps</Link><span>/</span><span>{product.area || product.tags[0]}</span></nav>
+    <div className="zmi-detail-grid"><div className="zmi-detail-visual"><div className="zmi-detail-image"><Image src={product.img} alt={`${product.title} archived geological source sheet`} width={1200} height={900} priority sizes="(max-width: 991px) 100vw, 58vw" /></div><span>{product.bulletinId} · Archived source sheet</span></div>
+      <div className="zmi-detail-copy"><p className="zmi-eyebrow">{product.children} / {product.bulletinId}</p><h1>{product.title}</h1><p className="zmi-detail-lede">{product.description}</p><div className="zmi-detail-price">{priced ? <><span>From</span> US$400</> : "Price on request"}<small>A3 · Printed to order</small></div>
+        <p className="zmi-render-caption">{product.renderCaption}</p>
+        <div className="zmi-detail-actions"><button className="zmi-button zmi-button-primary" data-add-product type="button" onClick={addProduct}>{priced ? "Add to order request" : "Request this area"}</button><Link className="zmi-button zmi-button-secondary" href="/contact">How it is made</Link></div>
+        {message && <p className="zmi-success" role="status">{message}</p>}
+        <dl className="zmi-product-specs"><div><dt>Format</dt><dd>A3</dd></div><div><dt>Production</dt><dd>Printed to order</dd></div><div><dt>Payment</dt><dd>Manual Linkwa link</dd></div></dl>
+        <div className="zmi-provenance"><strong>Source sheet: {product.bulletinId}, {source.sheetTitle}.</strong><span>{product.sourceAssetCount} archived map source{product.sourceAssetCount === 1 ? "" : "s"} recorded for this area.</span><span>{product.disclaimer}</span></div>
+      </div>
+    </div>
+    <section className="zmi-detail-section"><div><p className="zmi-eyebrow">Ordering</p><h2>Confirmed directly. Paid by Linkwa.</h2></div><p>Send the order request and delivery details. Zimbabwe Mining Intelligence confirms the map, production and delivery with you, then sends a Linkwa payment link manually. This site does not take card details.</p></section>
+    {related.length > 0 && <section className="zmi-detail-section"><p className="zmi-eyebrow">Related areas</p><h2>Other ground to inspect.</h2><div className="zmi-related">{related.map((item) => <Link href={`/product-details/${item._id}`} key={item._id}><span>{item.bulletinId}</span>{item.title}<b aria-hidden="true">↗</b></Link>)}</div></section>}
+    <div className="zmi-mobile-order"><div><strong>{product.title}</strong><span>{priced ? "From US$400 · A3" : "A3 · Price on request"}</span></div><button className="zmi-button zmi-button-primary" type="button" onClick={addProduct}>Request order</button></div>
+  </div></main></ReliefLayout>;
 }
 
 export function getStaticPaths() {

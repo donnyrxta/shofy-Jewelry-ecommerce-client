@@ -19,6 +19,7 @@ export function toShofyProduct(record) {
     parent: "Relief Maps",
     children: record.collection,
     brand: { name: "ZMI Relief Maps" },
+    bulletinId: record.bulletinId ?? record.sourceAssets[0]?.path.match(/(B\d+)/i)?.[1]?.toUpperCase() ?? "Map source",
     category: { name: "Relief Maps" },
     tags: [record.area, record.province].filter(Boolean),
     img: image,

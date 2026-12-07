@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import {
   getCatalogueProduct,
@@ -8,20 +10,42 @@ import {
   searchCatalogue,
 } from "../src/data/catalog/catalogue-adapter.js";
 
-test("catalogue exposes multiple map products with Kwekwe as the only priced item", () => {
+test("catalogue lists only printable maps, with Kwekwe first and as the only priced item", () => {
   const products = getCatalogueProducts();
-  assert.ok(products.length >= 6);
-  assert.equal(products.find((product) => product.slug === "kwekwe-gold-belt").price, 400);
+  assert.equal(products.length, 9);
+  assert.equal(products[0].slug, "kwekwe-gold-belt");
+  assert.equal(products[0].price, 400);
   assert.equal(products.filter((product) => Number.isFinite(product.priceUsd)).length, 1);
   assert.equal(products.some((product) => /bulletin|report|chemical|palaeontology/i.test(product.title)), false);
+  for (const product of products) {
+    assert.equal(product.productType, "relief-map");
+    assert.deepEqual(product.availableSizes, ["A3"]);
+    assert.deepEqual(product.reviews, []);
+    assert.ok(product.sourceAssets.length > 0);
+    for (const source of product.sourceAssets) assert.match(source.sha256, /^[a-f0-9]{64}$/);
+  }
 });
 
 test("catalogue lookup, search and related products use local data", () => {
-  const kwekwe = getCatalogueProduct("b20-kwekwe");
-  assert.equal(kwekwe.title, "Kwekwe Gold Belt");
+  const kwekwe = getCatalogueProduct("kwekwe-gold-belt-relief-map");
+  assert.equal(kwekwe.title, "Kwekwe Gold Belt Relief Map");
   assert.equal(searchCatalogue("shamva")[0].title, "Shamva and Mazowe");
-  assert.equal(getRelatedCatalogueProducts("b20-kwekwe").length, 4);
-  assert.equal(resolveCatalogueRequest("catalogue/product/b20-kwekwe").title, "Kwekwe Gold Belt");
+  assert.equal(searchCatalogue("Matabeleland").length, 3);
+  assert.equal(getRelatedCatalogueProducts("kwekwe-gold-belt-relief-map").length, 4);
+  assert.equal(resolveCatalogueRequest("catalogue/product/kwekwe-gold-belt-relief-map").title, "Kwekwe Gold Belt Relief Map");
   assert.equal(resolveCatalogueRequest("catalogue/all").data.length, getCatalogueProducts().length);
   assert.equal(resolveCatalogueRequest("catalogue/collections").result.length > 0, true);
+});
+
+test("every public product image exists locally and Kwekwe never uses the mislabeled Hwange render", () => {
+  for (const product of getCatalogueProducts()) {
+    for (const image of product.imageURLs) {
+      assert.equal(image.url.startsWith("/products/maps/"), true, `${product.title} must use a local product image`);
+      assert.equal(existsSync(path.join(process.cwd(), "public", image.url)), true, `${product.title} is missing ${image.url}`);
+    }
+  }
+  const kwekwe = getCatalogueProduct("kwekwe-gold-belt-relief-map");
+  assert.equal(kwekwe.img, "/products/maps/kwekwe-gold-belt/sheet-1200.webp");
+  assert.equal(kwekwe.imageURLs.some((image) => image.url.endsWith("/render.webp")), false);
+  assert.match(kwekwe.renderCaption, /sheet image/i);
 });

@@ -1,17 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function ReliefProductCard({ product }) {
+export default function ReliefProductCard({ product, index = 0 }) {
   const requestOnly = !Number.isFinite(product.priceUsd);
   return <article className="zmi-product-card">
-    <Link href={`/product-details/${product._id}`} className="zmi-product-image">
-      <Image src={product.img} alt={`${product.title} geological map`} width={1200} height={800} />
+    <Link href={`/product-details/${product._id}`} className="zmi-product-image" aria-label={`View ${product.title}`}>
+      <Image src={product.img} alt={`${product.title} archived geological source sheet`} width={1200} height={900} loading="lazy" sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, 33vw" />
+      <span className="zmi-card-number">{String(index + 1).padStart(2, "0")}</span>
     </Link>
     <div className="zmi-product-body">
-      <p className="zmi-card-kicker">{product.children}</p>
+      <p className="zmi-card-kicker">{product.bulletinId} · {product.children}</p>
       <h3><Link href={`/product-details/${product._id}`}>{product.title}</Link></h3>
-      <p className="zmi-card-meta">A3 · {requestOnly ? "Request this area" : "From US$400"}</p>
-      <Link className="zmi-card-link" href={`/product-details/${product._id}`}>{requestOnly ? "REQUEST THIS AREA ↗" : "VIEW THE RELIEF ↗"}</Link>
+      <p className="zmi-card-meta">{product.tags[1] || "Zimbabwe"} · A3</p>
+      <div className="zmi-card-bottom"><strong>{requestOnly ? "Price on request" : "From US$400"}</strong><Link className="zmi-card-link" href={`/product-details/${product._id}`} aria-label={`${requestOnly ? "Request" : "View"} ${product.title}`}>{requestOnly ? "Request area" : "View relief"}<span aria-hidden="true"> ↗</span></Link></div>
     </div>
   </article>;
 }

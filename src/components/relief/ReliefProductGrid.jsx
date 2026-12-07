@@ -1,8 +1,8 @@
 import { getCatalogueProducts } from "@/data/catalog/catalogue-adapter";
 import ReliefProductCard from "./ReliefProductCard";
 
-export default function ReliefProductGrid({ limit }) {
-  const products = getCatalogueProducts();
-  const visibleProducts = limit ? products.slice(0, limit) : products;
-  return <div className="container"><div className="zmi-product-grid">{visibleProducts.map((product) => <ReliefProductCard key={product._id} product={product} />)}</div></div>;
+export default function ReliefProductGrid({ products, limit }) {
+  const catalogue = products || getCatalogueProducts();
+  const visibleProducts = limit ? catalogue.slice(0, limit) : catalogue;
+  return <div className="zmi-product-grid">{visibleProducts.map((product, index) => <ReliefProductCard key={product._id} product={product} index={index} />)}</div>;
 }
