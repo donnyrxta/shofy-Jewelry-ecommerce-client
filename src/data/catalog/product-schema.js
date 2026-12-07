@@ -1,4 +1,5 @@
 import { mediaForRecord } from "./media.js";
+import { displayNameForRecord } from "./display-names.js";
 
 export const TECHNICAL_DISCLAIMER =
   "This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.";
@@ -6,12 +7,15 @@ export const TECHNICAL_DISCLAIMER =
 export function toShofyProduct(record) {
   const images = mediaForRecord(record);
   const image = images[0];
+  const display = displayNameForRecord(record);
   return {
     _id: record.id,
     id: record.id,
     slug: record.slug,
     title: record.name,
     name: record.name,
+    displayTitle: display.displayTitle,
+    displaySubtitle: display.displaySubtitle,
     price: record.priceUsd ?? 0,
     priceUsd: record.priceUsd ?? null,
     discount: 0,
@@ -22,6 +26,8 @@ export function toShofyProduct(record) {
     children: record.collection,
     brand: { name: "ZMI Relief Maps" },
     bulletinId: record.bulletinId,
+    area: record.area,
+    province: record.province,
     category: { name: "Relief Maps" },
     tags: [record.area, record.province].filter(Boolean),
     img: image,
