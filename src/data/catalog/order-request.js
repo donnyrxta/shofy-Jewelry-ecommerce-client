@@ -31,7 +31,7 @@ export function buildOrderMessage({ reference, items = [], name, whatsapp, email
     "",
     `Order ref: ${reference}`,
     `Attribution: ${utm}`,
-    ...items.map((item) => `${item.displayTitle || item.title} · ${item.bulletinId || "Map source"} · ${item.size || "A3"} · Quantity ${item.orderQuantity}${Number.isFinite(item.priceUsd) ? " · From US$400 each" : " · Price to confirm"}${item.selectedFormatName ? ` · ${item.selectedFormatName}` : ""}`),
+    ...items.map((item) => `${item.displayTitle || item.title} · ${item.bulletinId || "Map source"} · ${item.size || "A3"} · Quantity ${item.orderQuantity}${Number.isFinite(item.priceUsd) ? " · From US$400.95 each" : " · Price to confirm"}${item.selectedFormatName ? ` · ${item.selectedFormatName}` : ""}`),
     customArea.trim() ? `Custom area: ${customArea.trim()}` : "",
     coordinates.trim() ? `Coordinates: ${coordinates.trim()}` : "",
     "",

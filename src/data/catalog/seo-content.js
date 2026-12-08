@@ -13,7 +13,7 @@ export const COMMON_FAQS = [
   },
   {
     question: "How much does the Kwekwe Gold Belt relief map cost?",
-    answer: "The Kwekwe Gold Belt relief map is available in A3 format from US$400. Delivery is confirmed separately before payment.",
+    answer: "The Kwekwe Gold Belt relief map is available in A3 format from US$400.95. Delivery is confirmed separately before payment.",
   },
   {
     question: "Is the product image a photograph of a finished print?",

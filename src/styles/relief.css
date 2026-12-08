@@ -220,14 +220,20 @@ img { max-width: 100%; }
 .zmi-format-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr); gap: 48px; align-items: end; }
 .zmi-format-heading h2, .zmi-price-proof h2 { margin: 0; font-size: clamp(32px, 4vw, 56px); letter-spacing: -.06em; line-height: .94; }
 .zmi-format-heading > p, .zmi-price-proof > div > p:not(.zmi-eyebrow) { max-width: 500px; margin: 0; color: var(--zmi-muted); font-size: 15px; line-height: 1.6; }
-.zmi-format-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 42px; }
+.zmi-format-options { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; margin-top: 42px; }
 .zmi-format-card { position: relative; display: flex; min-height: 180px; flex-direction: column; align-items: stretch; gap: 22px; padding: 22px; border: 1px solid var(--zmi-rule); background: var(--zmi-paper); color: var(--zmi-ink); text-align: left; cursor: pointer; transition: border-color .2s var(--zmi-ease), background .2s var(--zmi-ease), transform .2s var(--zmi-ease); }
 .zmi-format-card:hover, .zmi-format-card.is-selected { border-color: var(--zmi-ink); background: var(--zmi-surface); transform: translateY(-2px); }
 .zmi-format-card.is-selected { border-top: 3px solid var(--zmi-accent); }
 .zmi-format-card-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
 .zmi-format-card-top strong { font-size: 20px; letter-spacing: -.03em; }
-.zmi-format-card-top b { color: var(--zmi-muted); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.zmi-format-card-top b { color: var(--zmi-ink); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.zmi-format-card .zmi-format-status { color: var(--zmi-muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .zmi-format-card > span:last-child { max-width: 270px; color: var(--zmi-muted); font-size: 13px; line-height: 1.5; }
+.zmi-format-card--plate { min-height: 205px; background: var(--zmi-ink); color: var(--zmi-paper); }
+.zmi-format-card--plate .zmi-format-status, .zmi-format-card--plate > span:last-child { color: #d1d5cc; }
+.zmi-format-card--plate .zmi-format-card-top b { color: var(--zmi-paper); }
+.zmi-format-card--slab { min-height: 192px; }
+.zmi-format-card--section { min-height: 180px; }
 .zmi-format-badge { position: absolute; top: -1px; right: 14px; padding: 4px 7px; background: var(--zmi-accent); color: var(--zmi-ink); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .zmi-format-action { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--zmi-ink); }
 .zmi-format-action > div { display: flex; flex-direction: column; gap: 3px; }

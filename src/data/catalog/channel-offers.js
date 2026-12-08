@@ -14,7 +14,7 @@ export function channelOffers(product) {
       id: "local",
       label: "Local / WhatsApp",
       title: `Payable Ground — ${product.area}`,
-      detail: "USD-only pricing. The Kwekwe A3 relief is US$400; WhatsApp confirms the area and collection route.",
+      detail: "USD-only pricing. The Kwekwe A3 relief is US$400.95; WhatsApp confirms the area and collection route.",
       href: campaignWhatsAppUrl(product),
       cta: "Request on WhatsApp",
     },

@@ -19,6 +19,6 @@ export function productCopyFor(product) {
     whatYouReceive: `You receive an A3 raised-relief map object of ${place}, printed to order after confirmation.`,
     sourceNote: `This product is connected to catalogue source reference ${source}. The reference identifies the listed area and archive context; the product itself is a physical raised-relief map object.`,
     imageDisclosure: product.renderCaption,
-    whatsappText: `Hello ZMI Relief Maps. I want to request the ${product.displayTitle}, A3, from US$400. Source reference: ${source}. Please confirm production and delivery details.`,
+    whatsappText: `Hello ZMI Relief Maps. I want to request the ${product.displayTitle}, A3, from US$400.95. Source reference: ${source}. Please confirm production and delivery details.`,
   };
 }

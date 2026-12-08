@@ -14,7 +14,7 @@ export default function ReliefHero({ product }) {
                 <span className="zmi-native-hero-kicker">ZMI RELIEF MAPS · KWEKWE GOLD BELT · B20</span>
                 <h1 className="tp-slider-title">Zimbabwe’s ground, raised.</h1>
                 <p className="zmi-native-hero-lede">A tactile A3 relief map of the Kwekwe greenstone belt, made to order for the desk, the boardroom, or the person who knows the ground.</p>
-                <p className="zmi-native-hero-price"><span>From</span> US$400 <small>A3 · Printed to order · Delivery confirmed separately</small></p>
+                <p className="zmi-native-hero-price"><span>From</span> US$400.95 <small>A3 · Printed to order · Delivery confirmed separately</small></p>
                 <div className="tp-slider-btn zmi-native-hero-actions">
                   <a href={campaignWhatsAppUrl(product)} className="tp-btn tp-btn-2 zmi-native-hero-primary">Request on WhatsApp <span aria-hidden="true">↗</span></a>
                   <Link href={`/products/${product.slug}`} className="zmi-native-hero-secondary">Inspect the relief</Link>

@@ -1,4 +1,4 @@
-export const CAMPAIGN_PRICE_USD = 400;
+export const CAMPAIGN_PRICE_USD = 400.95;
 export const WHATSAPP_NUMBER = "27660085136";
 
 export function campaignWhatsAppMessage(product) {

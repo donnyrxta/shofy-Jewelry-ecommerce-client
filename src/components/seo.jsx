@@ -3,7 +3,7 @@ import { absoluteUrl, organizationSchema, websiteSchema } from "@/data/catalog/s
 
 export default function SEO({
   pageTitle = "ZMI Relief Maps | 3D Geological Maps of Zimbabwe",
-  description = "ZMI Relief Maps presents made-to-order raised-relief geological map objects of Zimbabwe. The Kwekwe Gold Belt is available in A3 from US$400.",
+  description = "ZMI Relief Maps presents made-to-order raised-relief geological map objects of Zimbabwe. The Kwekwe Gold Belt is available in A3 from US$400.95.",
   canonicalPath = "/",
   image = "/products/mockups/hard-rock-1200.webp",
   schemas = [],

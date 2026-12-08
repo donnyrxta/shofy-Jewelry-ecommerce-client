@@ -14,7 +14,7 @@ export default function ReliefProductCard({ product, index = 0 }) {
       <p className="zmi-card-kicker">{product.bulletinId} · {product.children}</p>
       <h3><Link href={`/products/${product.slug}`}>{product.displayTitle}</Link></h3>
       <p className="zmi-card-meta">{product.tags[1] || "Zimbabwe"} · A3 · Source sheet {product.bulletinId}</p>
-      <div className="zmi-card-bottom"><strong>{requestOnly ? "Price confirmed after request" : "A3 · From US$400"}</strong><Link className="zmi-card-link" href={`/products/${product.slug}`} aria-label={`${requestOnly ? "Request" : "View"} ${product.displayTitle}`}>{requestOnly ? "Request area" : "View relief"}<span aria-hidden="true"> ↗</span></Link></div>
+      <div className="zmi-card-bottom"><strong>{requestOnly ? "Price confirmed after request" : "A3 · From US$400.95"}</strong><Link className="zmi-card-link" href={`/products/${product.slug}`} aria-label={`${requestOnly ? "Request" : "View"} ${product.displayTitle}`}>{requestOnly ? "Request area" : "View relief"}<span aria-hidden="true"> ↗</span></Link></div>
     </div>
   </article>;
 }

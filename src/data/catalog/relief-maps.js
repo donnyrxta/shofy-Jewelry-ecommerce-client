@@ -10,7 +10,7 @@ export const reliefMaps = [
     area: "Kwekwe",
     province: "Midlands",
     collection: "Gold Belts",
-    priceUsd: 400,
+    priceUsd: 400.95,
     sizes: ["A3"],
     launchStatus: "flagship",
     imageKind: "illustrative-mockup",
