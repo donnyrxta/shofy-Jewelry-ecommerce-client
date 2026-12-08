@@ -1,5 +1,6 @@
 import { mediaForRecord } from "./media.js";
 import { displayNameForRecord } from "./display-names.js";
+import { productCopyFor } from "./product-copy.js";
 
 export const TECHNICAL_DISCLAIMER =
   "This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.";
@@ -8,6 +9,7 @@ export function toShofyProduct(record) {
   const images = mediaForRecord(record);
   const image = images[0];
   const display = displayNameForRecord(record);
+  const copy = productCopyFor({ ...record, displayTitle: display.displayTitle, displaySubtitle: display.displaySubtitle });
   return {
     _id: record.id,
     id: record.id,
@@ -36,7 +38,8 @@ export function toShofyProduct(record) {
       url,
       color: { name: "Geological surface", clrCode: "#7e8069" },
     })),
-    description: record.description,
+    description: copy.shortDescription,
+    copy,
     reviews: [],
     createdAt: record.createdAt ?? null,
     availableSizes: record.sizes,
