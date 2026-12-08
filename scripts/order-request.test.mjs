@@ -4,7 +4,7 @@ import * as orderRequest from "../src/data/catalog/order-request.js";
 
 const { buildOrderMessage, orderReference, validateOrder } = orderRequest;
 const valid = { name: "Ada Mapmaker", whatsapp: "+263771234567", email: "ada@example.com", deliveryLocation: "Kwekwe, Zimbabwe", customArea: "", coordinates: "", notes: "Boardroom piece", manualPaymentAccepted: true, disclaimerAccepted: true };
-const kwekwe = { title: "Kwekwe Gold Belt Relief Map", bulletinId: "B20", size: "A3", orderQuantity: 1, priceUsd: 395 };
+const kwekwe = { title: "Kwekwe Gold Belt Relief Map", bulletinId: "B20", size: "A3", orderQuantity: 1, priceUsd: 400 };
 
 test("order intake validates and builds a structured WhatsApp request", () => {
   assert.deepEqual(validateOrder(valid, [kwekwe]), {});
@@ -13,14 +13,14 @@ test("order intake validates and builds a structured WhatsApp request", () => {
   const message = buildOrderMessage({ ...valid, reference, utm: "meta_kwekwe_v2", items: [kwekwe] });
   assert.match(message, /ZMI Relief Maps order request/);
   assert.match(message, /Attribution: meta_kwekwe_v2/);
-  assert.match(message, /Kwekwe Gold Belt Relief Map · B20 · A3 · Quantity 1 · From US\$395 each/);
+  assert.match(message, /Kwekwe Gold Belt Relief Map · B20 · A3 · Quantity 1 · From US\$400 each/);
   assert.match(message, /Linkwa payment link manually/);
 });
 
 test("unpriced request-area item is still a request and does not claim a price", () => {
   const message = buildOrderMessage({ ...valid, email: "", notes: "", reference: "01G-20261205-1630-K7Q9", items: [{ title: "Mutare", bulletinId: "B32", size: "A3", orderQuantity: 1 }] });
   assert.match(message, /Mutare · B32 · A3 · Quantity 1 · Price to confirm/);
-  assert.equal(message.includes("From US$395"), false);
+  assert.equal(message.includes("From US$400"), false);
 });
 
 test("an empty basket requires a custom area and includes optional coordinates", () => {

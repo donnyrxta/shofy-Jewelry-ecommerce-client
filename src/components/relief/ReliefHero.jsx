@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ZMI_HERO_MEDIA } from "@/data/catalog/media";
+import { campaignWhatsAppUrl } from "@/data/catalog/campaign-offer";
 
 export default function ReliefHero({ product }) {
   return <section className="tp-slider-area zmi-native-hero p-relative z-index-1">
@@ -15,8 +16,8 @@ export default function ReliefHero({ product }) {
                 <p className="zmi-native-hero-lede">A tactile A3 relief map of the Kwekwe greenstone belt, made to order for the desk, the boardroom, or the person who knows the ground.</p>
                 <p className="zmi-native-hero-price"><span>From</span> US$400 <small>A3 · Printed to order · Delivery confirmed separately</small></p>
                 <div className="tp-slider-btn zmi-native-hero-actions">
-                  <Link href={`/products/${product.slug}`} className="tp-btn tp-btn-2 zmi-native-hero-primary">View the Kwekwe relief <span aria-hidden="true">↗</span></Link>
-                  <Link href="/shop" className="zmi-native-hero-secondary">Browse map areas</Link>
+                  <a href={campaignWhatsAppUrl(product)} className="tp-btn tp-btn-2 zmi-native-hero-primary">Request on WhatsApp <span aria-hidden="true">↗</span></a>
+                  <Link href={`/products/${product.slug}`} className="zmi-native-hero-secondary">Inspect the relief</Link>
                 </div>
                 <p className="zmi-native-hero-proof"><strong>Source-led.</strong> Public imagery is an illustrative mockup; final relief details are confirmed before production.</p>
               </div>

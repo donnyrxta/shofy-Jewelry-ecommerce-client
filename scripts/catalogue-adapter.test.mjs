@@ -14,7 +14,7 @@ test("catalogue lists only printable maps, with Kwekwe first and as the only pri
   const products = getCatalogueProducts();
   assert.equal(products.length, 56);
   assert.equal(products[0].slug, "kwekwe-gold-belt");
-  assert.equal(products[0].price, 395);
+  assert.equal(products[0].price, 400);
   assert.equal(products.filter((product) => Number.isFinite(product.priceUsd)).length, 1);
   assert.equal(products.some((product) => /bulletin|report|chemical|palaeontology/i.test(product.title)), false);
   for (const product of products) {

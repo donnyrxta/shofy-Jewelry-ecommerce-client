@@ -5,7 +5,7 @@ OWNS: src/**, scripts/**, public/products/maps/**, docs/**, next.config.js, pack
 Scope: ship a truthful, responsive, premium ZMI relief-map storefront on the existing Shofy/Next.js static-export stack.
 
 - [ ] G1: catalogue, naming, format and order-request regression tests pass
-  CHECK: node --test scripts/catalogue-adapter.test.mjs scripts/order-request.test.mjs scripts/naming-layer.test.mjs scripts/format-options.test.mjs
+  CHECK: node --test scripts/catalogue-adapter.test.mjs scripts/order-request.test.mjs scripts/naming-layer.test.mjs scripts/format-options.test.mjs scripts/channel-offers.test.mjs scripts/campaign-offer.test.mjs scripts/product-copy.test.mjs
   EXPECT: # fail 0
   EVIDENCE: pending
 
