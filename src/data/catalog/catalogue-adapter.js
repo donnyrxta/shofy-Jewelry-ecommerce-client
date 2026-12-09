@@ -33,7 +33,7 @@ export function searchCatalogue(query = "") {
   const needle = query.trim().toLowerCase();
   if (!needle) return products;
   return products.filter((product) =>
-    [product.title, product.description, product.parent, product.children, ...product.tags]
+    [product.title, product.description, product.parent, product.children, product.bulletinId, product.copy?.sourceSubject, product.copy?.shortDescription, ...product.tags]
       .join(" ")
       .toLowerCase()
       .includes(needle),

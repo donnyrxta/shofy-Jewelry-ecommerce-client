@@ -1,8 +1,8 @@
 const features = [
-  ["01", "Hand-painted geology", "The mapped surface prepared as a tactile object."],
-  ["02", "3D-printed terrain", "Raised terrain produced for the selected map area."],
-  ["03", "Made to order", "A3 format, printed after order confirmation."],
-  ["04", "Manual payment", "A Linkwa link sent after the details are confirmed."],
+  ["01", "Source-linked map detail", "The area and bulletin reference stay visible."],
+  ["02", "Raised printed relief", "Geological surface detail you can see and feel."],
+  ["03", "Made to order in Zimbabwe", "A3 format, printed after order confirmation."],
+  ["04", "Confirm before payment", "Map, production and delivery checked before Linkwa."],
 ];
 
 export default function ReliefFeatureStrip() {

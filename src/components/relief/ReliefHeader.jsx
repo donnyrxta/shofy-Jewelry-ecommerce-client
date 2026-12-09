@@ -4,9 +4,9 @@ import { useCart } from "./CartContext";
 export default function ReliefHeader() {
   const { quantity } = useCart();
   return <>
-    <div className="zmi-announcement">HAND-FINISHED RELIEF MAPS · PRINTED TO ORDER IN ZIMBABWE</div>
+    <div className="zmi-announcement">RAISED PRINTED GEOLOGICAL MAPS · DETAIL YOU CAN SEE AND FEEL</div>
     <header className="zmi-header">
-      <div className="zmi-header-top"><div className="zmi-header-wrap"><span>3D geological relief maps of Zimbabwe</span><span>Printed by Zimbabwe Mining Intelligence</span></div></div>
+      <div className="zmi-header-top"><div className="zmi-header-wrap"><span>Raised printed geological maps of Zimbabwe</span><span>Printed by Zimbabwe Mining Intelligence</span></div></div>
       <div className="zmi-header-main"><div className="zmi-header-wrap zmi-header-row">
         <Link className="zmi-logo-link" href="/" aria-label="ZMI Relief Maps home"><img src="/assets/brand/ZMI_primary_stacked.svg" width="148" height="50" alt="Zimbabwe Mining Intelligence" /></Link>
         <nav className="zmi-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/shop">Relief maps</Link><Link href="/contact">How it is made</Link><Link href="/checkout">Order details</Link></nav>

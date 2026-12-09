@@ -27,7 +27,8 @@ for (const product of getCatalogueProducts()) {
 assert.ok(publicImages.size >= 15, `expected supplied media library to be used, found ${publicImages.size} assets`);
 assert.equal(existsSync(path.join(out, "products/maps")), false, "private per-map/source image directory leaked into export");
 const home = readFileSync(path.join(out, "index.html"), "utf8");
-assert.match(home, /ZMI geological relief maps of Zimbabwe/i);
+assert.match(home, /raised printed geological maps of Zimbabwe/i);
+assert.match(home, /detail you can see and feel/i);
 assert.match(home, /ZMI_primary_stacked\.svg/);
 assert.match(home, /FAQPage/);
 assert.match(home, /sitemap/);

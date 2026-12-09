@@ -4,24 +4,32 @@ export const SITE_ID = `${SITE_URL}/#website`;
 
 export const COMMON_FAQS = [
   {
-    question: "What are ZMI Relief Maps?",
-    answer: "ZMI Relief Maps are made-to-order raised-relief geological map objects from Zimbabwe Mining Intelligence. Each listing starts with an approved map area and a source-sheet reference; the final relief geometry and finish are confirmed before production.",
+    question: "What are ZMI raised printed geological maps?",
+    answer: "They are made-to-order A3 physical maps with raised, tactile surface detail. Each listing names its Zimbabwean map area and bulletin source reference; final crop, relief geometry and finish are confirmed before production.",
+  },
+  {
+    question: "What map detail can I see and feel?",
+    answer: "The raised print gives source-linked surface detail and geological treatment a physical form you can inspect by sight and touch. The catalogue image is only a format mockup; the final map crop and relief geometry are confirmed for your order.",
   },
   {
     question: "How do I order a ZMI Relief Map?",
-    answer: "Choose a map area and send an order request through the shop. Zimbabwe Mining Intelligence confirms the map, production and delivery details on WhatsApp, then sends a Linkwa payment link manually. Nothing is charged automatically on this website.",
+    answer: "Choose an area and send an order request. Zimbabwe Mining Intelligence confirms the map, price, production and delivery details on WhatsApp, then sends a Linkwa payment link manually. Nothing is charged automatically on this website.",
   },
   {
-    question: "How much does the Kwekwe Gold Belt relief map cost?",
-    answer: "The Kwekwe Gold Belt relief map is available in A3 format from US$400.95. Delivery is confirmed separately before payment.",
+    question: "How much does the Kwekwe Gold Belt raised map cost?",
+    answer: "The B20 Kwekwe Gold Belt raised printed geological map is available in A3 from US$400.95. Delivery is confirmed separately before payment. Other catalogue areas are priced after a production request.",
   },
   {
     question: "Is the product image a photograph of a finished print?",
-    answer: "No. The current catalogue uses reusable illustrative mockups to show the intended physical format and finish direction. They are not photographs of completed prints or map-accurate terrain renders.",
+    answer: "No. Current catalogue images are reusable illustrative mockups showing physical format and finish direction. They are not photographs of completed prints or map-accurate terrain renders.",
   },
   {
-    question: "Does a ZMI Relief Map establish title, grade, resources or reserves?",
-    answer: "No. A ZMI Relief Map is a physical map object. It does not establish title, grade, resources or reserves, and it does not replace fieldwork, assays or qualified professional review.",
+    question: "Can I request a map of my own area?",
+    answer: "Yes. Send the nearest town, claim area or optional coordinates for a source and production check. ZMI confirms what can be produced, the price and delivery details before issuing a payment link.",
+  },
+  {
+    question: "Does a raised geological map establish title, grade, resources or reserves?",
+    answer: "No. It is a physical map object, not a geological report or professional opinion. It does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.",
   },
 ];
 
@@ -91,13 +99,19 @@ export function productSchema(product) {
     name: product.title,
     brand: { "@type": "Brand", name: "ZMI Relief Maps" },
     manufacturer: { "@id": ORGANIZATION_ID },
-    description: `${product.title} is a made-to-order A3 raised-relief geological map object. The public image is an illustrative mockup; final relief geometry and finish are confirmed before production.`,
-    category: "Geological relief map",
+    description: product.copy?.metaDescription || `${product.title} is a made-to-order A3 raised printed geological map. Final relief geometry and finish are confirmed before production.`,
+    category: product.children || "Raised printed geological map",
     image: [absoluteUrl(product.img)],
     sku: `${product.bulletinId}-A3`,
-    material: "Raised-relief map object",
+    material: "Printed raised relief",
     size: "A3",
     url: absoluteUrl(path),
+    additionalProperty: [
+      { "@type": "PropertyValue", name: "Source bulletin", value: product.bulletinId },
+      { "@type": "PropertyValue", name: "Map area", value: product.area },
+      { "@type": "PropertyValue", name: "Source subject", value: product.copy?.sourceSubject || product.title },
+      { "@type": "PropertyValue", name: "Image status", value: "Illustrative mockup; not a finished-print photograph" },
+    ],
   };
   if (Number.isFinite(product.priceUsd)) {
     schema.offers = {
@@ -116,7 +130,7 @@ export function itemListSchema(products) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Approved Zimbabwe geological relief maps",
+    name: "Zimbabwe raised printed geological maps",
     itemListElement: products.map((product, index) => ({
       "@type": "ListItem",
       position: index + 1,

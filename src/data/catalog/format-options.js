@@ -19,8 +19,8 @@ export function formatOptionsForProduct(product) {
     {
       id: "section",
       name: "The Section",
-      description: "The current A3 made-to-order relief format listed for this area.",
-      priceLabel: Number.isFinite(product.priceUsd) ? `From US$${product.priceUsd}` : "Price confirmed after request",
+      description: `A3 raised printed geological map of ${product.copy?.sourceSubject || product.area}, made to order with source-linked detail. Final relief geometry and finish are confirmed before production.`,
+      priceLabel: Number.isFinite(product.priceUsd) ? `From US$${product.priceUsd.toFixed(2)}` : "Price confirmed after request",
       actionLabel: product.launchStatus === "flagship" ? "Add to order request" : "Request this area",
       orderable: true,
       recommended: true,
