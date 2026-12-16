@@ -49,7 +49,6 @@ export function organizationSchema() {
       "@type": "ContactPoint",
       contactType: "customer service",
       telephone: "+27 66 008 5136",
-      contactOption: "https://schema.org/Human",
     },
   };
 }
@@ -101,8 +100,8 @@ export function productSchema(product) {
     manufacturer: { "@id": ORGANIZATION_ID },
     description: product.copy?.metaDescription || `${product.title} is a made-to-order A3 raised printed geological map. Final relief geometry and finish are confirmed before production.`,
     category: product.children || "Raised printed geological map",
-    image: [absoluteUrl(product.img)],
-    sku: `${product.bulletinId}-A3`,
+    image: [...new Set([product.img, ...(product.imageURLs || []).map((item) => item.url)].filter(Boolean))].map(absoluteUrl),
+    sku: `${product._id}-A3`,
     material: "Printed raised relief",
     size: "A3",
     url: absoluteUrl(path),

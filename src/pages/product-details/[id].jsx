@@ -12,6 +12,8 @@ import { formatOptionsForProduct } from "@/data/catalog/format-options";
 import ReliefFormatSelector from "@/components/relief/ReliefFormatSelector";
 import ReliefPriceProof from "@/components/relief/ReliefPriceProof";
 import ReliefSources from "@/components/relief/ReliefSources";
+import ReliefBuyerTrust from "@/components/relief/ReliefBuyerTrust";
+import { mapTrustFor } from "@/data/catalog/map-trust";
 import ReliefChannelDoors from "@/components/relief/ReliefChannelDoors";
 import { productCopyFor } from "@/data/catalog/product-copy";
 import { campaignWhatsAppUrl } from "@/data/catalog/campaign-offer";
@@ -32,9 +34,10 @@ export function ProductDetailsPage({ product, related, canonicalPath = `/product
     add({ ...product, selectedFormat: format.id, selectedFormatName: format.name });
     setMessage(`${product.displayTitle} added to your order request.`);
   };
-  const faqs = copy.faqs;
+  const trust = mapTrustFor(product);
+  const faqs = [...copy.faqs, ...trust.faqs];
   const priceLabel = priced ? `US$${product.priceUsd.toFixed(2)}` : "Price on request";
-  return <ReliefLayout><SEO pageTitle={copy.metaTitle} description={copy.metaDescription} canonicalPath={canonicalPath} image={product.img} schemas={[productSchema(product), breadcrumbSchema([{ name: "ZMI Relief Maps", path: "/" }, { name: "Shop", path: "/shop" }, { name: product.title, path: canonicalPath }]), faqSchema(faqs)]} /><main className="zmi-detail"><div className="container">
+  return <ReliefLayout><SEO pageTitle={trust.title} description={trust.description} imageAlt={copy.altText} ogType="product" canonicalPath={canonicalPath} image={product.img} schemas={[productSchema(product), breadcrumbSchema([{ name: "ZMI Relief Maps", path: "/" }, { name: "Shop", path: "/shop" }, { name: product.title, path: canonicalPath }]), faqSchema(faqs)]} /><main className="zmi-detail"><div className="container">
     <nav className="zmi-breadcrumbs" aria-label="Breadcrumb"><Link href="/shop">Relief maps</Link><span>/</span><span>{product.area || product.tags[0]}</span></nav>
     <div className="zmi-detail-grid"><div className="zmi-detail-visual"><div className="zmi-detail-image"><Image src={product.img} alt={copy.altText} width={1200} height={900} priority sizes="(max-width: 991px) 100vw, 58vw" /><span className="zmi-detail-overlay"><strong>{product.title}</strong><small>{product.bulletinId} · {product.province || "Zimbabwe"}</small></span></div><div className="zmi-detail-gallery">{gallery.map((image) => <Image key={image} src={image} alt="" width={180} height={120} sizes="180px" />)}</div><span>{product.displaySubtitle} · Illustrative product mockup</span></div>
       <div className="zmi-detail-copy"><p className="zmi-eyebrow">Raised printed geological map · {product.displayTitle} · {product.bulletinId}</p><h1>{copy.heroHeadline}</h1><p className="zmi-detail-lede">{copy.heroLede}</p><div className="zmi-detail-price">{priced ? <><span>From</span> {priceLabel}</> : priceLabel}<small>A3 · Printed to order</small></div>
@@ -45,6 +48,7 @@ export function ProductDetailsPage({ product, related, canonicalPath = `/product
         <div className="zmi-provenance"><strong>{copy.sourceNote}</strong><span>{copy.imageDisclosure}</span><span>{product.disclaimer}</span></div>
       </div>
     </div>
+    <section className="zmi-detail-section"><ReliefBuyerTrust product={product} /></section>
     <section className="zmi-detail-section" aria-labelledby="map-detail-title"><div><p className="zmi-eyebrow">Source-linked detail / raised in print</p><h2 id="map-detail-title">{copy.detailHeading}</h2></div><div><p className="zmi-section-lede">{copy.whatItShows}</p><p>{copy.whatYouReceive}</p></div></section>
     <section className="zmi-detail-section"><ReliefFormatSelector product={product} formats={formats} onOrder={addProduct} /></section>
     <section className="zmi-detail-section"><ReliefPriceProof product={product} /></section>

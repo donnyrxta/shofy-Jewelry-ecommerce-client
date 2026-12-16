@@ -13,6 +13,15 @@ for (const product of getCatalogueProducts()) {
 for (const route of routes) assert.equal(existsSync(path.join(out, route)), true, `missing exported route: ${route}`);
 const publicImages = new Set();
 for (const product of getCatalogueProducts()) {
+  const factPath = `products/facts/${product.slug}.svg`;
+  assert.ok(existsSync(path.join(out, factPath)), `missing reference card: ${factPath}`);
+  const fact = readFileSync(path.join(out, factPath), "utf8");
+  assert.ok(fact.includes(product.bulletinId), `wrong bulletin in ${factPath}`);
+  assert.match(fact, /Not a geological certificate/);
+  const html = readFileSync(path.join(out, `products/${product.slug}.html`), "utf8");
+  assert.ok(html.includes(`/${factPath}`), `card not linked on ${product.slug}`);
+  assert.match(html, /First-time buyer guide/);
+  assert.match(html, /og:image:alt/);
   for (const image of product.imageURLs) {
     assert.match(image.url, /^\/products\/media\/(catalogue|concept|gemini)-|^\/products\/media\/zmi-hero/);
     assert.equal(/sheet-1200|source|render\.webp/i.test(image.url), false, `source image exposed: ${image.url}`);

@@ -1,0 +1,20 @@
+// Public product facts only. Do not infer geology, dimensions beyond A3, or production status.
+export function mapTrustFor(product) {
+  const subject = (product.name || product.title).replace(/\s+Relief Map$/i, "");
+  const bulletin = product.bulletinId;
+  const priced = Number.isFinite(product.priceUsd);
+  const price = priced ? `From US$${product.priceUsd.toFixed(2)}` : "Price on request";
+  const url = `/products/${product.slug}`;
+  return {
+    subject, bulletin, price, url,
+    asset: `/products/facts/${product.slug}.svg`,
+    title: `${subject} (${bulletin}) A3 Geological Relief Map | ZMI`,
+    description: `Request the ${subject} (${bulletin}) raised geological map in A3. ${priced ? price + "." : "Price on request."} Confirm crop, finish and delivery before payment.`,
+    answer: `ZMI lists ${subject} (${bulletin}) as a made-to-order A3 physical raised printed geological map of Zimbabwe. ${price}. Confirm the exact crop, relief geometry, finish and delivery before payment.`,
+    faqs: [
+      { question: `What should I confirm before paying for the ${subject} (${bulletin}) map?`, answer: `Ask Zimbabwe Mining Intelligence to confirm bulletin ${bulletin}, the requested crop, final raised geometry, colour and finish, total price, delivery arrangements and expected production timing before accepting a manually issued Linkwa payment link.` },
+      { question: `How can I identify the correct ${subject} map when comparing listings?`, answer: `Use the exact product name ${subject} and bulletin ${bulletin} together. The bulletin is a catalogue reference, not a certificate of mineral grade, ownership or the accuracy of an illustrative image. Follow the linked bulletin index to distinguish this listing from other areas or editions.` }
+    ],
+    alt: `Product reference card for ${subject}, bulletin ${bulletin}, A3, ${price}. Not a terrain image or certificate.`,
+  };
+}
