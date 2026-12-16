@@ -61,9 +61,9 @@ try {
 
   await check("hero headline fits and uses the supplied ZMI hero image", async () => {
     const hero = await page.evaluate(() => {
-      const h1 = document.querySelector(".zmi-hero h1");
-      const copy = document.querySelector(".zmi-hero-copy");
-      const image = document.querySelector(".zmi-hero-object img");
+      const h1 = document.querySelector(".zmi-native-hero h1");
+      const copy = document.querySelector(".zmi-native-hero-content");
+      const image = document.querySelector(".zmi-native-hero-thumb img");
       const range = document.createRange();
       range.selectNodeContents(h1);
       return { textRight: range.getBoundingClientRect().right, copyRight: copy.getBoundingClientRect().right, src: image?.getAttribute("src") };
@@ -92,6 +92,9 @@ try {
     await page.goto(`${base}/products/kwekwe-gold-belt.html`, { waitUntil: "networkidle" });
     assert(await page.locator('link[rel="canonical"]').getAttribute("href") === "https://shop.miningintelligence.co.zw/products/kwekwe-gold-belt", "canonical product URL is wrong");
     assert((await page.locator('script[type="application/ld+json"]').count()) > 0, "product schema is missing");
+    const gallery = page.locator("[data-map-gallery]");
+    await gallery.getByRole("button", { name: "A3 size guide" }).click();
+    assert(await gallery.locator("img").first().getAttribute("src") === "/products/identity/kwekwe-gold-belt/format.svg", "gallery did not select size guide");
     await page.locator("[data-add-product]").click();
     const drawer = page.locator("[data-cart-drawer]");
     assert(await drawer.isVisible(), "cart drawer is not visible");

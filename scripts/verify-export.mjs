@@ -22,8 +22,11 @@ for (const product of getCatalogueProducts()) {
   assert.ok(html.includes(`/${factPath}`), `card not linked on ${product.slug}`);
   assert.match(html, /First-time buyer guide/);
   assert.match(html, /og:image:alt/);
+  assert.ok(html.includes(product.thumbnail), `thumbnail not linked on ${product.slug}`);
+  assert.match(html, /data-map-gallery/);
+  assert.ok(html.includes("https://shop.miningintelligence.co.zw/products/" + product.slug));
   for (const image of product.imageURLs) {
-    assert.match(image.url, /^\/products\/media\/(catalogue|concept|gemini)-|^\/products\/media\/zmi-hero/);
+    assert.match(image.url, /^\/products\/(identity\/[^/]+\/(cover|format)\.svg|facts\/[^/]+\.svg|mockups\/(hard-rock|coal|mineral)-1200\.webp)$/);
     assert.equal(/sheet-1200|source|render\.webp/i.test(image.url), false, `source image exposed: ${image.url}`);
     const file = path.join(process.cwd(), "public", image.url);
     assert.equal(existsSync(file), true, `missing product image: ${image.url}`);
@@ -33,7 +36,8 @@ for (const product of getCatalogueProducts()) {
   }
   assert.equal("sourceAssets" in product, false, `${product.title} leaked archive source metadata`);
 }
-assert.ok(publicImages.size >= 15, `expected supplied media library to be used, found ${publicImages.size} assets`);
+assert.equal(new Set(getCatalogueProducts().map(product => product.thumbnail)).size, getCatalogueProducts().length);
+assert.ok(publicImages.size >= getCatalogueProducts().length * 3, "missing unique identity, size or reference assets");
 assert.equal(existsSync(path.join(out, "products/maps")), false, "private per-map/source image directory leaked into export");
 const home = readFileSync(path.join(out, "index.html"), "utf8");
 assert.match(home, /raised printed geological maps of Zimbabwe/i);

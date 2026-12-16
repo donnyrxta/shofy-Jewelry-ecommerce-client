@@ -41,12 +41,12 @@ test("catalogue lookup, search and related products use local data", () => {
 test("every public product image exists locally and source sheets never enter the public image path", () => {
   for (const product of getCatalogueProducts()) {
     for (const image of product.imageURLs) {
-      assert.equal(image.url.startsWith("/products/media/"), true, `${product.title} must use supplied media`);
+      assert.match(image.url, /^\/products\/(identity|facts|mockups)\//);
       assert.equal(existsSync(path.join(process.cwd(), "public", image.url)), true, `${product.title} is missing ${image.url}`);
     }
   }
   const kwekwe = getCatalogueProduct("kwekwe-gold-belt-relief-map");
-  assert.match(kwekwe.img, /^\/products\/media\//);
+  assert.match(kwekwe.img, /^\/products\/identity\/kwekwe-gold-belt\/cover\.svg$/);
   assert.equal(kwekwe.imageURLs.some((image) => /sheet|render|source/i.test(image.url)), false);
   assert.match(kwekwe.renderCaption, /illustrative product mockup/i);
 });
@@ -54,7 +54,8 @@ test("every public product image exists locally and source sheets never enter th
 test("public catalogue imagery is mockup-only and never publishes source-sheet derivatives", () => {
   for (const product of getCatalogueProducts()) {
     assert.equal(product.imageKind, "illustrative-mockup");
-    assert.match(product.img, /^\/products\/media\/(catalogue|concept|gemini)-|^\/products\/media\/zmi-hero/);
+    assert.equal(product.img, `/products/identity/${product.slug}/cover.svg`);
+    assert.equal(product.mediaAssets.filter(asset => asset.kind === "illustrative").length, 1);
     assert.equal(product.imageURLs.some((image) => /sheet-1200|source|render/i.test(image.url)), false);
     assert.equal("sourceAssets" in product, false);
     assert.match(product.renderCaption, /illustrative product mockup/i);

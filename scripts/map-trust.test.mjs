@@ -14,7 +14,13 @@ test("every public map has distinct metadata, asset and answer-first facts", () 
     }
     assert.ok(facts.title.includes(product.bulletinId));
     assert.ok(facts.answer.includes(product.bulletinId));
-    assert.equal(facts.faqs.length, 2);
+    assert.equal(facts.faqs.length, 4);
+    assert.equal(product.mediaAssets.length, 4);
+    assert.equal(product.thumbnail, `/products/identity/${product.slug}/cover.svg`);
+    for (const asset of product.mediaAssets.filter(item => item.kind !== "illustrative")) {
+      const svg = readFileSync(new URL("../public" + asset.url, import.meta.url), "utf8");
+      assert.ok(svg.includes(product.bulletinId));
+    }
     const svg = readFileSync(new URL("../public" + facts.asset, import.meta.url), "utf8");
     assert.ok(svg.includes(product.bulletinId));
     assert.match(svg, /Not a geological certificate/);

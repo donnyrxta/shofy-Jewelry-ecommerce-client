@@ -95,21 +95,20 @@ export function productSchema(product) {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${absoluteUrl(path)}#product`,
-    name: product.title,
+    name: `${product.title} (${product.bulletinId})`,
     brand: { "@type": "Brand", name: "ZMI Relief Maps" },
     manufacturer: { "@id": ORGANIZATION_ID },
-    description: product.copy?.metaDescription || `${product.title} is a made-to-order A3 raised printed geological map. Final relief geometry and finish are confirmed before production.`,
+    description: `${product.title} (${product.bulletinId}) is a made-to-order A3 raised printed geological map. ${Number.isFinite(product.priceUsd) ? `From US${product.priceUsd.toFixed(2)}.` : "Price on request."} Final crop, geometry, finish and delivery are confirmed before payment.`,
     category: product.children || "Raised printed geological map",
-    image: [...new Set([product.img, ...(product.imageURLs || []).map((item) => item.url)].filter(Boolean))].map(absoluteUrl),
+    image: product.mediaAssets.filter((item) => item.kind === "illustrative").map((item) => absoluteUrl(item.url)),
     sku: `${product._id}-A3`,
-    material: "Printed raised relief",
     size: "A3",
     url: absoluteUrl(path),
     additionalProperty: [
       { "@type": "PropertyValue", name: "Source bulletin", value: product.bulletinId },
       { "@type": "PropertyValue", name: "Map area", value: product.area },
       { "@type": "PropertyValue", name: "Source subject", value: product.copy?.sourceSubject || product.title },
-      { "@type": "PropertyValue", name: "Image status", value: "Illustrative mockup; not a finished-print photograph" },
+      { "@type": "PropertyValue", name: "Image status", value: "Listing identity and shared format illustration; no verified terrain render or finished-print photograph" },
     ],
   };
   if (Number.isFinite(product.priceUsd)) {
@@ -118,7 +117,7 @@ export function productSchema(product) {
       url: absoluteUrl(path),
       priceCurrency: "USD",
       price: String(product.priceUsd),
-      availability: "https://schema.org/PreOrder",
+      seller: { "@id": ORGANIZATION_ID },
       itemCondition: "https://schema.org/NewCondition",
     };
   }

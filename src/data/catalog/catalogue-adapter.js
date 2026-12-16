@@ -19,7 +19,9 @@ export function getCatalogueProductsByBulletin(bulletinId) {
 export function getRelatedCatalogueProducts(id) {
   const product = getCatalogueProduct(id);
   if (!product) return [];
-  return products.filter((candidate) => candidate._id !== product._id && candidate.parent === product.parent).slice(0, 4);
+  const area = product.area.toLowerCase();
+  const score = (candidate) => (candidate.area.toLowerCase() === area ? 100 : candidate.area.toLowerCase().includes(area) || area.includes(candidate.area.toLowerCase()) ? 50 : 0) + (candidate.children === product.children ? 20 : 0) + (candidate.province === product.province && product.province !== "Zimbabwe" ? 3 : 0);
+  return products.filter((candidate) => candidate._id !== product._id).sort((a,b) => score(b)-score(a)).slice(0,4);
 }
 
 export function getCatalogueCollections() {

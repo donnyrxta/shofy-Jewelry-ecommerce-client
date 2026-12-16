@@ -1,4 +1,4 @@
-import { mediaForRecord } from "./media.js";
+import { mediaAssetsForRecord } from "./media.js";
 import { displayNameForRecord } from "./display-names.js";
 import { productCopyFor } from "./product-copy.js";
 
@@ -6,8 +6,8 @@ export const TECHNICAL_DISCLAIMER =
   "This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.";
 
 export function toShofyProduct(record) {
-  const images = mediaForRecord(record);
-  const image = images[0];
+  const assets = mediaAssetsForRecord(record);
+  const image = assets[0].url;
   const display = displayNameForRecord(record);
   const copy = productCopyFor({ ...record, displayTitle: display.displayTitle, displaySubtitle: display.displaySubtitle });
   return {
@@ -33,9 +33,11 @@ export function toShofyProduct(record) {
     category: { name: "Relief Maps" },
     tags: [record.area, record.province].filter(Boolean),
     img: image,
-    imageURLs: images.map((url) => ({
+    thumbnail: image,
+    mediaAssets: assets,
+    imageURLs: assets.map(({ url, alt, kind, label }) => ({
       img: url,
-      url,
+      url, alt, kind, label,
       color: { name: "Geological surface", clrCode: "#7e8069" },
     })),
     description: copy.shortDescription,
