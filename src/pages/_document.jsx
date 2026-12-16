@@ -4,6 +4,7 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
+        <meta name="p:domain_verify" content="62563b53148614b331f418e9e3563cdd" />
         <meta name="site-kind" content="product" />
         <meta name="page-type" content="product" />
         <script
