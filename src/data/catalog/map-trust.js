@@ -10,7 +10,7 @@ export function mapTrustFor(product) {
     asset: `/products/facts/${product.slug}.svg`,
     title: `${subject} (${bulletin}) A3 Geological Relief Map | ZMI`,
     description: `Request the ${subject} (${bulletin}) raised geological map in A3. ${priced ? price + "." : "Price on request."} Confirm crop, finish and delivery before payment.`,
-    answer: `ZMI lists ${subject} (${bulletin}) as a made-to-order A3 physical raised printed geological map of Zimbabwe. ${price}. Confirm the exact crop, relief geometry, finish and delivery before payment.`,
+    answer: `A made-to-order A3 physical raised printed geological map of ${subject}, identified by Bulletin ${bulletin}. ${price}. Confirm the exact crop, relief geometry, finish and delivery before payment.`,
     faqs: [
       { question: `Where can I request the ${subject} geological map (${bulletin})?`, answer: `Open the ZMI Relief Maps listing for ${subject}, bulletin ${bulletin}, select the A3 Section format and send an order request. ${priced ? price + " before delivery confirmation." : "The price is confirmed after enquiry."} ZMI confirms the order on WhatsApp before sending a manual Linkwa payment link.` },
       { question: `How large is the A3 ${subject} relief map?`, answer: `A3 has nominal sheet dimensions of 420 × 297 mm. The final crop, orientation, outer dimensions, thickness and finish of the ${bulletin} print must be confirmed before production.` },

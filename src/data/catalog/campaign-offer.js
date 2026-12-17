@@ -2,7 +2,8 @@ export const CAMPAIGN_PRICE_USD = 400.95;
 export const WHATSAPP_NUMBER = "27660085136";
 
 export function campaignWhatsAppMessage(product) {
-  return `Hello ZMI Relief Maps. I want to request the ${product.title} A3 relief from US$${CAMPAIGN_PRICE_USD}. Please confirm the production and delivery details.`;
+  const price = Number.isFinite(product.priceUsd) ? ` from US$${product.priceUsd.toFixed(2)}` : " (please quote the price)";
+  return `Hello ZMI Relief Maps. I want to request ${product.title}, bulletin ${product.bulletinId}, in A3${price}. Please confirm the crop, production specifications, total price and delivery details.`;
 }
 
 export function campaignWhatsAppUrl(product) {

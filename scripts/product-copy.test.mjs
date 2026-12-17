@@ -23,3 +23,13 @@ test("record-driven copy differs by theme while every product keeps area and bul
     assert.ok(copy.sourceNote.includes(product.bulletinId), product._id);
   }
 });
+
+test("every edition keeps its source and explains the physical map without unverified claims", () => {
+  for (const product of getCatalogueProducts()) {
+    const copy = productCopyFor(product);
+    assert.match(copy.whatYouReceive, /A3/);
+    assert.ok(copy.whatYouReceive.includes(product.bulletinId), product.slug);
+    assert.match(copy.whatYouReceive, /before paying/);
+    assert.doesNotMatch(copy.heroLede, /guaranteed|reserves|proven gold|certified/i);
+  }
+});

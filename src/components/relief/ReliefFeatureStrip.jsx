@@ -1,10 +1,10 @@
 const features = [
-  ["01", "Source-linked map detail", "The area and bulletin reference stay visible."],
-  ["02", "Raised printed relief", "Geological surface detail you can see and feel."],
-  ["03", "Made to order in Zimbabwe", "A3 format, printed after order confirmation."],
-  ["04", "Confirm before payment", "Map, production and delivery checked before Linkwa."],
+  ["Find your ground", "Map area and bulletin identify your edition."],
+  ["See and feel the relief", "A physical A3 map, not another flat poster."],
+  ["Bring geology into the room", "For shared discussion, displays and collections."],
+  ["Order with clarity", "Confirm specifications, cost and delivery before payment."],
 ];
 
 export default function ReliefFeatureStrip() {
-  return <section className="zmi-feature-strip" aria-label="Product and ordering facts"><div className="container"><div className="zmi-feature-grid">{features.map(([number, title, text]) => <div key={number}><span>{number}</span><strong>{title}</strong><p>{text}</p></div>)}</div></div></section>;
+  return <section className="zmi-feature-strip" aria-label="Product and ordering benefits"><div className="container"><div className="zmi-feature-grid">{features.map(([title, text]) => <div key={title}><strong>{title}</strong><p>{text}</p></div>)}</div></div></section>;
 }

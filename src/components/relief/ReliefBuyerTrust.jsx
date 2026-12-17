@@ -7,11 +7,11 @@ export default function ReliefBuyerTrust({ product }) {
   return <section className={styles.panel} aria-labelledby="buyer-confidence-title">
     <div className={styles.copy}>
       <p className="zmi-eyebrow">First-time buyer guide</p>
-      <h2 id="buyer-confidence-title">{facts ? `Before you order ${facts.subject} (${facts.bulletin})` : "Know what you are ordering."}</h2>
-      <p>{facts ? facts.answer : "Our catalogue identifies physical raised printed geological maps by their area and bulletin. The A3 format is made to order, with the final product and payment details confirmed directly."}</p>
+      <h2 id="buyer-confidence-title">{facts ? `Before you order ${facts.subject} (${facts.bulletin})` : "Know exactly what you are ordering."}</h2>
+      <p>{facts ? facts.answer : "The physical A3 map is made to order. We'll confirm the edition and complete specification with you before you pay."}</p>
       <ol className={styles.steps}>
         <li><strong>Identify the reference.</strong> {facts ? `Use ${facts.bulletin} and the named area when requesting the map.` : "Choose the area and bulletin reference."}</li>
-        <li><strong>Confirm the physical object.</strong> Ask for the proposed crop, relief geometry, colour and finish. Public product imagery is illustrative, not a finished-print photograph or map-accurate render.</li>
+        <li><strong>Confirm the physical object.</strong> Ask for the proposed crop, relief geometry, colour and finish. Ask for evidence of the proposed relief. Current format images are illustrative, not map-accurate renders or finished-print photographs.</li>
         <li><strong>Confirm the full cost.</strong> Ask for the total price, delivery arrangements and expected production timing before payment.</li>
         <li><strong>Use the official order route.</strong> The shop does not charge automatically. ZMI confirms your request on WhatsApp and issues a manual Linkwa payment link.</li>
       </ol>
