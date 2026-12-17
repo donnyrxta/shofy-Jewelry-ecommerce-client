@@ -1,39 +1,41 @@
 import Link from "next/link";
 import Image from "next/image";
+import { useRef } from "react";
 import { ZMI_HERO_MEDIA } from "@/data/catalog/media";
-import { campaignWhatsAppUrl } from "@/data/catalog/campaign-offer";
+import { priceLabel } from "@/data/catalog/discovery";
+import Mark from "./Mark";
+
+const alt = "A fingertip traces the ridges of a coloured relief map in warm light. Format illustration only.";
+const caption = "Format illustration · Kwekwe terrain unverified";
 
 export default function ReliefHero({ product }) {
-  return <section className="tp-slider-area zmi-native-hero zmi-atelier-hero p-relative z-index-1" aria-labelledby="hero-title">
-    <div className="tp-slider-active tp-slider-variation">
-      <div className="tp-slider-item tp-slider-height d-flex align-items-center zmi-native-hero-slide">
-        <div className="container">
-          <div className="row align-items-center gy-4">
-            <div className="col-xl-5 col-lg-5 col-md-6">
-              <div className="tp-slider-content zmi-native-hero-content" data-enter>
-                <p className="zmi-native-hero-kicker">Raised printed geological maps of Zimbabwe</p>
-                <h1 id="hero-title" className="tp-slider-title">See the ground in three dimensions.</h1>
-                <p className="zmi-native-hero-lede">Bring Zimbabwe’s geological heritage off the page and into the room. Physical maps with raised detail you can see and feel, for mine owners, geology teams, investors and collectors.</p>
-                <div className="zmi-hero-offer">
-                  <Link href={`/products/${product.slug}`}>Kwekwe Gold Belt · Bulletin {product.bulletinId} ↗</Link>
-                  <p className="zmi-native-hero-price"><span>From</span> US${product.priceUsd.toFixed(2)} <small>A3 · Made to order · Delivery confirmed separately</small></p>
-                </div>
-                <div className="tp-slider-btn zmi-native-hero-actions">
-                  <Link href="/shop" className="tp-btn tp-btn-2 zmi-native-hero-primary">Find your map <span aria-hidden="true">↗</span></Link>
-                  <a href={campaignWhatsAppUrl(product)} className="zmi-native-hero-secondary">Enquire about Kwekwe</a>
-                </div>
-                <p className="zmi-native-hero-proof">Confirm the exact sheet, crop, relief and total cost before payment. The current image is a format illustration, not a finished-print photograph or surveyed terrain render.</p>
-              </div>
-            </div>
-            <div className="col-xl-7 col-lg-7 col-md-6">
-              <Link href={`/products/${product.slug}`} className="tp-slider-thumb zmi-native-hero-thumb" aria-label="Inspect the Kwekwe Gold Belt listing">
-                <Image src={ZMI_HERO_MEDIA} alt="Illustrative format preview of a raised printed geological map; not verified Kwekwe terrain." width={1120} height={1400} priority sizes="(max-width: 767px) 100vw, 58vw" />
-                <span className="zmi-native-hero-label"><strong>Physical raised-map format</strong><small>Illustrative preview · not a product photograph</small></span>
-              </Link>
-            </div>
-          </div>
-        </div>
+  const modal = useRef(null);
+  const route = `/products/${product.slug}`;
+  return <section className="container zmi-native-hero" aria-labelledby="hero-title">
+    <div className="zmi-native-hero-content">
+      <p className="zmi-eyebrow">Zimbabwe’s geology in raised relief</p>
+      <h1 id="hero-title">Know your<br />ground.<br /><em>Feel its depth.</em></h1>
+      <p className="lede">Discover Zimbabwe’s geological heritage in three dimensions. Physical raised-relief maps of the places that matter to you.</p>
+      <div className="zmi-actions">
+        <Link href="/shop" className="zmi-button zmi-button-ink">Explore the Collection</Link>
+        <Link href={route} className="zmi-text-link">Discover Kwekwe {product.bulletinId}</Link>
       </div>
     </div>
+    <figure className="zmi-native-hero-thumb">
+      <Image src={ZMI_HERO_MEDIA} width={1120} height={1400} alt={alt} priority />
+      <button type="button" className="zoom-control" aria-haspopup="dialog" aria-label="Enlarge format illustration" onClick={() => modal.current?.showModal()}><Mark name="zoom" size={18} /></button>
+      <figcaption>
+        <Link href={route} className="hero-offer">
+          <span><strong>{product.copy.sourceSubject} · Bulletin {product.bulletinId}</strong><small>{product.size} · Made to order</small></span>
+          <strong>{priceLabel(product)}</strong>
+        </Link>
+        <span className="image-note">{caption}</span>
+      </figcaption>
+    </figure>
+    <dialog ref={modal} className="media-dialog" aria-label="Raised map format illustration" onClick={event => { if (event.target === event.currentTarget) modal.current.close(); }}>
+      <button type="button" className="zoom-control" aria-label="Close enlarged image" onClick={() => modal.current.close()}><Mark name="close" /></button>
+      <img src={ZMI_HERO_MEDIA} alt={alt} width="1120" height="1400" loading="lazy" />
+      <p>{caption}</p>
+    </dialog>
   </section>;
 }

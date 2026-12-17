@@ -1,21 +1,38 @@
 import { useState } from "react";
-import Image from "next/image";
 import styles from "./ReliefMapGallery.module.css";
+import { ZMI_HERO_MEDIA } from "@/data/catalog/media";
+import Mark from "./Mark";
 
+const extra = [
+  { label: "Full format", url: "/products/media/concept-card.webp", kind: "full", alt: "Concept showing the whole relief format on a light surface.", width: 1024, height: 1024 },
+  { label: "Relief detail", url: "/products/media/concept-macro.webp", kind: "detail", alt: "Illustration of raised map detail and a corner edge.", width: 800, height: 1200 },
+  { label: "In hand", url: ZMI_HERO_MEDIA, kind: "context", alt: "A finger traces the relief in a concept view of the map.", width: 1120, height: 1400 },
+];
 const captions = {
-  identity: "Listing identity. The shape is a format symbol, not geographic terrain.",
-  illustrative: "Shared format illustration only. Not a photograph of a finished print or a map-accurate rendering of this area.",
-  format: "Nominal A3 sheet dimensions. Final orientation, crop, outer dimensions and finish require confirmation.",
-  reference: "Product facts for your enquiry. Not a geological certificate or a terrain render.",
+  full: "Full format illustration. This is not a photograph of this edition or verified terrain.",
+  detail: "Illustrative close-up. Confirm actual height, edge treatment and finish with ZMI.",
+  context: "Illustration of the tactile format. This is not a measured scale or verified local terrain.",
+  identity: "Catalogue cover. The symbol identifies the format only.",
+  illustrative: "Shared format mockup. This pattern does not represent the named area.",
+  format: "Nominal A3 sheet. Confirm orientation, crop and finished outer dimensions.",
+  reference: "Edition reference for your enquiry. It has no certification function.",
 };
+
 export default function ReliefMapGallery({ product }) {
-  const assets = product.mediaAssets;
-  const [selected, setSelected] = useState(0);
-  const active = assets[selected] || assets[0];
+  const [identity, mockup, scale, card] = product.mediaAssets;
+  const assets = [...extra, scale, identity, mockup, card];
+  const [selected, setSelected] = useState(product.launchStatus === "flagship" ? 2 : 0);
+  const active = assets[selected];
   return <div className={styles.gallery} data-map-gallery>
-    <div className={styles.main}><Image src={active.url} alt={active.alt} width={1200} height={active.kind === "reference" ? 800 : 900} priority={selected === 0} sizes="(max-width: 991px) 100vw, 58vw" /></div>
-    <p className={styles.caption} aria-live="polite">{captions[active.kind]}</p>
-    <div className={styles.tabs} aria-label="Product image views">{assets.map((asset, index) => <button key={asset.url} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}><Image src={asset.url} alt="" width={144} height={108} sizes="144px" /><span>{asset.label}</span></button>)}</div>
-    <a className={styles.download} href={active.url} target="_blank" rel="noopener noreferrer">Open current image at full size ↗</a>
+    <a className={styles.main} href={active.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${active.label} at full size in a new tab`}>
+      <img key={active.url} src={active.url} alt={active.alt} width={active.width || 1200} height={active.height || (active.kind === "reference" ? 800 : 900)} className={styles[active.kind]} loading="eager" />
+      <span><Mark name="zoom" size={18} /></span>
+    </a>
+    <div className={styles.tabs} role="group" aria-label="Product image views">{assets.map((asset, index) =>
+      <button key={asset.url} type="button" aria-label={asset.label} title={asset.label} aria-pressed={selected === index} onClick={() => setSelected(index)}>
+        <img src={asset.url} alt="" width="100" height="78" loading="lazy" />
+      </button>
+    )}</div>
+    <p className={styles.caption} aria-live="polite"><strong>{active.label}</strong> · {captions[active.kind]}</p>
   </div>;
 }

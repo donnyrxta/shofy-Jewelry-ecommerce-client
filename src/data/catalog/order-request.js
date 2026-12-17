@@ -31,7 +31,7 @@ export function buildOrderMessage({ reference, items = [], name, whatsapp, email
     "",
     `Order ref: ${reference}`,
     `Attribution: ${utm}`,
-    ...items.map((item) => `${item.displayTitle || item.title} · ${item.bulletinId || "Map source"} · ${item.size || "A3"} · Quantity ${item.orderQuantity}${Number.isFinite(item.priceUsd) ? " · From US$400.95 each" : " · Price to confirm"}${item.selectedFormatName ? ` · ${item.selectedFormatName}` : ""}`),
+    ...items.map((item) => `${item.title || item.displayTitle} · ${item.bulletinId || "Map source"} · ${item.size || "A3"} · Quantity ${item.orderQuantity}${Number.isFinite(item.priceUsd) ? ` · From US$${item.priceUsd.toFixed(2)} each` : " · Price to confirm"}${item.selectedFormatName ? ` · ${item.selectedFormatName}` : ""}`),
     customArea.trim() ? `Custom area: ${customArea.trim()}` : "",
     coordinates.trim() ? `Coordinates: ${coordinates.trim()}` : "",
     "",
@@ -55,13 +55,13 @@ export function buildWhatsAppUrl(input) {
   const fullUrl = `${prefix}${encodeURIComponent(fullMessage)}`;
   if (fullUrl.length < MAX_URL_LENGTH || !(input.notes || "").trim()) return fullUrl;
 
-  const notes = input.notes.trim();
+  const notes = Array.from(input.notes.trim());
   let low = 0;
   let high = notes.length;
   let best = "";
   while (low <= high) {
     const length = Math.floor((low + high) / 2);
-    const message = buildOrderMessage({ ...input, notes: notes.slice(0, length), notesTruncated: true });
+    const message = buildOrderMessage({ ...input, notes: notes.slice(0, length).join(""), notesTruncated: true });
     const url = `${prefix}${encodeURIComponent(message)}`;
     if (url.length < MAX_URL_LENGTH) {
       best = url;

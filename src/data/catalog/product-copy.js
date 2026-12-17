@@ -2,7 +2,7 @@ function sourceSubjectFor(product) {
   return product.name?.replace(/\s+Relief Map$/i, "") || product.area || product.title;
 }
 
-function useContext(product, subject) {
+function presentationFor(product, subject) {
   const group = (product.collection || product.children || "").toLowerCase();
   if (group.includes("coal")) return { angle: "coalfield", use: "Bring the named coalfield into discussions alongside your geological records." };
   if (group.includes("gold")) return { angle: "gold-belt", use: "Bring the named gold-district reference to the table when discussing familiar ground." };
@@ -14,7 +14,7 @@ export function productCopyFor(product) {
   const source = product.bulletinId;
   const sourceSubject = sourceSubjectFor(product);
   const area = product.area || sourceSubject;
-  const { angle, use } = useContext(product, sourceSubject);
+  const { angle, use } = presentationFor(product, sourceSubject);
   const priced = Number.isFinite(product.priceUsd);
   const price = priced ? `US$${product.priceUsd.toFixed(2)}` : "Price on request";
   const heroHeadline = `Bring ${sourceSubject} off the page.`;

@@ -3,30 +3,114 @@ import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
 import ReliefHero from "@/components/relief/ReliefHero";
 import ReliefFeatureStrip from "@/components/relief/ReliefFeatureStrip";
-import ReliefBuyerTrust from "@/components/relief/ReliefBuyerTrust";
-import ReliefProductGrid from "@/components/relief/ReliefProductGrid";
+import ReliefSearch from "@/components/relief/ReliefSearch";
 import ReliefFaq from "@/components/relief/ReliefFaq";
-import ReliefPriceProof from "@/components/relief/ReliefPriceProof";
-import ReliefChannelDoors from "@/components/relief/ReliefChannelDoors";
+import ReliefStudies, { Study } from "@/components/relief/ReliefStudies";
+import Mark from "@/components/relief/Mark";
 import { getCatalogueProducts } from "@/data/catalog/catalogue-adapter";
+import { flagship, priceLabel, highlights, collections, byCollection } from "@/data/catalog/discovery";
 import { faqSchema, itemListSchema } from "@/data/catalog/seo-content";
 
+const products = getCatalogueProducts();
+const formatDetails = ["concept-macro", "catalogue-07", "catalogue-11"];
+const spaces = [
+  ["Mining professionals", "Bring familiar ground into the conversation.", "zmi-hero", "/shop"],
+  ["Corporate teams", "Give geological heritage a presence in the boardroom.", "gemini-01", "/corporate"],
+  ["Collectors", "Own a representation of a place that matters to you.", "concept-card", "/shop"],
+];
+const orderSteps = [
+  ["location", "Choose", "Find the map area and bulletin. Send your selection or request a custom area."],
+  ["check", "Confirm", "Agree on the proposed crop, physical specifications, total price and delivery with ZMI."],
+  ["message", "Order", "Receive the confirmed order details and a manual Linkwa payment link on WhatsApp."],
+];
+
+function Highlights() {
+  return <section id="collection" className="highlights" aria-labelledby="collection-title">
+    <div>
+      <p className="zmi-eyebrow">Featured editions</p>
+      <h2 id="collection-title">Find the ground<br />that matters<br />to you.</h2>
+      <p>Explore Zimbabwe’s historic geological districts, gold belts, coalfields and mineral belts.</p>
+      <ReliefSearch id="home-map-search" />
+      <Link className="zmi-text-link" href="/shop">Explore All {products.length} Maps</Link>
+    </div>
+    <div>
+      <div className="feature-cards">{highlights.map((product, index) =>
+        <Link key={product.slug} href={`/products/${product.slug}`} className="feature-card">
+          <Study name={formatDetails[index]} decorative />
+          <span className="bulletin">Bulletin {product.bulletinId}</span>
+          <div><h3>{product.copy.sourceSubject}</h3><span>{priceLabel(product)}</span></div>
+        </Link>
+      )}</div>
+      <p className="image-note">Images illustrate the relief format. Each bulletin identifies a separate map edition.</p>
+    </div>
+  </section>;
+}
+
+function Collections() {
+  return <section className="collections" aria-labelledby="collections-title">
+    <div><p className="zmi-eyebrow">The catalogue</p><h2 id="collections-title">Explore by <br />collection.</h2></div>
+    <div>{collections.map(group => {
+      const count = byCollection(products, group.id).length;
+      return <Link href={`/shop?collection=${group.id}`} key={group.id}>
+        <Study name={group.photo} decorative /><h3>{group.label}</h3><span>{count} editions</span>
+      </Link>;
+    })}</div>
+  </section>;
+}
+
+function Provenance() {
+  return <section className="origin" id="provenance" aria-labelledby="origin-title">
+    <div><p className="zmi-eyebrow">Source and provenance</p>
+      <h2 id="origin-title">Every map tells a geological story.</h2>
+      <p>Each edition pairs a named area with a geological bulletin. Before we make your map, we check which source artwork is approved for use and confirm the crop, physical relief and finish with you.</p>
+      <p className="fine">A display map cannot establish mineral grade, resources, reserves, ownership, claim boundaries or investment returns. It cannot replace a geological report or fieldwork.</p>
+      <Link className="zmi-text-link" href="/contact#limits">Technical limitations</Link>
+    </div>
+    <div className="bulletin-links"><h3>Bulletin references</h3>
+      {highlights.map(p => <Link key={p.slug} href={`/sources/${p.bulletinId.toLowerCase()}`}>
+        <span>{p.bulletinId}</span>{p.copy.sourceSubject}<Mark name="book" /></Link>)}
+    </div>
+  </section>;
+}
+
 export default function Home() {
-  const products = getCatalogueProducts();
-  const flagship = products.find((product) => product.launchStatus === "flagship") ?? products[0];
   return <ReliefLayout>
-    <SEO pageTitle="Zimbabwe Geological Relief Maps | Find Your Ground | ZMI" description="Explore A3 raised printed geological maps of Zimbabwe. Find your district, gold belt or coalfield by bulletin; Kwekwe B20 from US$400.95. Made to order." schemas={[itemListSchema(products), faqSchema()]} />
+    <SEO pageTitle="Zimbabwe Geological Relief Maps | ZMI" description={`Explore ${products.length} raised printed geological maps of Zimbabwe. Order a physical A3 edition by area or bulletin. Kwekwe B20 from US$${flagship.priceUsd.toFixed(2)}.`} schemas={[itemListSchema(highlights), faqSchema()]} />
     <main>
       <ReliefHero product={flagship} />
-      <ReliefFeatureStrip />
-      <section className="zmi-section" aria-labelledby="collection-title"><div className="container"><div className="zmi-section-heading"><div><p className="zmi-eyebrow">The collection</p><h2 id="collection-title">Find the ground that matters to you.</h2></div><p className="zmi-section-lede">Explore {products.length} Zimbabwean map subjects, from gold belts and coalfields to historic geological districts. Search by area or bulletin number.</p></div><form className="zmi-collection-search" action="/search" method="get"><label htmlFor="home-map-search">Search by area or bulletin</label><div><input id="home-map-search" name="q" type="search" placeholder="e.g. Kwekwe, Shamva or B20" required /><button type="submit" className="zmi-button zmi-button-primary">Find a map</button></div></form><ReliefProductGrid products={products} limit={8} /><p className="zmi-section-more"><Link className="zmi-button zmi-button-secondary" href="/shop">Browse all map areas</Link></p></div></section>
-      <section className="zmi-proof" id="provenance"><div className="container"><div className="zmi-proof-grid"><div><p className="zmi-eyebrow">From reference to raised print</p><h2>A physical map. A named geological reference.</h2><p>Imagine bringing a district your team knows into a meeting, placing it on the table and discussing the map together. Every listing identifies the geological bulletin and map area; the raised physical format is made to order. Current imagery illustrates format only.</p><Link className="zmi-button zmi-button-secondary" href="/contact#provenance">Explore the process</Link></div><dl className="zmi-proof-facts"><div><dt>Source</dt><dd>Archived geological survey sheet</dd></div><div><dt>Format</dt><dd>A3 raised printed geological map with tactile surface detail</dd></div><div><dt>Production</dt><dd>A3, printed to order by Zimbabwe Mining Intelligence</dd></div></dl></div></div></section>
-      <section className="zmi-section zmi-audience" aria-labelledby="audience-title"><div className="container"><h2 id="audience-title">Make the ground part of the conversation.</h2><div className="zmi-audience-grid"><article><h3>Mine owners and geology teams</h3><p>Put a named map reference on the table for discussion and orientation alongside your existing technical records.</p></article><article><h3>Investors and consultancies</h3><p>Bring context to presentations and discussions with a physical representation of a named map area.</p><Link href="/corporate">Discuss a corporate order ↗</Link></article><article><h3>Collectors and Zimbabweans abroad</h3><p>Own a tactile depiction of a district connected to your work, heritage or interests.</p></article></div></div></section>
-      <section className="zmi-section"><div className="container"><ReliefBuyerTrust /></div></section>
-      <section className="zmi-section zmi-ordering"><div className="container"><div className="zmi-section-heading"><div><p className="zmi-eyebrow">How ordering works</p><h2>From your map request to production.</h2></div><p className="zmi-section-lede">Choose the A3 map you want. We confirm the source, crop, finish, price and delivery before you receive a payment link.</p></div><div className="zmi-steps"><div><b>01</b><span>Choose the map subject, bulletin and current A3 format.</span></div><div><b>02</b><span>Send a structured order request.</span></div><div><b>03</b><span>Confirm production and delivery details.</span></div><div><b>04</b><span>Receive a manual Linkwa payment link.</span></div></div><div className="zmi-custom-area"><p>Want your own area raised? Send the nearest town, claim area or optional coordinates.</p><Link className="zmi-button zmi-button-primary" href="/checkout">Request your area</Link></div></div></section>
-      <section className="zmi-section"><div className="container"><ReliefPriceProof product={flagship} /></div></section>
-      <section className="zmi-section"><div className="container"><ReliefChannelDoors product={flagship} /></div></section>
-      <section className="zmi-section"><div className="container"><ReliefFaq /></div></section>
+      <ReliefFeatureStrip count={products.length} format={flagship.size} />
+      <div className="container home-flow">
+        <Highlights />
+        <ReliefStudies product={flagship} />
+        <Collections />
+        <section className="signature">
+          <div><h2>Zimbabwe.<br /><em>Raised in relief.</em></h2>
+            <p>Historical geological references.<br />Physical craftsmanship.<br />A connection to the ground.</p>
+            <Link href="/contact" className="zmi-button zmi-button-primary">Discover How It’s Made</Link>
+          </div>
+          <figure><Study name="gemini-02" /><figcaption>Display concept · frame and accessories illustrative</figcaption></figure>
+        </section>
+        <section aria-labelledby="uses-title">
+          <p className="zmi-eyebrow" id="uses-title">At work and at home</p>
+          <div className="use-grid">{spaces.map(([name, text, photo, href]) =>
+            <Link key={name} href={href}><figure><Study name={photo} /></figure><h3>{name}</h3><p>{text}</p></Link>)}
+          </div>
+          <p className="image-note">Illustrative settings and format concepts.</p>
+        </section>
+        <Provenance />
+      </div>
+      <section className="ordering" id="ordering"><div className="container">
+        <p className="zmi-eyebrow">How to order</p><h2>Your ground. Made tangible.</h2>
+        <ol className="order-steps">{orderSteps.map(([icon, label, detail]) => <li key={label}><Mark name={icon} size={30} /><h3>{label}</h3><p>{detail}</p></li>)}</ol>
+        <Link className="zmi-text-link" href="/checkout">Prepare an order request</Link>
+      </div></section>
+      <div className="container home-close"><ReliefFaq />
+        <section className="closing"><Study name="catalogue-13" decorative />
+          <div><h2>The ground you know.<br /><em>In a new dimension.</em></h2>
+            <div className="zmi-actions"><Link className="zmi-button zmi-button-primary" href="/shop">Find Your Map</Link><Link className="zmi-text-link" href="/checkout">Request Your Area</Link></div>
+          </div><span className="image-note">Illustrative detail</span>
+        </section>
+      </div>
     </main>
   </ReliefLayout>;
 }

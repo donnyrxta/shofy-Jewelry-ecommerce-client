@@ -32,14 +32,15 @@ export function getCatalogueCollections() {
 }
 
 export function searchCatalogue(query = "") {
-  const needle = query.trim().toLowerCase();
+  const needle = query.trim().toLowerCase().replace(/\bbulletin\s*(?:no\.?)?\s*b?\s*(\d+)\b/g, "b$1");
   if (!needle) return products;
-  return products.filter((product) =>
-    [product.title, product.description, product.parent, product.children, product.bulletinId, product.copy?.sourceSubject, product.copy?.shortDescription, ...product.tags]
-      .join(" ")
-      .toLowerCase()
-      .includes(needle),
-  );
+  const tokens = needle.replace(/\bb[ -]+(\d+)/g, "b$1").split(/[\s,]+/).filter(Boolean);
+  return products.filter(product => {
+    const text = [product.title, product.description, product.children, product.copy?.sourceSubject, ...product.tags].join(" ").toLowerCase();
+    return tokens.every(token => /^b\d+$/.test(token)
+      ? product.bulletinId.toLowerCase() === token
+      : text.includes(token));
+  });
 }
 
 export function getPricedCatalogueProducts() {

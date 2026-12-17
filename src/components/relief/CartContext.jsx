@@ -1,3 +1,4 @@
+import { track } from "@/data/catalog/tracking";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 const CartContext = createContext(null);
@@ -25,11 +26,13 @@ export function CartProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (ready) window.localStorage.setItem(KEY, JSON.stringify(items));
+    if (!ready) return;
+    try { window.localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* Keep the in-memory basket available. */ }
   }, [items, ready]);
 
   const value = useMemo(() => {
     const add = (product) => {
+      if (!items.some(item => item._id === product._id && item.orderQuantity >= 10)) track("AddToCart", product);
       setItems((current) => {
         const existing = current.find((item) => item._id === product._id);
         if (existing) return current.map((item) => item._id === product._id ? { ...item, orderQuantity: Math.min(10, item.orderQuantity + 1) } : item);

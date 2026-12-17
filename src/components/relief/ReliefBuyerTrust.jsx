@@ -3,28 +3,15 @@ import { mapTrustFor } from "@/data/catalog/map-trust";
 import styles from "./ReliefBuyerTrust.module.css";
 
 export default function ReliefBuyerTrust({ product }) {
-  const facts = product ? mapTrustFor(product) : null;
+  const facts = mapTrustFor(product);
   return <section className={styles.panel} aria-labelledby="buyer-confidence-title">
-    <div className={styles.copy}>
+    <div>
       <p className="zmi-eyebrow">First-time buyer guide</p>
-      <h2 id="buyer-confidence-title">{facts ? `Before you order ${facts.subject} (${facts.bulletin})` : "Know exactly what you are ordering."}</h2>
-      <p>{facts ? facts.answer : "The physical A3 map is made to order. We'll confirm the edition and complete specification with you before you pay."}</p>
-      <ol className={styles.steps}>
-        <li><strong>Identify the reference.</strong> {facts ? `Use ${facts.bulletin} and the named area when requesting the map.` : "Choose the area and bulletin reference."}</li>
-        <li><strong>Confirm the physical object.</strong> Ask for the proposed crop, relief geometry, colour and finish. Ask for evidence of the proposed relief. Current format images are illustrative, not map-accurate renders or finished-print photographs.</li>
-        <li><strong>Confirm the full cost.</strong> Ask for the total price, delivery arrangements and expected production timing before payment.</li>
-        <li><strong>Use the official order route.</strong> The shop does not charge automatically. ZMI confirms your request on WhatsApp and issues a manual Linkwa payment link.</li>
-      </ol>
-      <div className={styles.links}>
-        {facts && <Link href={`/sources/${facts.bulletin.toLowerCase()}`}>View bulletin reference ↗</Link>}
-        <Link href="/contact">Production and provenance ↗</Link>
-        <a href="https://wa.me/27660085136">Ask ZMI a question ↗</a>
-      </div>
+      <h2 id="buyer-confidence-title">Before you order {facts.subject}.</h2>
+      <p>Keep the {facts.bulletin} reference with your enquiry. Ask to see the proposed source artwork and raised detail. Check the crop, dimensions, colour, finish and expected delivery date with ZMI before you pay.</p>
+      <p className="fine">{product.disclaimer}</p>
+      <div className="zmi-actions"><a className="zmi-text-link" href={facts.asset} download>Download reference card</a><Link className="zmi-text-link" href="/corporate">Corporate enquiry</Link></div>
     </div>
-    {facts && <figure className={styles.card}>
-      <img src={facts.asset} alt={facts.alt} width="1200" height="800" loading="lazy" />
-      <figcaption>Save this listing reference for your enquiry. It is a product fact card, not a geological certificate or a terrain render.</figcaption>
-      <a className="zmi-button zmi-button-secondary" href={facts.asset} download>Download reference card</a>
-    </figure>}
+    <a href={facts.asset} target="_blank" rel="noopener noreferrer"><img src={facts.asset} alt={facts.alt} width="1200" height="800" loading="lazy" /></a>
   </section>;
 }

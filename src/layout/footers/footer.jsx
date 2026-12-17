@@ -1,11 +1,18 @@
-import React from "react";
 import Link from "next/link";
+import { MessagingLink, TrackingPreferences } from "@/components/relief/Campaign";
 
 export default function Footer() {
-  return <footer className="tp-footer-area zmi-shofy-footer"><div className="container">
-    <div className="zmi-footer-intro"><div><img className="zmi-footer-mark" src="/assets/brand/ZMI_horizontal.svg" width="420" height="60" alt="Zimbabwe Mining Intelligence. Know the ground." /><p className="zmi-footer-lede">ZMI Relief Maps — 3D geological relief maps of Zimbabwe. Source-backed map sheets, prepared as made-to-order raised reliefs.</p></div><Link className="zmi-button zmi-button-secondary" href="/checkout">Request your area</Link></div>
-    <div className="row zmi-footer-links"><div className="col-lg-4 col-md-4 mb-40"><h3>Explore</h3><Link href="/shop">Relief maps</Link><Link href="/contact">How it is made</Link><Link href="/checkout">Order details</Link></div><div className="col-lg-4 col-md-4 mb-40"><h3>Trust</h3><Link href="/contact#provenance">Source & provenance</Link><Link href="/contact#limits">Technical limits</Link><Link href="/contact#questions">Questions</Link></div><div className="col-lg-4 col-md-4 mb-40"><h3>Talk to us</h3><a href="https://wa.me/27660085136">WhatsApp the shop</a><a href="tel:+27660085136">Call Zimbabwe Mining Intelligence</a><span>Manual Linkwa payment after confirmation.</span></div></div>
-    <p className="zmi-footer-disclaimer">This service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.</p>
-    <div className="zmi-footer-bottom"><span>© {new Date().getFullYear()} Zimbabwe Mining Intelligence</span><span>ZMI Relief Maps · A3 · Printed to order</span></div>
+  return <footer className="zmi-shofy-footer"><div className="container">
+    <div className="footer-cols">
+      <div><Link href="/" aria-label="ZMI Relief Maps home"><img src="/assets/brand/ZMI_horizontal.svg" width="350" height="50" loading="lazy" alt="Zimbabwe Mining Intelligence" /></Link>
+        <p>Raised printed geological maps of Zimbabwe.<br />A3 · Made to order</p></div>
+      <div><h3>Explore</h3><Link href="/shop">Explore Maps</Link><Link href="/contact">How It’s Made</Link><Link href="/corporate">Corporate enquiries</Link></div>
+      <div><h3>Orders</h3><Link href="/#ordering">Ordering and delivery</Link><Link href="/cart">Order Basket</Link><Link href="/checkout">Request your area</Link></div>
+      <div><h3>Contact</h3><MessagingLink>WhatsApp ZMI</MessagingLink><a href="tel:+27660085136">+27 66 008 5136</a><Link href="/#questions">Frequently asked questions</Link></div>
+    </div>
+    <p className="footer-terms">ZMI confirms production, total cost and delivery before issuing a manual Linkwa payment link. Maps do not establish title, grade, resources or reserves and cannot replace fieldwork, assays or professional review.</p>
+    <div className="footer-base"><span>© {new Date().getFullYear()} Zimbabwe Mining Intelligence</span>
+      <Link href="/contact#provenance">Provenance</Link><Link href="/contact#limits">Technical limits</Link><TrackingPreferences />
+    </div>
   </div></footer>;
 }

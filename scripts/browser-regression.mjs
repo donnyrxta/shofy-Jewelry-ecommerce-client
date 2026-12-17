@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("/home/gully/.agents/skills/replica/scripts/node_modules/playwright");
+const { chromium } = require(process.env.CHROME_BIN ? "playwright-core" : "playwright");
 const port = 4176;
 const base = process.env.ZMI_PREVIEW_URL || `http://127.0.0.1:${port}`;
 const server = process.env.ZMI_PREVIEW_URL ? null : spawn(process.execPath, ["scripts/static-server.mjs"], { env: { ...process.env, PORT: String(port) }, stdio: ["ignore", "pipe", "pipe"] });
@@ -33,12 +33,15 @@ try {
       server.once("error", reject);
     });
   }
-  browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await context.addInitScript(() => {
     window.open = (url) => { window.__openedOrderUrl = url; return null; };
   });
   const page = await context.newPage();
+  page.setDefaultTimeout(7000);
+  page.on("pageerror", error => failures.push(error.message));
+  page.on("response", res => { if (res.status() >= 400) failures.push(res.status() + " " + res.url()); });
   page.on("request", (request) => requests.push(request.url()));
 
   await check("desktop header uses the official logo on one aligned row", async () => {
@@ -78,18 +81,18 @@ try {
     const broken = await page.evaluate(() => [...document.images].filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src")));
     assert(broken.length === 0, `broken images: ${broken.join(", ")}`);
     const publicImages = await page.evaluate(() => [...document.images].map((image) => image.currentSrc || image.src));
-    assert(publicImages.every((url) => !/sheet-1200|source|render\.webp/i.test(url)), `source image exposed: ${publicImages.join(", ")}`);
+    assert(publicImages.every((url) => !/sheet-1200|source-sheet|render\.webp/i.test(url)), `source image exposed: ${publicImages.join(", ")}`);
   });
 
   await check("search filters the catalogue from the query string", async () => {
-    await page.goto(`${base}/search.html?q=Shamva`, { waitUntil: "networkidle" });
+    await page.goto(`${base}/search?q=Shamva`, { waitUntil: "networkidle" });
     const cards = await page.locator(".zmi-product-card").allTextContents();
     assert(cards.length >= 2, `expected the Shamva listings, got ${cards.length}`);
     assert(cards.every((card) => /Shamva/i.test(card)), `wrong result: ${cards.join(" | ")}`);
   });
 
   await check("canonical product route exposes metadata and opens a working cart drawer", async () => {
-    await page.goto(`${base}/products/kwekwe-gold-belt.html`, { waitUntil: "networkidle" });
+    await page.goto(`${base}/products/kwekwe-gold-belt`, { waitUntil: "networkidle" });
     assert(await page.locator('link[rel="canonical"]').getAttribute("href") === "https://shop.miningintelligence.co.zw/products/kwekwe-gold-belt", "canonical product URL is wrong");
     assert((await page.locator('script[type="application/ld+json"]').count()) > 0, "product schema is missing");
     const gallery = page.locator("[data-map-gallery]");
@@ -115,8 +118,64 @@ try {
     await toggle.click();
   });
 
+  for (const width of [360, 390, 1440]) {
+    await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
+    for (const path of ["/", "/shop", "/products/kwekwe-gold-belt", "/products/chegutu-b44", "/corporate", "/cart", "/checkout"]) {
+      await check(width + "px " + path, async () => {
+        await page.goto(base + path, { waitUntil: "networkidle" });
+        const issues = await page.evaluate(async () => {
+          const list = [];
+          if (document.documentElement.scrollWidth > innerWidth + 1) list.push("horizontal overflow");
+          for (const img of document.images) {
+            if (!img.closest("dialog")) {
+              img.loading = "eager";
+              try { await img.decode(); } catch { list.push(img.src); }
+            }
+          }
+          for (const el of document.querySelectorAll("h1,h2,h3,main a,button,summary")) {
+            const rect = el.getBoundingClientRect();
+            if (!rect.width) continue;
+            if (rect.left < -1 || rect.right > innerWidth + 1 || (el.clientWidth && el.scrollWidth > el.clientWidth + 2)) list.push(el.outerHTML.slice(0, 120));
+          }
+          if (innerWidth < 760 && document.querySelector(".zmi-pdp-grid")) {
+            const top = sel => document.querySelector(sel).getBoundingClientRect().top;
+            if (!(top("h1") < top("[data-map-gallery]") && top("[data-map-gallery]") < top(".zmi-detail-price") && top(".zmi-detail-price") < top("[data-campaign-whatsapp]") && top("[data-campaign-whatsapp]") < top(".specs"))) list.push("mobile detail sequence");
+          }
+          return list;
+        });
+        if (process.env.CI) await page.screenshot({ path: "review/" + width + "-" + (path.slice(1).replaceAll("/", "-") || "home") + ".jpg", fullPage: path === "/", quality: 80 });
+        assert(!issues.length, issues.join(" | "));
+      });
+    }
+  }
+
+  await check("FAQ keyboard, search box, collection filters and quote attribution", async () => {
+    await page.goto(base + "/?utm_source=facebook&utm_campaign=zmi", {waitUntil:"networkidle"});
+    const summary = page.locator("#questions summary").first();
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    assert(await page.locator("#questions details[open]").count() === 1, "accordion failed");
+    await page.locator(".collections a").nth(2).click();
+    await page.waitForURL(/mineral-belts/);
+    await page.waitForFunction(() => document.querySelectorAll(".zmi-product-card").length === 7);
+    await page.locator("#catalogue-search-page").fill("B47");
+    await page.locator("#catalogue-search-page").press("Enter");
+    await page.waitForFunction(() => document.querySelectorAll(".zmi-product-card").length === 1);
+    await page.locator(".zmi-product-card a").click();
+    await page.waitForURL(/products\/great-dyke/);
+    await page.waitForFunction(() => document.querySelector("[data-campaign-whatsapp]")?.href.includes("facebook"));
+    const message = new URL(await page.locator("[data-campaign-whatsapp]").getAttribute("href")).searchParams.get("text");
+    assert(message.includes("B47") && message.includes("utm_campaign=zmi") && !message.includes("400.95"), message);
+    await page.locator("[data-add-product]").click();
+    assert(await page.locator("[data-cart-drawer]").isVisible(), "quote basket did not open");
+    await page.keyboard.press("Escape");
+    await page.goto(base + "/cart", {waitUntil:"networkidle"});
+    await page.locator(".zmi-cart-row select").last().selectOption("2");
+    assert(await page.locator(".zmi-cart-row select").last().inputValue() === "2", "quantity not updated");
+  });
+
   await check("custom-area order reaches the sent page with a copy fallback", async () => {
-    await page.goto(`${base}/checkout.html`, { waitUntil: "networkidle" });
+    await page.goto(`${base}/checkout`, { waitUntil: "networkidle" });
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: "networkidle" });
     await page.locator('[name="name"]').fill("Ada Mapmaker");
@@ -139,7 +198,7 @@ try {
   });
 
   await check("no source sheets or forbidden backend, payment, auth or font requests occur", async () => {
-    const forbidden = requests.filter((url) => /sheet-1200|source|render\.webp|shofy-backend|stripe\.com|accounts\.google|fonts\.googleapis/i.test(url));
+    const forbidden = requests.filter((url) => /sheet-1200|source-sheet|render\.webp|facebook\.net|facebook\.com|shofy-backend|stripe\.com|accounts\.google|fonts\.googleapis/i.test(url));
     assert(forbidden.length === 0, forbidden.join(", "));
   });
 } catch (error) {

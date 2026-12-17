@@ -1,3 +1,6 @@
+import { currentAttribution } from "@/data/catalog/attribution";
+import { track } from "@/data/catalog/tracking";
+import { usd } from "@/data/catalog/discovery";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/router";
@@ -15,7 +18,7 @@ const fields = [
 ];
 
 export default function CheckoutPage() {
-  const { items, subtotal } = useCart();
+  const { items, pricedItems, subtotal } = useCart();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const router = useRouter();
@@ -31,10 +34,12 @@ export default function CheckoutPage() {
       return;
     }
     const reference = orderReference();
-    const payload = { ...form, items, reference, utm: window.sessionStorage.getItem("01gold_utm") || "direct" };
+    const payload = { ...form, items, reference, utm: currentAttribution() };
     const url = buildWhatsAppUrl(payload);
     const message = decodeURIComponent(url.split("?text=")[1]);
-    window.sessionStorage.setItem("zmi_order_request", JSON.stringify({ reference, message }));
+    try { window.sessionStorage.setItem("zmi_order_request", JSON.stringify({ reference, message })); }
+    catch { /* WhatsApp can still open if storage is blocked. */ }
+    track("Contact");
     window.open(url, "_blank", "noopener,noreferrer");
     router.push(`/order-request-sent?ref=${encodeURIComponent(reference)}`);
   };
@@ -50,9 +55,9 @@ export default function CheckoutPage() {
       <div className="zmi-consents"><label className="zmi-consent" htmlFor="manualPaymentAccepted"><input id="manualPaymentAccepted" name="manualPaymentAccepted" type="checkbox" checked={form.manualPaymentAccepted} onChange={(event) => set("manualPaymentAccepted", event.target.checked)} aria-invalid={Boolean(errors.manualPaymentAccepted)} aria-describedby={errors.manualPaymentAccepted ? "manualPaymentAccepted-error" : undefined} /><span>I understand this is an order request, not an automatic payment. Zimbabwe Mining Intelligence will confirm the order details and send a Linkwa payment link manually.</span></label>{errors.manualPaymentAccepted && <small id="manualPaymentAccepted-error" className="zmi-field-error">{errors.manualPaymentAccepted}</small>}
         <label className="zmi-consent" htmlFor="disclaimerAccepted"><input id="disclaimerAccepted" name="disclaimerAccepted" type="checkbox" checked={form.disclaimerAccepted} onChange={(event) => set("disclaimerAccepted", event.target.checked)} aria-invalid={Boolean(errors.disclaimerAccepted)} aria-describedby={errors.disclaimerAccepted ? "disclaimerAccepted-error" : undefined} /><span>I understand this service does not establish title, grade, resources or reserves, and does not replace fieldwork, assays or qualified professional review.</span></label>{errors.disclaimerAccepted && <small id="disclaimerAccepted-error" className="zmi-field-error">{errors.disclaimerAccepted}</small>}</div>
       {Object.keys(errors).length > 0 && <p className="zmi-form-status" role="alert">Check the {Object.keys(errors).length} highlighted {Object.keys(errors).length === 1 ? "field" : "fields"}.</p>}
-      <button className="zmi-button zmi-button-primary" type="submit">Send my map request on WhatsApp <span aria-hidden="true">↗</span></button><p className="zmi-form-note">Next: open WhatsApp and press Send. A copyable fallback appears on the confirmation screen. Nothing is charged.</p>
+      <button className="zmi-button zmi-button-primary" type="submit">Prepare my request on WhatsApp</button><p className="zmi-form-note">Open WhatsApp and press Send. A copyable fallback appears on the confirmation screen. Nothing is charged.</p>
     </form>
-    <aside className="zmi-checkout-summary"><p className="zmi-eyebrow">Request summary</p>{items.length ? <><div className="zmi-checkout-items">{items.map((item) => <div key={item._id}><img src={item.img} alt="" /><p><strong>{item.displayTitle || item.title}</strong><span>{item.selectedFormatName || "The Section"} · {item.bulletinId} · A3 · Qty {item.orderQuantity}</span></p><b>{Number.isFinite(item.priceUsd) ? `US$${item.priceUsd * item.orderQuantity}` : "On request"}</b></div>)}</div><div className="zmi-checkout-total"><span>Priced items subtotal</span><strong>US${subtotal.toLocaleString()}</strong></div></> : <div className="zmi-checkout-empty"><p>No listed maps in your basket.</p><p>Use the custom-area fields to start a request, or <Link href="/shop">choose a relief map</Link>.</p></div>}<div className="zmi-checkout-assurance"><p><strong>Manual confirmation</strong>Map, production and delivery details are checked before payment.</p><p><strong>No card details</strong>Payment follows through a Linkwa link sent manually.</p></div></aside>
+    <aside className="zmi-checkout-summary"><p className="zmi-eyebrow">Request summary</p>{items.length ? <><div className="zmi-checkout-items">{items.map((item) => <div key={item._id}><img src={item.img} width="120" height="90" loading="lazy" alt="" /><p><strong>{item.title || item.displayTitle}</strong><span>{item.selectedFormatName || "The Section"} · {item.bulletinId} · A3 · Qty {item.orderQuantity}</span></p><b>{Number.isFinite(item.priceUsd) ? usd(item.priceUsd * item.orderQuantity) : "On request"}</b></div>)}</div><div className="zmi-checkout-total"><span>Priced items subtotal</span><strong>{pricedItems.length ? usd(subtotal) : "On request"}</strong></div></> : <div className="zmi-checkout-empty"><p>No listed maps in your basket.</p><p>Use the custom-area fields to start a request, or <Link href="/shop">choose a relief map</Link>.</p></div>}<div className="zmi-checkout-assurance"><p><strong>Manual confirmation</strong>Map, production and delivery details are checked before payment.</p><p><strong>No card details</strong>Payment follows through a Linkwa link sent manually.</p></div></aside>
     </div>
   </div></main></ReliefLayout>;
 }
