@@ -1,57 +1,77 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useCart } from "@/components/relief/CartContext";
+import Mark from "@/components/relief/Mark";
+import ReliefSearch from "@/components/relief/ReliefSearch";
 
-const links = [
-  ["/", "Home"],
-  ["/shop", "Relief maps"],
-  ["/contact", "How it is made"],
-  ["/checkout", "Order details"],
-];
+const links = [["/shop", "Explore Maps"], ["/contact", "How It’s Made"], ["/corporate", "Corporate"]];
 
 export default function HeaderTwo() {
   const { quantity, openCart } = useCart();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const router = useRouter();
+  const [panel, setPanel] = useState("");
+  const trigger = useRef(null);
+  const root = useRef(null);
+  const { pathname, events } = useRouter();
+  const close = () => setPanel("");
+  const toggle = (name, event) => {
+    trigger.current = event.currentTarget;
+    setPanel(panel === name ? "" : name);
+  };
 
   useEffect(() => {
-    const close = () => setMenuOpen(false);
-    router.events.on("routeChangeStart", close);
-    return () => router.events.off("routeChangeStart", close);
-  }, [router.events]);
+    if (!panel) return;
+    const escape = event => {
+      if (event.key === "Escape") { close(); trigger.current?.focus(); }
+    };
+    const outside = event => { if (!root.current?.contains(event.target)) close(); };
+    if (panel === "search") document.getElementById("header-query")?.focus();
+    events.on("routeChangeStart", close);
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      events.off("routeChangeStart", close);
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [events, panel]);
 
-  useEffect(() => {
-    const onKeyDown = (event) => { if (event.key === "Escape") setMenuOpen(false); };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
-
+  const nav = links.map(([href, label]) =>
+    <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={close}>{label}</Link>
+  );
   return <>
     <a className="zmi-skip-link" href="#main-content">Skip to content</a>
-    <div className="tp-header-area zmi-shofy-header">
-      <div className="tp-header-top-2 d-none d-md-block zmi-shofy-top"><div className="container"><div className="row"><div className="col-md-7">Hand-finished relief maps · Printed to order in Zimbabwe</div><div className="col-md-5 text-md-end">3D geological relief maps of Zimbabwe</div></div></div></div>
-      <div id="header-sticky" className="tp-header-bottom-2 tp-header-sticky"><div className="container"><div className="row align-items-center flex-nowrap">
-        <div className="col-xl-2 col-lg-3 col-md-4 col-5"><Link className="zmi-shofy-brand" href="/" aria-label="ZMI Relief Maps home"><img src="/assets/brand/ZMI_primary_stacked.svg" width="156" height="52" alt="Zimbabwe Mining Intelligence" /></Link></div>
-        <div className="col-xl-5 d-none d-xl-block"><nav className="zmi-shofy-nav" aria-label="Main navigation">{links.map(([href, label]) => <Link key={href} href={href} aria-current={router.pathname === href ? "page" : undefined}>{label}</Link>)}</nav></div>
-        <div className="col-xl-5 col-lg-9 col-md-8 col-7"><div className="zmi-shofy-actions">
-          <form className="zmi-shofy-search" action="/search" method="get"><label className="sr-only" htmlFor="shofy-search">Search relief maps</label><input id="shofy-search" name="q" placeholder="Search relief maps…" /><button aria-label="Search relief maps" type="submit"><span aria-hidden="true">⌕</span></button></form>
-          <button className="zmi-shofy-cart" data-cart-trigger type="button" onClick={openCart} aria-label={`Open order request basket, ${quantity} items`}>Basket <b>{quantity}</b></button>
-          <button className="zmi-shofy-mobile" data-menu-toggle type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="zmi-mobile-navigation" onClick={() => setMenuOpen((open) => !open)}><span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
-        </div></div>
-      </div></div></div>
-      {menuOpen ? (
-        <nav id="zmi-mobile-navigation" data-mobile-menu className="zmi-mobile-menu" aria-label="Mobile navigation">
-          <div className="container">
-            <form className="zmi-mobile-search" action="/search" method="get">
-              <label htmlFor="zmi-mobile-search-input">Search the catalogue</label>
-              <div><input id="zmi-mobile-search-input" name="q" placeholder="Area, province or map" /><button className="zmi-button zmi-button-primary" type="submit">Search maps</button></div>
-            </form>
-            {links.map(([href, label]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<span aria-hidden="true">↗</span></Link>)}
-            <a className="zmi-mobile-whatsapp" href="https://wa.me/27660085136">WhatsApp Zimbabwe Mining Intelligence</a>
-          </div>
-        </nav>
-      ) : null}
-    </div>
+    <header className="zmi-shofy-header" ref={root}>
+      <div className="container nav-line">
+        <Link className="zmi-shofy-brand" href="/" aria-label="ZMI Relief Maps home" onClick={close}>
+          <img src="/assets/brand/ZMI_primary_stacked.svg" width="146" height="49" alt="Zimbabwe Mining Intelligence" />
+        </Link>
+        <nav className="zmi-shofy-nav" aria-label="Main navigation">{nav}</nav>
+        <div className="zmi-shofy-actions">
+          <button type="button" onClick={e => toggle("search", e)} aria-controls="header-search" aria-expanded={panel === "search"} aria-label="Search">
+            <Mark name={panel === "search" ? "close" : "search"} />
+          </button>
+          <button type="button" data-cart-trigger onClick={() => { close(); openCart(); }} aria-label={`Order Basket, ${quantity} items`}>
+            <Mark name="basket" /><span>Order Basket</span>{quantity > 0 && <b>{quantity}</b>}
+          </button>
+          <Link href="/shop" className="zmi-button zmi-button-primary">Find Your Map</Link>
+          <button type="button" data-menu-toggle aria-label="Toggle navigation" aria-controls="mobile-navigation" aria-expanded={panel === "menu"} onClick={e => toggle("menu", e)}>
+            <Mark name={panel === "menu" ? "close" : "menu"} />
+          </button>
+        </div>
+      </div>
+      <div id="header-search" className="nav-tray" hidden={panel !== "search"}>
+        <div className="container"><ReliefSearch id="header-query" /></div>
+      </div>
+      <nav id="mobile-navigation" data-mobile-menu aria-label="Mobile navigation" hidden={panel !== "menu"} className="nav-tray">
+        <div className="container">
+          {nav}<Link href="/cart" onClick={close}>Order Basket ({quantity})</Link>
+          <Link href="/checkout" onClick={close}>Request Your Area</Link>
+          <Link href="/shop" className="zmi-button zmi-button-primary" onClick={close}>Find Your Map</Link>
+        </div>
+      </nav>
+    </header>
   </>;
 }

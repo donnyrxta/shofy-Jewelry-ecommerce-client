@@ -1,0 +1,4 @@
+.panel { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; gap: clamp(24px,6vw,100px); border-radius: 22px; background: var(--zmi-surface); padding: clamp(20px,4vw,60px); }
+.panel h2 { font-size: clamp(2rem,3vw,3.1rem); margin-bottom: 20px; }
+.panel img { display:block; height:auto; width:100%; border-radius: 12px; }
+@media(max-width:760px){ .panel { grid-template-columns: 1fr; } }

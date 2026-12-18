@@ -1,10 +1,15 @@
-const features = [
-  ["01", "Source-linked map detail", "The area and bulletin reference stay visible."],
-  ["02", "Raised printed relief", "Geological surface detail you can see and feel."],
-  ["03", "Made to order in Zimbabwe", "A3 format, printed after order confirmation."],
-  ["04", "Confirm before payment", "Map, production and delivery checked before Linkwa."],
-];
+import Mark from "./Mark";
 
-export default function ReliefFeatureStrip() {
-  return <section className="zmi-feature-strip" aria-label="Product and ordering facts"><div className="container"><div className="zmi-feature-grid">{features.map(([number, title, text]) => <div key={number}><span>{number}</span><strong>{title}</strong><p>{text}</p></div>)}</div></div></section>;
+export default function ReliefFeatureStrip({ count, format }) {
+  const facts = [
+    ["layers", count, "Catalogue map editions"],
+    ["size", format, "Current nominal format"],
+    ["order", "Made to order", "Production confirmed before payment"],
+    ["book", "Named geological bulletins", "Source reference for each edition"],
+  ];
+  return <section className="zmi-feature-strip" aria-label="Catalogue facts">
+    <dl className="container">{facts.map(([icon, title, detail]) =>
+      <div key={icon}><dt><Mark name={icon} size={32} />{title}</dt><dd>{detail}</dd></div>
+    )}</dl>
+  </section>;
 }

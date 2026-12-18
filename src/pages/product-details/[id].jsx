@@ -1,65 +1,56 @@
 import Link from "next/link";
-import Image from "next/image";
-import { useState } from "react";
 import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
-import { getCatalogueProduct, getCatalogueProducts, getRelatedCatalogueProducts } from "@/data/catalog/catalogue-adapter";
-import { useCart } from "@/components/relief/CartContext";
-import { mediaForRecord } from "@/data/catalog/media";
+import ReliefMapGallery from "@/components/relief/ReliefMapGallery";
 import ReliefFaq from "@/components/relief/ReliefFaq";
-import { breadcrumbSchema, faqSchema, productSchema } from "@/data/catalog/seo-content";
-import { formatOptionsForProduct } from "@/data/catalog/format-options";
 import ReliefFormatSelector from "@/components/relief/ReliefFormatSelector";
-import ReliefPriceProof from "@/components/relief/ReliefPriceProof";
-import ReliefSources from "@/components/relief/ReliefSources";
-import ReliefChannelDoors from "@/components/relief/ReliefChannelDoors";
-import { productCopyFor } from "@/data/catalog/product-copy";
-import { campaignWhatsAppUrl } from "@/data/catalog/campaign-offer";
+import ReliefBuyerTrust from "@/components/relief/ReliefBuyerTrust";
+import { getCatalogueProduct, getCatalogueProducts, getRelatedCatalogueProducts } from "@/data/catalog/catalogue-adapter";
+import { breadcrumbSchema, faqSchema, productSchema } from "@/data/catalog/seo-content";
+import { priceLabel } from "@/data/catalog/pricing";
+import { mapTrustFor } from "@/data/catalog/map-trust";
 
 export function ProductDetailsPage({ product, related, canonicalPath = `/products/${product?.slug || ""}` }) {
-  const { add } = useCart();
-  const [message, setMessage] = useState("");
-  if (!product) return <ReliefLayout><main className="zmi-page"><div className="container"><h1>Relief map not found.</h1><Link className="zmi-button zmi-button-primary" href="/shop">Browse relief maps</Link></div></main></ReliefLayout>;
-  const priced = Number.isFinite(product.priceUsd);
-  const gallery = mediaForRecord(product);
-  const formats = formatOptionsForProduct(product);
-  const copy = productCopyFor(product);
-  const addProduct = (format = formats.find((item) => item.orderable)) => {
-    if (!format?.orderable) {
-      setMessage(`${format?.name || "This format"} is enquiry only. Use the request form to confirm it.`);
-      return;
-    }
-    add({ ...product, selectedFormat: format.id, selectedFormatName: format.name });
-    setMessage(`${product.displayTitle} added to your order request.`);
-  };
-  const faqs = copy.faqs;
-  const priceLabel = priced ? `US$${product.priceUsd.toFixed(2)}` : "Price on request";
-  return <ReliefLayout><SEO pageTitle={copy.metaTitle} description={copy.metaDescription} canonicalPath={canonicalPath} image={product.img} schemas={[productSchema(product), breadcrumbSchema([{ name: "ZMI Relief Maps", path: "/" }, { name: "Shop", path: "/shop" }, { name: product.title, path: canonicalPath }]), faqSchema(faqs)]} /><main className="zmi-detail"><div className="container">
-    <nav className="zmi-breadcrumbs" aria-label="Breadcrumb"><Link href="/shop">Relief maps</Link><span>/</span><span>{product.area || product.tags[0]}</span></nav>
-    <div className="zmi-detail-grid"><div className="zmi-detail-visual"><div className="zmi-detail-image"><Image src={product.img} alt={copy.altText} width={1200} height={900} priority sizes="(max-width: 991px) 100vw, 58vw" /><span className="zmi-detail-overlay"><strong>{product.title}</strong><small>{product.bulletinId} · {product.province || "Zimbabwe"}</small></span></div><div className="zmi-detail-gallery">{gallery.map((image) => <Image key={image} src={image} alt="" width={180} height={120} sizes="180px" />)}</div><span>{product.displaySubtitle} · Illustrative product mockup</span></div>
-      <div className="zmi-detail-copy"><p className="zmi-eyebrow">Raised printed geological map · {product.displayTitle} · {product.bulletinId}</p><h1>{copy.heroHeadline}</h1><p className="zmi-detail-lede">{copy.heroLede}</p><div className="zmi-detail-price">{priced ? <><span>From</span> {priceLabel}</> : priceLabel}<small>A3 · Printed to order</small></div>
-        <p className="zmi-render-caption">{product.renderCaption}</p>
-        <div className="zmi-detail-actions"><a className="zmi-button zmi-button-primary" data-campaign-whatsapp href={campaignWhatsAppUrl(product)}>Request this relief on WhatsApp ↗</a><button className="zmi-button zmi-button-secondary" data-add-product type="button" onClick={() => addProduct()}>{priced ? "Add to order request" : "Request this area"}</button><Link className="zmi-button zmi-button-secondary" href="/contact">How it is made</Link></div>
-        {message && <p className="zmi-success" role="status">{message}</p>}
-        <dl className="zmi-product-specs"><div><dt>Format</dt><dd>A3</dd></div><div><dt>Production</dt><dd>Printed to order</dd></div><div><dt>Payment</dt><dd>Manual Linkwa link</dd></div></dl>
-        <div className="zmi-provenance"><strong>{copy.sourceNote}</strong><span>{copy.imageDisclosure}</span><span>{product.disclaimer}</span></div>
+  if (!product) return <ReliefLayout><main className="container zmi-page"><h1>Relief map not found.</h1><Link href="/shop">Explore the collection</Link></main></ReliefLayout>;
+  const facts = mapTrustFor(product);
+  const faqs = [...product.copy.faqs, ...facts.faqs];
+  const social = product.mediaAssets.find(asset => asset.kind === "illustrative");
+  const trail = [{ name: "ZMI Relief Maps", path: "/" }, { name: "Explore Maps", path: "/shop" }, { name: facts.subject + " " + facts.bulletin, path: canonicalPath }];
+  return <ReliefLayout>
+    <SEO pageTitle={facts.title} description={facts.description} imageAlt={social.alt} ogType="product" canonicalPath={canonicalPath} image={social.url} schemas={[productSchema(product), breadcrumbSchema(trail), faqSchema(faqs)]} />
+    <main className="zmi-detail container">
+      <nav className="zmi-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/shop">Explore Maps</Link><span>/</span><span>{facts.bulletin}</span></nav>
+      <div className="zmi-pdp-grid">
+        <div className="zmi-pdp-intro">
+          <p className="zmi-eyebrow">Geological relief map</p>
+          <h1>{facts.subject} <span>({facts.bulletin})</span></h1>
+          <p className="lede">A physical geological map of {facts.subject}, raised in relief and made to order.</p>
+        </div>
+        <div className="zmi-detail-visual"><ReliefMapGallery key={product.slug} product={product} /></div>
+        <div className="zmi-pdp-purchase">
+          <ReliefFormatSelector key={product.slug} product={product} />
+          <p className="fine">Confirm the crop, relief, total and delivery before payment. ZMI sends a manual Linkwa link after you agree.</p>
+          <dl className="specs">
+            <div><dt>Edition</dt><dd><Link href={`/sources/${facts.bulletin.toLowerCase()}`}>Bulletin {facts.bulletin}</Link></dd></div>
+            <div><dt>A3 Section</dt><dd>420 × 297 mm nominal</dd></div>
+            <div><dt>Production</dt><dd>Made to order</dd></div>
+          </dl>
+        </div>
       </div>
-    </div>
-    <section className="zmi-detail-section" aria-labelledby="map-detail-title"><div><p className="zmi-eyebrow">Source-linked detail / raised in print</p><h2 id="map-detail-title">{copy.detailHeading}</h2></div><div><p className="zmi-section-lede">{copy.whatItShows}</p><p>{copy.whatYouReceive}</p></div></section>
-    <section className="zmi-detail-section"><ReliefFormatSelector product={product} formats={formats} onOrder={addProduct} /></section>
-    <section className="zmi-detail-section"><ReliefPriceProof product={product} /></section>
-    <section className="zmi-detail-section"><ReliefSources product={product} /></section>
-    <section className="zmi-detail-section"><ReliefChannelDoors product={product} /></section>
-    <section className="zmi-detail-section"><ReliefFaq faqs={faqs} id="product-questions" /></section>
-    {related.length > 0 && <section className="zmi-detail-section"><p className="zmi-eyebrow">Related areas</p><h2>Other ground to inspect.</h2><div className="zmi-related">{related.map((item) => <Link href={`/products/${item.slug}`} key={item._id}><span>{item.bulletinId}</span>{item.title}<b aria-hidden="true">↗</b></Link>)}</div></section>}
-    <div className="zmi-mobile-order"><div><strong>{product.displayTitle}</strong><span>{priced ? `From ${priceLabel} · A3` : "A3 · Price on request"}</span></div><button className="zmi-button zmi-button-primary" type="button" onClick={() => addProduct()}>Request order</button></div>
-  </div></main></ReliefLayout>;
+      <ReliefBuyerTrust product={product} />
+      <ReliefFaq faqs={faqs} id="product-questions" />
+      {related.length > 0 && <section className="related"><p className="zmi-eyebrow">Related editions</p>
+        <h2>Explore related maps.</h2>
+        <div>{related.map(item => <Link href={`/products/${item.slug}`} key={item._id}><span>{item.bulletinId}</span>{item.copy.sourceSubject}<small>{priceLabel(item)}</small></Link>)}</div>
+      </section>}
+    </main>
+  </ReliefLayout>;
 }
 
 export default ProductDetailsPage;
 
 export function getStaticPaths() {
-  return { paths: getCatalogueProducts().map((product) => ({ params: { id: product._id } })), fallback: false };
+  return { paths: getCatalogueProducts().map(product => ({ params: { id: product._id } })), fallback: false };
 }
 
 export function getStaticProps({ params }) {

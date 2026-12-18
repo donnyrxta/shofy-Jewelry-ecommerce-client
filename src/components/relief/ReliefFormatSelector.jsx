@@ -1,17 +1,61 @@
+import Link from "next/link";
 import { useState } from "react";
+import { formatOptionsForProduct, formatEnquiry } from "@/data/catalog/format-options";
+import { campaignWhatsAppMessage } from "@/data/catalog/campaign-offer";
+import { MessagingLink } from "./Campaign";
+import { useCart } from "./CartContext";
+import styles from "./ReliefFormatSelector.module.css";
 
-export default function ReliefFormatSelector({ product, formats, onOrder }) {
-  const [selectedId, setSelectedId] = useState(formats.find((format) => format.recommended)?.id || formats[formats.length - 1]?.id);
-  const selected = formats.find((format) => format.id === selectedId) || formats[formats.length - 1];
-  return <section className="zmi-format-selector" aria-labelledby="format-title">
-    <div className="zmi-format-heading"><div><p className="zmi-eyebrow">Choose the format</p><h2 id="format-title">Three ways to hold the ground.</h2></div><p>Plate, Slab and Section are shown in descending order. Section is the current A3 orderable format; Plate and Slab are enquiry routes until their production specifications are confirmed.</p></div>
-    <div className="zmi-format-options" role="radiogroup" aria-label="Relief format">
-      {formats.map((format) => <button key={format.id} type="button" role="radio" aria-checked={selectedId === format.id} className={`zmi-format-card zmi-format-card--${format.id}${selectedId === format.id ? " is-selected" : ""}`} onClick={() => setSelectedId(format.id)}>
-        {format.recommended && <span className="zmi-format-badge">Current format · Recommended</span>}
-        <span className="zmi-format-card-top"><strong>{format.name}</strong><b>{format.priceLabel}</b></span><span className="zmi-format-status">{format.orderable ? "Orderable now" : "Enquiry only"}</span>
-        <span>{format.description}</span>
-      </button>)}
+export function FormatGuide({ shop = false }) {
+  return <section className={styles.guide} id="formats" aria-labelledby="format-heading">
+    <div className={styles.heading}>
+      <div><p className="zmi-eyebrow">Formats and pricing</p><h2 id="format-heading">Choose your format.</h2></div>
+      <p>Every catalogue map starts with the A3 Section. The Slab and Plate are available for enquiry only. We’ll check specifications and confirm your total, including delivery, before payment.</p>
     </div>
-    <div className="zmi-format-action"><div><strong>{selected.name}</strong><span>{selected.priceLabel} · {selected.orderable ? product.size || "A3" : "Enquiry only"}</span></div><button type="button" className="zmi-button zmi-button-primary" onClick={() => onOrder(selected)}>{selected.actionLabel}</button></div>
+    <div className={styles.comparison}>
+      {formatOptionsForProduct().map(format => <article key={format.id} className={format.recommended ? styles.recommended : undefined}>
+        <span>{format.recommended ? "Recommended · A3" : "Enquiry only"}</span>
+        <h3>{format.name}</h3>
+        <strong>{!format.orderable && <small>Guide price </small>}{format.priceLabel}</strong>
+        <p>{format.description}</p>
+        {format.orderable
+          ? <Link className="zmi-button zmi-button-primary" href={shop ? "#editions" : "/shop"}>Find Your Map</Link>
+          : <MessagingLink className="zmi-text-link" message={formatEnquiry(format)}>{format.actionLabel}</MessagingLink>}
+      </article>)}
+    </div>
   </section>;
+}
+
+export default function ReliefFormatSelector({ product }) {
+  const formats = formatOptionsForProduct(product);
+  const [formatId, choose] = useState("section");
+  const { add } = useCart();
+  const current = formats.find(item => item.id === formatId);
+  const isStandard = current.id === "section";
+  return <>
+    <fieldset className={styles.choices}>
+      <legend>Choose a format</legend>
+      {formats.map(item =>
+        <label key={item.id} className={item.id === formatId ? styles.selected : undefined}>
+          <input type="radio" name="format" value={item.id} checked={item.id === formatId} onChange={() => choose(item.id)} />
+          <span><b>{item.name}</b><small>{item.detail}</small></span>
+          <span className={styles.money}><small>{item.recommended ? "Recommended" : "Guide · Enquiry only"}</small>
+            <strong className={item.recommended ? "zmi-detail-price" : undefined}>{item.priceLabel}</strong>
+          </span>
+        </label>
+      )}
+    </fieldset>
+    <p className="fine" aria-live="polite">{isStandard
+      ? "A3 · Made to order. Delivery quoted separately."
+      : current.description + " ZMI will confirm feasibility and price."}</p>
+    <div className="zmi-detail-actions">
+      <MessagingLink className="zmi-button zmi-button-primary" product={product} data-campaign-whatsapp
+        message={isStandard ? campaignWhatsAppMessage(product) : formatEnquiry(current, product)}>
+        {current.actionLabel}
+      </MessagingLink>
+      {current.orderable &&
+        <button className="zmi-button zmi-button-secondary" data-add-product type="button"
+          onClick={() => add({ ...product, selectedFormat: current.id, selectedFormatName: current.name })}>Add to order basket</button>}
+    </div>
+  </>;
 }

@@ -1,0 +1,72 @@
+name: Relief storefront checks
+on:
+  push:
+    branches: [feat/map-trust-assets-seo-aeo, main, zmi-relief-maps]
+permissions:
+  contents: read
+  checks: read
+concurrency:
+  group: relief-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  storefront:
+    if: github.ref_name == 'feat/map-trust-assets-seo-aeo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: node --test scripts/*.test.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build && npx --no-install next export && node scripts/verify-export.mjs
+      - name: Test the exported storefront in the runner's Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" CHROME_BIN="$(command -v google-chrome)" node scripts/browser-regression.mjs
+      - name: Save the checked static preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: relief-preview
+          path: |
+            out/*.html
+            out/sitemap.xml
+            out/robots.txt
+            out/products/
+            out/product-details/
+            out/sources/
+            out/_next/
+            out/assets/brand/
+          retention-days: 2
+          if-no-files-found: error
+      - name: Review viewport captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relief-review
+          path: review/*.jpg
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Verify the matching Cloudflare preview and campaign URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-pages-preview.mjs
+
+  release:
+    if: github.ref_name == 'main' || github.ref_name == 'zmi-relief-maps'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Cloudflare and check which build the shop is serving
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-pages-preview.mjs

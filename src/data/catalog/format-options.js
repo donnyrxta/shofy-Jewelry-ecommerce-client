@@ -1,29 +1,39 @@
-export function formatOptionsForProduct(product) {
+import { A3_START_USD, SLAB_GUIDE_USD, PLATE_GUIDE_USD, priceLabel, usd } from "./pricing.js";
+
+export function formatOptionsForProduct(product = { priceUsd: A3_START_USD }) {
   return [
     {
-      id: "plate",
-      name: "The Plate",
-      description: "A premium format requiring verified mounting, numbering and certificate records.",
-      priceLabel: "US$1,950.95",
-      actionLabel: "Ask about the Plate",
-      orderable: false,
+      id: "section",
+      name: "The Section",
+      detail: "A3 raised relief",
+      description: "A made-to-order physical map on a nominal 420 × 297 mm sheet, for a desk, wall or collection.",
+      priceLabel: priceLabel(product),
+      actionLabel: "Request on WhatsApp",
+      orderable: Number.isFinite(product.priceUsd),
+      recommended: true,
     },
     {
       id: "slab",
       name: "The Slab",
-      description: "A larger relief format requiring verified object and production specifications.",
-      priceLabel: "US$780.95",
-      actionLabel: "Ask about the Slab",
+      detail: "Larger relief",
+      description: "For a larger display, ask about the available dimensions, relief depth and finish.",
+      priceLabel: usd(SLAB_GUIDE_USD),
+      actionLabel: "Enquire about the Slab",
       orderable: false,
     },
     {
-      id: "section",
-      name: "The Section",
-      description: `A3 raised printed geological map of ${product.copy?.sourceSubject || product.area}, made to order with source-linked detail. Final relief geometry and finish are confirmed before production.`,
-      priceLabel: Number.isFinite(product.priceUsd) ? `From US$${product.priceUsd.toFixed(2)}` : "Price confirmed after request",
-      actionLabel: product.launchStatus === "flagship" ? "Add to order request" : "Request this area",
-      orderable: true,
-      recommended: true,
+      id: "plate",
+      name: "The Plate",
+      detail: "Mounted display",
+      description: "For a presentation piece, discuss a custom mount and how the map will be displayed.",
+      priceLabel: usd(PLATE_GUIDE_USD),
+      actionLabel: "Enquire about the Plate",
+      orderable: false,
     },
   ];
+}
+
+export function formatEnquiry(format, product) {
+  const subject = product ? ` for ${product.title}, bulletin ${product.bulletinId}` : "";
+  return `Hello ZMI. I’m interested in ${format.name}${subject} (guide price ${format.priceLabel}). Please confirm whether it can be made, the specifications, final price and delivery.`;
 }

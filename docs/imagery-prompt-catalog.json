@@ -1,0 +1,1299 @@
+{
+  "schemaVersion": 1,
+  "scope": "56 printable catalogue products. Candidate inventory metadata only; no source file inspection, clearance or terrain validation implied.",
+  "commonPrompt": "Create an ultra-high-fidelity, physically plausible editorial product image of the exact supplied ZMI geological relief-map model. Treat the canonical GIS-derived mesh, approved georeferenced geological texture, actual product dimensions and manufacturer-approved geometry as immutable reference assets, not inspiration. Use immutable product pixels rendered by the 3D pipeline (or supplied orthographically matched product photograph); composite into a scene only with a protected mask. If the reference image is not already rendered at the requested viewpoint, obtain a new physically based render from the same mesh; do not ask a generative model to rotate or reconstruct geography. Preserve the exact map outline, crop, geological contacts, linework, palette, relative elevations, orientation, thickness, edge treatment and material. Terrain comes exclusively from a licensed DEM registered to the sheet; use only the approved vertical exaggeration. Keep geological colours as a map texture, never as elevation, ore abundance or physical strata. Remove only sheet furniture outside the approved map crop; intentional labels on the actual product must remain intact. Do not invent labels or redraw, extrapolate, inpaint or sharpen cartography. No invented mountains, rivers, roads, towns, mines, veins, rock textures, metallic glitter, crystals, fake geological data, mirror flips, distortion, or text; no unsupported certification, price, stock, logo or client identity. No model-generated map surface. Render physically plausible shadows, diffuse reflectance, unobtrusive ambient occlusion and subtle material microtexture only if confirmed by the production specification. If any source, rights, material or scale is unresolved, stop and output the missing prerequisite rather than an approximate geographic render. AI is limited to the environment/background; do not change the map pixels. Do not describe CGI as an actual product photograph.",
+  "shots": [
+    {
+      "id": "hero",
+      "name": "Catalogue hero / thumbnail master",
+      "ratio": "1:1 master, 3000 × 3000 px",
+      "file": "hero.webp",
+      "brief": "Create the catalogue-standard hero: matte rectangular relief slab per approved physical specification, raised terrain over the confirmed darker plain sidewall, floating-free grounded on seamless warm off-white #F7F7F2. Upper-left/north-west broad diffused key, understated right fill, neutral color calibration, soft believable short contact shadow. Use 85 mm full-frame equivalent lens, 38° elevation and 20° azimuth off the long axis, orthometrically disciplined perspective, slab 78–84% of frame width, all four corners visible with generous clean margins. Choose approved portrait/landscape orientation, never force the map to landscape. Edge-to-edge definition at native resolution, crisp fine contours only where present, restrained tonal separation, no props, no legend/title block/scale bar/border/brand overlay or text. Match the complete canonical crop and ensure detail survives at 300 px. This is the unique thumbnail source; do not generate a separate thumbnail map."
+    },
+    {
+      "id": "top",
+      "name": "Orthographic map-reading view",
+      "ratio": "1:1 master, 3000 × 3000 px",
+      "file": "top.webp",
+      "brief": "Use a true orthographic or telecentric north-up overhead render of the same approved slab and texture against #F7F7F2. Camera perpendicular to the surface; no keystone or perspective warp. Keep the entire source-approved physical extent and all edges in frame, with enough whitespace for a clean gallery crop; do not crop geographic features. Very soft twin diffuse lighting with minimal shadows so contacts and geological colors read faithfully. Color manage to approved source proof; no extra title, compass, legend, grid, boundary, or graphic. Where exact original labels are present within product trim, retain them from the source; never simulate typography. This is a product visualization, not an independent geological map for navigation or fieldwork."
+    },
+    {
+      "id": "detail",
+      "name": "Museum-grade macro detail",
+      "ratio": "4:3 master, 3200 × 2400 px",
+      "file": "detail.webp",
+      "brief": "Use the actual selected, human-verified source feature at the exact registered coordinates on the approved mesh. Frame a close-up of that geographic patch plus sufficient neighbouring texture for recognition, 100 mm macro-equivalent perspective at a low oblique angle from the side that best reveals existing relief. Controlled raking soft light, gentle fill, neutral white balance, full local focus with restrained natural depth of field outside the target patch. Show real relief microgeometry and authentic, approved surface finish only; avoid artificially enhanced contours, sharpened aliasing, speculative layers, striations, fabricated printing grain, fake ore texture or extreme blur. Cross-check the patch against the orthographic render at 100% before approval. If source resolution is inadequate, do not generate or invent detail; mark this view unavailable until a better source is cleared."
+    },
+    {
+      "id": "scale",
+      "name": "Physical scale / build view",
+      "ratio": "4:3 master, 3200 × 2400 px",
+      "file": "scale.webp",
+      "brief": "Use the very same canonical model in a clean studio on #F7F7F2; select a shallow 12–18° elevation side-oblique viewpoint with an 85 mm lens so the actual base thickness, edge and relief profile are legible without artificially increasing height. Frame the full slab, with a neutral unbranded verified-size ruler or scale object alongside if its real dimensions and product dimensions are available; render them in the same plane, exact scale and matching perspective. Do not show numeric labels generated by AI. If dimensions or thickness are not confirmed, omit the ruler and use the existing labelled nominal A3 diagram separately; do not claim nominal A3 is measured product size. Keep material, geometry, physical edge and sidewall identical to hero; no display stand unless it is an approved included accessory."
+    },
+    {
+      "id": "lifestyle",
+      "name": "Warm executive office lifestyle",
+      "ratio": "3:2 master, 3600 × 2400 px",
+      "file": "lifestyle.webp",
+      "brief": "Architectural editorial photograph style in a sophisticated contemporary Zimbabwean executive/workspace setting: warm walnut desk or low display console, subtle textured neutral plaster, diffused natural side light, restrained brass or charcoal details in the background, tasteful minimal styling. Place the exact approved rasterized relief slab flat or on an independently approved support at its confirmed physical size; choose a camera view compatible with the canonical 3D model, 50–85 mm equivalent lens, realistic seamless perspective, ambient bounce, contact shadows and coherent daylight. Map remains the unmistakable principal subject: crisp source-derived texture, full recognisable silhouette and enough context to communicate a premium desk display. No fake client, person, logos, geologist endorsement, equipment or giant wall enlargement; props are contextual and not included. Use the user's Luxe Office or Warm Executive Office reference only for atmosphere if supplied, never for geographic surface, dimensions or materials. Keep accurate masked map pixels untouched; label publicly as a staged visualization unless it is a real photograph."
+    },
+    {
+      "id": "social",
+      "name": "Product-specific social / Open Graph",
+      "ratio": "1.91:1 master, 2400 × 1260 px",
+      "file": "og.jpg",
+      "brief": "Compose a wide editorial image from the approved map hero or approved new render of the identical mesh on #F7F7F2. The full product is placed on the left or center-left, with generous clean space on the right for post-production share text; ensure a safe crop for smaller link cards. Keep real map texture recognisable at 1200×630, subtle upper-left key and realistic soft contact shadow. Match the hero's physical color and scale; no new relief, no collage of different maps, no misleading exaggerated depth, no text generation, no marketing claims. If editorial typography is required, add the exact verified product title and bulletin using a deterministic layout tool after export, with accessible contrast; alternatively leave the image text-free. Produce the 1200×630 sRGB JPEG only after approving the master; create a separate vertical crop from a protected product layer if needed."
+    }
+  ],
+  "maps": [
+    {
+      "id": "kwekwe-gold-belt",
+      "title": "Kwekwe Gold Belt Relief Map",
+      "bulletin": "B20",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B20.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "309eaecb48fe7a0dc9f8c31ca438d48e9e2233be24554f3b77981c88d2517de3",
+          "width": "7394",
+          "height": "4892",
+          "dpi": "500.0 x 500.0"
+        },
+        {
+          "filename": "B20_kwekwe.tif",
+          "sourceGroup": "other maps",
+          "sha256": "8e256c9e0b661c1fe6b5340b8f7eefbbe47f10978fe5261d2a9996412ab036b4",
+          "width": "7394",
+          "height": "4892",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Resolve both B20 copies by checksum, title and approved crop; do not use B67 Kwekwe II.",
+      "surfaceFocus": "Choose an actual source-visible geological contact or legend-defined contrasting units, then locate the identical feature on the approved surface. Keep the Kwekwe B20 outline, exact color regions and registered topographic form.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "chegutu-b44",
+      "title": "Chegutu Relief Map",
+      "bulletin": "B44",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B44_CHEGUTU.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "faf2d0963f32408b7089721012d411a74d30dda3758735d2cca1dde53d591958",
+          "width": "4800",
+          "height": "3672",
+          "dpi": "150.012 x 150.012"
+        },
+        {
+          "filename": "B44_CHEGUTU.tif",
+          "sourceGroup": "other maps",
+          "sha256": "59997a7797ae93783f34cf2e94c498310a66dab244cb0fa2b7534e6da2fcddaa",
+          "width": "4800",
+          "height": "3672",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Compare the two B44 copies; verify cartographic content and use only the custodian-selected edition. Keep separate from B34 Umfuli west of Chegutu.",
+      "surfaceFocus": "Select a source-confirmed contact inside the Chegutu crop; preserve its true position and linework.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "antelope",
+      "title": "Antelope Relief Map",
+      "bulletin": "B21",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B21_antelope mine_south of Byo.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "92e95a2dc25a17560904e4c86e4a6faa68c23a3bd43b5a5c167312bc2f1a16b0",
+          "width": "3671",
+          "height": "2977",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Verify Antelope Mine south of Bulawayo is the intended B21 source and crop; no inference from the word Antelope.",
+      "surfaceFocus": "Choose a documented feature within the approved Antelope map, not a fabricated mine opening, road or landmark.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "battlefields-b17",
+      "title": "Battlefields Relief Map",
+      "bulletin": "B17",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B17_Geol Map bwteen Battle fields & Kadoma.tif",
+          "sourceGroup": "other maps",
+          "sha256": "78a3e4fbd00528032e10ff91222462ed9ce23fc61b9e8c9e871d2dc28c283fd3",
+          "width": "6927",
+          "height": "4569",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Verify B17's Battlefields–Kadoma extent and title; retain this edition independently of B76.",
+      "surfaceFocus": "Find a visible boundary within the actual B17 sheet and reproduce it, excluding B76 features unless actually present on B17.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "battlefields-b76",
+      "title": "Battlefields Relief Map",
+      "bulletin": "B76",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B76 - Copy - Copy.pdf",
+          "sourceGroup": "other maps",
+          "sha256": "2e76a4e57223b987a15be2efb778435d7a3967ce666561ee80307c11c3b71b90",
+          "width": "",
+          "height": "",
+          "dpi": ""
+        },
+        {
+          "filename": "B76map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "c068c2779922af637f7b866bb50b33935927dd4eb30ecbd4dab119d5ae150534",
+          "width": "4352",
+          "height": "3456",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Compare the B76 PDF and TIFF, confirm exact map page and approved crop; never substitute B17.",
+      "surfaceFocus": "Use a B76-specific crop with verified linework and geologic colors that distinguish it from B17.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "between-mberengwa-and-w-nicholson",
+      "title": "Between Mberengwa and W Nicholson Relief Map",
+      "bulletin": "B43",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B43_MBERENGWA TO WEST NICHLSON.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "f45463ae02a36ef79dc9ad8b4d9e7510274300138208b14d3a7abfd28e30be6f",
+          "width": "10544",
+          "height": "9039",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Verify the west Nicholson spelling used by the historical sheet and the complete approved Mberengwa–West Nicholson extent.",
+      "surfaceFocus": "Choose an actual contact or structural trace within the corridor; never invent a continuous ridge between endpoints.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "buchwa",
+      "title": "Buchwa Relief Map",
+      "bulletin": "B53",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B53.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "7f02040ddee468e25dbafb464831ab4db7754e841885dc59dc734fe97a22c250",
+          "width": "4816",
+          "height": "4872",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B53's sheet title and Buchwa extent; near-square scan must not be stretched to A3.",
+      "surfaceFocus": "Use a registered source feature in the Buchwa region; depict only the relief present in the elevation data.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "bulawayo",
+      "title": "Bulawayo Relief Map",
+      "bulletin": "B35",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B35_BULAWAYO.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "5ffb7333ff29544ecc0f4b1819e7a47e0c9efd20379e43d1e5a823a11f81f880",
+          "width": "10772",
+          "height": "7450",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Confirm B35 Bulawayo coverage; no generic city imagery, buildings or road networks.",
+      "surfaceFocus": "Select a documented contact in the actual geological sheet, with topography anchored to the DEM.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "concession-msoneddi",
+      "title": "Concession-Msoneddi Relief Map",
+      "bulletin": "B41",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B41_CONCESSION MAZOWE.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "5f1c62de1070582c8dad560ca9e4583656003bab14d6392cd8d612cb1eb9a5f3",
+          "width": "4432",
+          "height": "3452",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "B41 candidate filename names Concession Mazowe rather than Concession-Msoneddi; resolve catalogue/source identity before any render.",
+      "surfaceFocus": "After approval, choose a contact visible in the matched B41 crop; no speculative link to Mazowe.",
+      "reviewStatus": "identity-hold"
+    },
+    {
+      "id": "copper-queen",
+      "title": "Copper Queen Relief Map",
+      "bulletin": "B66",
+      "collection": "Great Dyke and Chrome",
+      "inventoryCandidates": [
+        {
+          "filename": "B66map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "143b9b5503fd980c4577b334a6374f7c2ac700b44baa650a7214aabb2af27c94",
+          "width": "9024",
+          "height": "7200",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm that B66 sheet title and extent correspond to Copper Queen; no copper coloration, ore veins or mine equipment added because of the name.",
+      "surfaceFocus": "Use the exact B66 legend palette and a verified local contact, independent of assumed mineral composition.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "enterprise",
+      "title": "Enterprise Relief Map",
+      "bulletin": "B7",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B07.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "a5ebb92a6033230f6176374207c4a0b706e781264599123525b64cc809cd51d4",
+          "width": "4062",
+          "height": "2192",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Verify B7 Enterprise map title and bounds; wide scan should not be distorted.",
+      "surfaceFocus": "Select one actual B7 mapped texture feature; do not insert an enterprise site or development.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "filabusi",
+      "title": "Filabusi Relief Map",
+      "bulletin": "B27",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B27_filabusi_gwanda_insiza.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "53883ef023a563dd79b0910d6ceba1447a4f027ef1035f06a2d37f06d345f49d",
+          "width": "5685",
+          "height": "4952",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "B27 filename includes Filabusi, Gwanda and Insiza; obtain the approved B27 extent instead of arbitrarily cropping one town.",
+      "surfaceFocus": "Show the same verified Filabusi-related contact in top, macro and oblique views; no cross-edition mixing with B24/B36.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "fort-victoria",
+      "title": "Fort Victoria Relief Map",
+      "bulletin": "B58",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B58_1.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "edbeba7050430ad881d9e719d62f6ea74aa6e87fa45c88c72884123494a84781",
+          "width": "4528",
+          "height": "3528",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B58_2.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "858c9bcb8ce5658b23fa3473ac4a16ec2e0dbcf395fb2a35bcbf1df1fe916cd5",
+          "width": "6352",
+          "height": "5440",
+          "dpi": "300.0 x 300.0"
+        },
+        {
+          "filename": "B58_3.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "a49a53700cd5efd9f156f2fd136ce8092283f6e403c8388064c5dfc9150e6849",
+          "width": "10192",
+          "height": "8727",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Three B58 sheets require panel selection or an explicitly approved georeferenced mosaic. Confirm Fort Victoria title and catalogued boundaries.",
+      "surfaceFocus": "Choose a feature from the selected B58 panel or mosaic, not a fabricated continuation across seams.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "ft-rixon",
+      "title": "Ft Rixon Relief Map",
+      "bulletin": "B61",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B61_1 map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "a216ee8e87b939716e00bfd25724d8208d562ca420c73fa697d1ca40be3a9f78",
+          "width": "4136",
+          "height": "3956",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B61_2 map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "8cda4edcc13f091ae547587397bade942ccb76cef620aa439a545a470a9fc99f",
+          "width": "5888",
+          "height": "3760",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B61 panel 1 and panel 2 coverage; choose approved panel or registered mosaic.",
+      "surfaceFocus": "Select an actual feature from the approved Ft Rixon extent, retaining its panel registration.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "gaika-goldfield",
+      "title": "Gaika Goldfield Relief Map",
+      "bulletin": "B14",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B14.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "1afb9d812081f9fbadba3c8c64e63d0b56ad1c55340357510bad9f3c03ae3cd2",
+          "width": "4000",
+          "height": "2785",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Verify B14 Gaika Goldfield title, map limits and palette; do not add gold glitter or visible resource deposits.",
+      "surfaceFocus": "Select a real mapped unit boundary and fine detail within the registered B14 texture.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "great-dyke",
+      "title": "Great Dyke Relief Map",
+      "bulletin": "B47",
+      "collection": "Great Dyke and Chrome",
+      "inventoryCandidates": [
+        {
+          "filename": "B47_E.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "576da96a4e2350185cf1082641b2b2893cc21dfe5948e8bcb4854a9c047b7840",
+          "width": "2800",
+          "height": "3972",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B47_F.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "35c92d56041e8df56ff2d0e8d4b58db3419ee7fd061d6ee10bddc3908e1aa1a4",
+          "width": "2800",
+          "height": "3680",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B47_G.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "77c8d6651ff0c3ec109eeb822b5272834809ac26b5cdf0422d9fd4d7ecd280e2",
+          "width": "2800",
+          "height": "3680",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B47_H.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "1257eb913f5d34214c3220ad904c3b0ed7c13a8f7d7a84e6c98654b29a6ecc46",
+          "width": "2928",
+          "height": "3684",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B47_I.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "721906c1d9a4335221f07d99f8ba2f4e32ed2bdecbe6e21975fca37a3b5f793a",
+          "width": "2928",
+          "height": "3900",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B47_A_GREAT DYKE SNAKES HEAD.tif",
+          "sourceGroup": "other maps",
+          "sha256": "75037556a2cb79fd76ff6f7519080860b29068a0fc3d6dfa8cd05f7759b6d361",
+          "width": "3456",
+          "height": "5476",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B47_C_GREAT DYKE BWTEEN CHEGUTU AND HRE.tif",
+          "sourceGroup": "other maps",
+          "sha256": "0908304d9d4f12711aad9a65187d0fee4d9891634f37bce9d2968ccd1e8a0574",
+          "width": "3752",
+          "height": "4080",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B47_D.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "c208080e84959727a69075a4df5e1019f1a7b577c5cdcf436adb6760fa948a7e",
+          "width": "3752",
+          "height": "4084",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Eight candidate B47 panels have different coverage; confirm the product's specific extent, whether single sheet or approved georeferenced mosaic; do not claim all Great Dyke panels are present.",
+      "surfaceFocus": "Select a verified B47 panel-specific structural/contact feature; do not extrapolate a continuous landform across unregistered gaps.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "gwanda-gold-belt",
+      "title": "Gwanda Gold Belt Relief Map",
+      "bulletin": "B24",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B24_Lower Gwanda.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "aa453fda45b16cd15f0b2cc4788023909b2fdd89adb3a80977be3f81274607fb",
+          "width": "5198",
+          "height": "3533",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "B24 candidate is titled Lower Gwanda in the filename; verify intended Gwanda Gold Belt edition and approved crop; separate B36.",
+      "surfaceFocus": "Select a documented B24 contact, preserving palette and geometry instead of copying B36.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "gwanda",
+      "title": "Gwanda Relief Map",
+      "bulletin": "B36",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B36_GWANDA.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "86754318445db5a7c61565637f15bb4e9e26cedf14794c75b7e640e103f6b48a",
+          "width": "3656",
+          "height": "5738",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B36 Gwanda sheet and portrait scan bounds; preserve the approved product's actual orientation.",
+      "surfaceFocus": "Use a B36-specific geological feature; never reuse B24 Lower Gwanda surface geometry.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "gweru",
+      "title": "Gweru Relief Map",
+      "bulletin": "B39",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B39_GWERU.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "287ede84a19c68a279387a3fef3a86aa5cc61e75815b758388dddf7ebb1be18e",
+          "width": "6000",
+          "height": "2768",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B39map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "de49d1d76249c56de4b21111d3631ce94b2f14d2a2d14ab282d0d1b449fdec0c",
+          "width": "6000",
+          "height": "2768",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Two B39 files share dimensions but have different checksums. Approve only the correct Gweru edition. Preserve the wide source footprint without stretching.",
+      "surfaceFocus": "Locate a verified B39 feature; do not import Gweru–Redcliff B86 or Lower Gweru B37 texture.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "gweru-redcliff",
+      "title": "Gweru-Redcliff Relief Map",
+      "bulletin": "B86",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B86map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "7102a71d885ece175d8bedd3ac4bf9848f963a4771e649839abafa7e7faf35c1",
+          "width": "9810",
+          "height": "7591",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B86 Gweru–Redcliff coverage against the historical sheet; do not substitute B39 or B37.",
+      "surfaceFocus": "Select a source-confirmed feature within B86, retaining the exact surface model in every view.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "hunter-s-road",
+      "title": "Hunter’s Road Relief Map",
+      "bulletin": "B31",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B31_hunters rd_gweru.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "c2cf606fe30923f46ee738bcfcbddfc712759a822fc7fcdb52f9014ea3845764",
+          "width": "9008",
+          "height": "6000",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B31 Hunter's Road/Gweru extent; no invented road or building geometry.",
+      "surfaceFocus": "Use a source-confirmed boundary or line from the approved crop, not a proposed route.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "hwange-coalfields",
+      "title": "Hwange Coalfields Relief Map",
+      "bulletin": "B48",
+      "collection": "Coalfields",
+      "inventoryCandidates": [
+        {
+          "filename": "B48.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "7bb470433b1e97fd9b25dfd30eebf6a615840e77553be5f0397d45908b7943ab",
+          "width": "8864",
+          "height": "4904",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B48 Hwange Coalfields sheet; distinguish it from B4 and B15 historical Wankie editions.",
+      "surfaceFocus": "Select a real mapped unit boundary; avoid invented black seams, pits, smoke or mines.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "jumbo-mine",
+      "title": "Jumbo Mine Relief Map",
+      "bulletin": "B33",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B33_mazowe mine & iron duke.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "244a091d5cbc450c52d81bd71fc14965458ad9dd1dd2ee19d14d796cdf38141d",
+          "width": "7333",
+          "height": "5463",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "B33 filename refers to Mazowe Mine & Iron Duke, not Jumbo Mine. Treat as a source identity hold; obtain custodian confirmation or correct sheet.",
+      "surfaceFocus": "Only after identity is resolved, choose an actual B33 feature. Do not manufacture a Jumbo Mine landscape.",
+      "reviewStatus": "identity-hold"
+    },
+    {
+      "id": "kadoma-b05",
+      "title": "Kadoma Relief Map",
+      "bulletin": "B5",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B05.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "dd472656b93639e9c3d98970906b1a5f8058377352dcf751619955e8f152ec32",
+          "width": "6304",
+          "height": "3679",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Verify B5 sheet title and approved crop. Keep B5 Kadoma distinct from B64 and B17.",
+      "surfaceFocus": "Use a B5-specific source contact and exact elevation model, never a B64 texture.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "kadoma-b64",
+      "title": "Kadoma Relief Map",
+      "bulletin": "B64",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B64.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "69f165921b5810b984d1af039749a27fa53b5a0b7682eb5be20e5105d7463596",
+          "width": "8720",
+          "height": "7200",
+          "dpi": "299.999 x 299.999"
+        },
+        {
+          "filename": "B64.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "4b08427d1f6cd9358337acf5e655675a24a9424a9dcb8925c8ae0adbd2f33571",
+          "width": "8720",
+          "height": "7200",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Two B64 entries share filename and dimensions but have different checksums; verify selected edition and keep B5 separate.",
+      "surfaceFocus": "Locate a real feature on the approved B64 sheet; demonstrate the distinct texture without inventing differences.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "kamativi-and-lubimbi",
+      "title": "Kamativi and Lubimbi Relief Map",
+      "bulletin": "B57",
+      "collection": "Great Dyke and Chrome",
+      "inventoryCandidates": [
+        {
+          "filename": "B57.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "2c375dcaf017f6694316eaf545e7684984d630c2d7f6a5b5e18f817c1fb57c8f",
+          "width": "7056",
+          "height": "5704",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B57 Kamativi and Lubimbi map bounds and whether both locations are in the approved crop.",
+      "surfaceFocus": "Choose an actual feature within B57; no added mineral deposits, road connections or town icons.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "kwekwe-ii",
+      "title": "Kwekwe II Relief Map",
+      "bulletin": "B67",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B67 map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "8a41f848a2ef38d0f3c3f48f73ae3d5cea4bee3614c6cc15a8698bfa510414fa",
+          "width": "8400",
+          "height": "5408",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B67 Kwekwe II is the intended sheet, not flagship B20.",
+      "surfaceFocus": "Use a B67-specific surface feature visible on the actual sheet; maintain its separate palette and geometry.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "lonely-mine",
+      "title": "Lonely Mine Relief Map",
+      "bulletin": "B11",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B11.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "7eabacba4c4e8f8c689dbc64bba38fd355aea5174995d1f3abffd4cd83d3d16b",
+          "width": "6897",
+          "height": "4335",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Confirm B11 Lonely Mine map identity and crop.",
+      "surfaceFocus": "Choose a real mapped boundary, not an isolated mine shaft, excavation or industrial structure.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "lower-gweru",
+      "title": "Lower Gweru Relief Map",
+      "bulletin": "B37",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B37_LOWER GWERU.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "8a3d29eab0038bf61b7178d0758d598a04fe690c40bc17237388c7356024d763",
+          "width": "10213",
+          "height": "4027",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B37 Lower Gweru crop; scan is very wide, so preserve geographic scale and avoid A3 stretching. Keep B39 and B86 separate.",
+      "surfaceFocus": "Select a B37-specific contact away from trim edges; maintain aspect and position in top and macro views.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "mafungabusi",
+      "title": "Mafungabusi Relief Map",
+      "bulletin": "B81",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B81map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "929884547cb6ea41f22b98e8eac4351acfc5e5b7d89f9302bc7ea5ed40758602",
+          "width": "5256",
+          "height": "4072",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B81 Mafungabusi title and source extent.",
+      "surfaceFocus": "Choose a verified B81 texture feature; do not add forest cover, trees or rough terrain based on place name.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "magondi",
+      "title": "Magondi Relief Map",
+      "bulletin": "B65",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B65 map.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "36b120d7c5a042d2d9178b902f9fd567efd8fc348b698692f30d1136072b8b33",
+          "width": "8964",
+          "height": "7344",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B65 Magondi identity, map boundaries and approved crop.",
+      "surfaceFocus": "Select an actual mapped unit/structural contact; preserve original linework and source colors.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "makaha",
+      "title": "Makaha Relief Map",
+      "bulletin": "B28",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B28_Makaha.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "5ccc172ee309867dc6123ca14ca3a889d4e95444b80626e3df43ec8eb58b2c51",
+          "width": "6278",
+          "height": "3933",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Confirm B28 Makaha source map boundaries.",
+      "surfaceFocus": "Select a visually identifiable B28 feature from the approved source; no inferred geology.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "melsetter-and-chipinge",
+      "title": "Melsetter and Chipinge Relief Map",
+      "bulletin": "B60",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B60_1 map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "2027837b081492726f525719c4b1b3dbfba5db1115894e2e664e10eb5baefe21",
+          "width": "3768",
+          "height": "6008",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B60_2 map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "a0811b0d14dfce6739a27ab9bd09169344b846c471d0ffb7da1805fbe588b711",
+          "width": "7536",
+          "height": "11439",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Resolve B60 panels 1 and 2 and confirm Melsetter and Chipinge catalogue scope. Portrait sheets must not be forced to landscape.",
+      "surfaceFocus": "Use a feature from the approved panel or registered mosaic; no seam invention or guessed connection between places.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "mhangura",
+      "title": "Mhangura Relief Map",
+      "bulletin": "B46",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B46 Map.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "b9da2c7292469ad9ce262b5d92e47ad8aa3c108f002b9e20a009a77a1ecf1ccf",
+          "width": "6432",
+          "height": "5199",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B46 Mhangura title and product bounds.",
+      "surfaceFocus": "Use an actual B46 mapped unit/contact; avoid added copper colors or mining structures.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "miami-mica",
+      "title": "Miami Mica Relief Map",
+      "bulletin": "B51",
+      "collection": "Great Dyke and Chrome",
+      "inventoryCandidates": [
+        {
+          "filename": "B51.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "b354256607176d230bf2113eb341f6979b16d58521a9a65c828d79fd5b15fd52",
+          "width": "10656",
+          "height": "8184",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B51 Miami Mica title and bounds.",
+      "surfaceFocus": "Select a real B51 contact; no shiny mica flakes or crystal fantasy on the surface.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "middle-sabi",
+      "title": "Middle Sabi Relief Map",
+      "bulletin": "B52",
+      "collection": "Coalfields",
+      "inventoryCandidates": [
+        {
+          "filename": "B52_N.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "ec03fa568c5b080426b4f62423b373944241f0cd1930eb42d89c2d61e5ee9a15",
+          "width": "2608",
+          "height": "4412",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B52_S.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "27f67f87edef4ce22e872fb5c966681e304495f623fdc0566b7b983697bb2bdd",
+          "width": "3760",
+          "height": "4924",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "B52 north and south panels require explicit selection or registered mosaic; confirm exact Middle Sabi scope.",
+      "surfaceFocus": "Use the selected panel's actual feature, preserving north/south placement and avoiding fictional drainage.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "mutare",
+      "title": "Mutare Relief Map",
+      "bulletin": "B32",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B32_Mutare.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "3dd4ebf9e22981ad3e0e50cb8a81107501456588eb4f491d68d1b8903ca5d56e",
+          "width": "7936",
+          "height": "6425",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Confirm B32 Mutare map bounds and orientation; use only the DEM for terrain heights.",
+      "surfaceFocus": "Select a real source-registered feature; don't add skyline, mountains or valley shapes from generic regional assumptions.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "mvuma-and-felixburgh",
+      "title": "Mvuma and Felixburgh Relief Map",
+      "bulletin": "B56",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B56.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "be235503ddb8ac570c3c803530f6727531891e406521ee75e2d49e968810ba1e",
+          "width": "6109",
+          "height": "3688",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B56 Mvuma and Felixburgh title and approved coverage.",
+      "surfaceFocus": "Choose a documented B56 texture feature; don't invent a road joining the named localities.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "mwanesi-range",
+      "title": "Mwanesi Range Relief Map",
+      "bulletin": "B54",
+      "collection": "Great Dyke and Chrome",
+      "inventoryCandidates": [
+        {
+          "filename": "B54.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "a36fc029158b3baace5522cd5fe9b84c8f540c9b0575180889020145c1f0e3b8",
+          "width": "4208",
+          "height": "4544",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B54 Mwanesi Range map identity and portrait-oriented source bounds.",
+      "surfaceFocus": "Show actual DEM-defined relief at a source-registered contact; no mountain amplification by prompt.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "odzi",
+      "title": "Odzi Relief Map",
+      "bulletin": "B45",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B45.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "27b720accdc1b189c712696b8dbeea579c6cbc09205b9171eb8689e31abe0ca2",
+          "width": "4592",
+          "height": "3400",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B45 Odzi identity and approved geographic crop.",
+      "surfaceFocus": "Use a B45-specific contact or verified linework; no added river unless present in the source.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "queens-mine",
+      "title": "Queens Mine Relief Map",
+      "bulletin": "B30",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B30_queens_Mat North.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "b1c4cd300a5ee1272fe454e7e428b5af9603a295290c793dceadd6dd17dc1bf6",
+          "width": "9909",
+          "height": "6043",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Verify B30 Queens Mine/Matabeleland North filename matches the intended sheet and coverage.",
+      "surfaceFocus": "Select an actual B30 contact; no imaginary mine tunnels or facilities.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "sabi-coalfield",
+      "title": "Sabi Coalfield Relief Map",
+      "bulletin": "B40",
+      "collection": "Coalfields",
+      "inventoryCandidates": [
+        {
+          "filename": "B40_A_LOWER SABI COAL FIELDS.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "c3c3a1d0d6175fc3c2ad6747ff9bc22a87499deb1a23e2785db67fe9b01d1c63",
+          "width": "3528",
+          "height": "5324",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B40_B_LOWER SABI COAL.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "88ecb9b56bf257240fa8f3cf6e8993bdc17d15dbf077d02bed7da760283eb3f0",
+          "width": "3824",
+          "height": "3300",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B40 lower Sabi A/B sheets are the intended Sabi Coalfield edition and which panel(s) to use. Keep B52 separate.",
+      "surfaceFocus": "Show a source-verified feature on the approved B40 panel; avoid invented coal layers or seam appearances.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "shabani-and-belingwe-schist-belt",
+      "title": "Shabani and Belingwe Schist Belt Relief Map",
+      "bulletin": "B83",
+      "collection": "Great Dyke and Chrome",
+      "inventoryCandidates": [
+        {
+          "filename": "B83map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "c7e83224c8966f3d536ffac6b1d80f2ad7953e8a1642e4b1f58d470c2931c619",
+          "width": "2184",
+          "height": "1844",
+          "dpi": "96.0 x 96.0"
+        }
+      ],
+      "identityCheck": "B83 source is only 2184×1844 in inventory; inspect whether it meets output detail requirements or seek better scan. Preserve historical title and crop.",
+      "surfaceFocus": "Select an actual feature at native usable resolution; no AI-upscaled invented symbols/lines. Omit macro if detail cannot be resolved.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "shamva-and-mazowe",
+      "title": "Shamva and Mazowe Relief Map",
+      "bulletin": "B18",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B18_shamva.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "504848e9edaa1030c69dac643f2dd81c7313ccdd047017c313d39f3f19128626",
+          "width": "6833",
+          "height": "4962",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "B18 filename mentions Shamva only; verify intended combined Shamva and Mazowe extent before rendering. Keep B78 separate.",
+      "surfaceFocus": "Select an actual B18 feature; no fabricated second region or B78 copy.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "shamva",
+      "title": "Shamva Relief Map",
+      "bulletin": "B78",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B78 Map.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "7d50bf5a2d37abbced430da60804c06a5def759905e1fdb5ef8e3dd1b974be4d",
+          "width": "4352",
+          "height": "3812",
+          "dpi": "150.012 x 150.012"
+        }
+      ],
+      "identityCheck": "Confirm B78 Shamva map title and bounds independent of B18.",
+      "surfaceFocus": "Use a B78-specific source-registered contact; never transfer the combined B18 texture.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "shurugwi-mineral-belt",
+      "title": "Shurugwi Mineral Belt Relief Map",
+      "bulletin": "B3",
+      "collection": "Great Dyke and Chrome",
+      "inventoryCandidates": [
+        {
+          "filename": "B03.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "d686b49d3ad1f0789fc408deaa5e433dbc876a8a7a159fbaa7b231c827240c62",
+          "width": "3340",
+          "height": "4333",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Verify B3 Shurugwi Mineral Belt historical sheet and approved portrait/landscape orientation; keep B59 independent.",
+      "surfaceFocus": "Select a documented B3 feature; no stylized mineral veins or B59 surface borrowing.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "sinoia-banket",
+      "title": "Sinoia Banket Relief Map",
+      "bulletin": "B49",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B49.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "d87c22ca61915b8dbbc47ab07a8c6683a02a3af8a6f489dda54c3936b61170fc",
+          "width": "4432",
+          "height": "4220",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B49 Sinoia Banket historical title and extent; keep B9 separate.",
+      "surfaceFocus": "Use a B49-specific contact or trace; avoid visual substitution from Sinoia Lomagundi.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "sinoia-lomagundi",
+      "title": "Sinoia Lomagundi Relief Map",
+      "bulletin": "B9",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B9.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "195054c1ade2f383a9c00ccb781a88f23e2139898e28568a74741c20bbf60f24",
+          "width": "7488",
+          "height": "3985",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B9 Sinoia Lomagundi map and wide scan crop; do not substitute B49.",
+      "surfaceFocus": "Show a B9-specific mapped feature, preserving true geometry and linework.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "south-and-west-of-shurugwi",
+      "title": "South and West of Shurugwi Relief Map",
+      "bulletin": "B59",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B59_1.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "9d90a8a8c7b8fbaebe632dce2fefbd7acab739208e92f9f2c6cedfeb53ee0fbf",
+          "width": "4936",
+          "height": "5248",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B59_2.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "95b98fbdf6e58342acef640fe53e24ff594cf19baf25ced667cbafc0cfe689a9",
+          "width": "2707",
+          "height": "4329",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B59_3.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "30c95654c4308b2ccab0b1ff9c3f5a8fb6724c1ff516fc1419952b8cf78c95a5",
+          "width": "4888",
+          "height": "3264",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B59_1 map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "455d2a8a9ef49c5da68c2859761ba68b259b5b5472b52663a698976cefb94f21",
+          "width": "4936",
+          "height": "5248",
+          "dpi": "150.0 x 150.0"
+        },
+        {
+          "filename": "B59_3 map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "1a10cd84eb201de1bbcc6ff2c2b9f8d54fd1e2276beca9b89137f165a5f347d3",
+          "width": "4888",
+          "height": "3264",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "B59 sheets 1–3 plus alternate copies of 1 and 3 have different checksums; approve exact files/registered extent. Keep separate from B3.",
+      "surfaceFocus": "Use a documented feature from the chosen panel or mosaic; no invented seams or landscape continuation.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "southern-urungwe",
+      "title": "Southern Urungwe Relief Map",
+      "bulletin": "B55",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B55.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "42c446d35c34c728cae94680dbbb0ed9238190fd9d28a5bb5b318f519e961483",
+          "width": "6020",
+          "height": "3312",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B55 Southern Urungwe sheet title and wide source coverage.",
+      "surfaceFocus": "Use actual B55 contact placement and approved crop; preserve historical naming without invented modern labels.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "tengwe",
+      "title": "Tengwe Relief Map",
+      "bulletin": "B75",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B75map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "7bdccaa9fbf9238cce7efcd80020f0b0f98fc5d77e2a62e3b67fd2c72f8c9da3",
+          "width": "4360",
+          "height": "3600",
+          "dpi": "150.012 x 150.012"
+        },
+        {
+          "filename": "B75map.TIF",
+          "sourceGroup": "other maps",
+          "sha256": "2eb7fa53fd9d1de7a7e4d6d30fe0393f13e5e3f3c319c2bebfa700836a8267ad",
+          "width": "4360",
+          "height": "3600",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Two B75 copies share filename and dimensions but checksums differ; approve one.",
+      "surfaceFocus": "Choose a B75-specific feature and preserve fine linework; do not randomly blend the copies.",
+      "reviewStatus": "multi-candidate-review"
+    },
+    {
+      "id": "umfuli-gold-belt",
+      "title": "Umfuli Gold Belt Relief Map",
+      "bulletin": "B34",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B34_UMFULI_WEST OF CHEGUTU.tif",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "eb638a50b739371d0bd238b6a3fd4df6493cb866039d8539d91ca56c5c96ee9c",
+          "width": "4347",
+          "height": "2846",
+          "dpi": "150.0 x 150.0"
+        }
+      ],
+      "identityCheck": "Confirm B34 Umfuli west of Chegutu coverage, not B44 Chegutu.",
+      "surfaceFocus": "Show an actual B34 gold-belt contact or other documented unit boundary; no metallic gold rendering.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "umvukwe-range",
+      "title": "Umvukwe Range Relief Map",
+      "bulletin": "B16",
+      "collection": "Gold Belts",
+      "inventoryCandidates": [
+        {
+          "filename": "B16.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "aae899c520e5690c55e9da9cd1d6c37104b4132ac3b277f039d498419946c1fd",
+          "width": "4175",
+          "height": "5208",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Confirm B16 Umvukwe Range sheet title and portrait scan orientation.",
+      "surfaceFocus": "Use the DEM-derived relief and a verified B16 contact; do not exaggerate peaks.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "wankie-coalfield-1",
+      "title": "Wankie Coalfield 1 Relief Map",
+      "bulletin": "B4",
+      "collection": "Coalfields",
+      "inventoryCandidates": [
+        {
+          "filename": "B04.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "87212657eac7f1a287e18bd088d4b211321853087ac993f1e7ad5d54acd8d35d",
+          "width": "6768",
+          "height": "2551",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B4 historical Wankie Coalfield 1 map; very wide 6768×2551 scan, use approved crop/blank margin rather than stretching.",
+      "surfaceFocus": "Show a B4-specific source feature; never reuse B15 central or B48 Hwange geometry. No invented coal seams.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "wankie-coalfield-central-part",
+      "title": "Wankie Coalfield Central Part Relief Map",
+      "bulletin": "B15",
+      "collection": "Coalfields",
+      "inventoryCandidates": [
+        {
+          "filename": "B15.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "7d19e209da137e558635d700f54f0df65f9427509bb9b00f84ad6fb26783c902",
+          "width": "4075",
+          "height": "4245",
+          "dpi": "300.0 x 300.0"
+        }
+      ],
+      "identityCheck": "Confirm B15 historical Wankie Coalfield central-part sheet, near-square footprint; keep B4 and B48 separate.",
+      "surfaceFocus": "Choose a B15-specific central-part mapped feature, independent of the other Wankie/Hwange editions.",
+      "reviewStatus": "single-candidate-review"
+    },
+    {
+      "id": "west-of-mt-darwin",
+      "title": "West of Mt Darwin Relief Map",
+      "bulletin": "B10",
+      "collection": "Relief Maps",
+      "inventoryCandidates": [
+        {
+          "filename": "B10.TIF",
+          "sourceGroup": "GEOLOGICAL Maps",
+          "sha256": "14a902cc2fde2cd7a753c11b9e5750a974285e30dc7cb2c176b45515bc626413",
+          "width": "6882",
+          "height": "4595",
+          "dpi": "500.0 x 500.0"
+        }
+      ],
+      "identityCheck": "Confirm B10 West of Mt Darwin map and approved westward extent.",
+      "surfaceFocus": "Select a documented B10 feature; no generic Mount Darwin peak or assumed landmark.",
+      "reviewStatus": "single-candidate-review"
+    }
+  ]
+}

@@ -19,7 +19,9 @@ export function getCatalogueProductsByBulletin(bulletinId) {
 export function getRelatedCatalogueProducts(id) {
   const product = getCatalogueProduct(id);
   if (!product) return [];
-  return products.filter((candidate) => candidate._id !== product._id && candidate.parent === product.parent).slice(0, 4);
+  const area = product.area.toLowerCase();
+  const score = (candidate) => (candidate.area.toLowerCase() === area ? 100 : candidate.area.toLowerCase().includes(area) || area.includes(candidate.area.toLowerCase()) ? 50 : 0) + (candidate.children === product.children ? 20 : 0) + (candidate.province === product.province && product.province !== "Zimbabwe" ? 3 : 0);
+  return products.filter((candidate) => candidate._id !== product._id).sort((a,b) => score(b)-score(a)).slice(0,4);
 }
 
 export function getCatalogueCollections() {
@@ -30,14 +32,15 @@ export function getCatalogueCollections() {
 }
 
 export function searchCatalogue(query = "") {
-  const needle = query.trim().toLowerCase();
+  const needle = query.trim().toLowerCase().replace(/\bbulletin\s*(?:no\.?)?\s*b?\s*(\d+)\b/g, "b$1");
   if (!needle) return products;
-  return products.filter((product) =>
-    [product.title, product.description, product.parent, product.children, product.bulletinId, product.copy?.sourceSubject, product.copy?.shortDescription, ...product.tags]
-      .join(" ")
-      .toLowerCase()
-      .includes(needle),
-  );
+  const tokens = needle.replace(/\bb[ -]+(\d+)/g, "b$1").split(/[\s,]+/).filter(Boolean);
+  return products.filter(product => {
+    const text = [product.title, product.description, product.children, product.copy?.sourceSubject, ...product.tags].join(" ").toLowerCase();
+    return tokens.every(token => /^b\d+$/.test(token)
+      ? product.bulletinId.toLowerCase() === token
+      : text.includes(token));
+  });
 }
 
 export function getPricedCatalogueProducts() {

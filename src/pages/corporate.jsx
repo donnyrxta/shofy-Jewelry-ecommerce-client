@@ -1,15 +1,39 @@
+import { FormatGuide } from "@/components/relief/ReliefFormatSelector";
 import Link from "next/link";
 import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
-import { getCatalogueProducts } from "@/data/catalog/catalogue-adapter";
+import { Study } from "@/components/relief/ReliefStudies";
+import { MessagingLink } from "@/components/relief/Campaign";
+import { A3_START_USD, usd } from "@/data/catalog/pricing";
+import { flagship, priceLabel } from "@/data/catalog/discovery";
 
 export default function CorporatePage() {
-  const flagship = getCatalogueProducts()[0];
-  return <ReliefLayout><SEO pageTitle="Corporate Raised Geological Maps for Mines & Consultancies | ZMI" description="Commission source-linked raised printed geological maps for mine offices, consultancies and boardrooms. Tactile A3 map detail with bulletin, area and production confirmation." canonicalPath="/corporate" /><main className="zmi-page"><div className="container">
-    <div className="zmi-page-heading"><p className="zmi-eyebrow">Corporate / consultancy / mine</p><h1>Put the ground behind your work in the room.</h1><p className="zmi-section-lede">A raised printed geological map gives your district or mineral belt a physical presence. Source-linked A3 detail gives geology teams and visitors something to inspect together; the bulletin and area stay attached to the enquiry.</p></div>
-    <section className="zmi-corporate-spec" aria-labelledby="corporate-spec-title"><div><p className="zmi-eyebrow">Spec-sheet brief</p><h2 id="corporate-spec-title">A clear brief for a source-linked map.</h2><p>Start with the catalogue subject closest to your project. Every enquiry keeps the place, bulletin reference and image status visible while final raised geometry, finish and procurement details are confirmed.</p></div><dl><div><dt>Product family</dt><dd>ZMI Relief Maps</dd></div><div><dt>Current listed format</dt><dd>A3 · printed to order</dd></div><div><dt>Starting price</dt><dd>US$400.95 for the current Kwekwe Section</dd></div><div><dt>Procurement</dt><dd>Named enquiry, invoice or PO route to be confirmed</dd></div></dl></section>
-    <section className="zmi-corporate-steps"><p className="zmi-eyebrow">The brief</p><div><article><b>01</b><h2>Ground and source.</h2><p>Send the district, mineral belt, bulletin reference or internal project identifier you want people to see and discuss.</p></article><article><b>02</b><h2>Map and room.</h2><p>Tell us whether the raised print is for a geology office, boardroom, reception or consultancy presentation.</p></article><article><b>03</b><h2>Procurement route.</h2><p>Share the contact, delivery city and whether the enquiry needs an invoice, PO or direct WhatsApp confirmation.</p></article></div></section>
-    <section className="zmi-corporate-cta"><div><p className="zmi-eyebrow">Start with the flagship</p><h2>{flagship.copy.sourceSubject}</h2><p>{flagship.displaySubtitle} · A3 raised printed geological map from US${flagship.priceUsd.toFixed(2)}.</p></div><div className="zmi-actions"><Link className="zmi-button zmi-button-primary" href={`/products/${flagship.slug}`}>View the relief</Link><a className="zmi-button zmi-button-secondary" href="https://wa.me/27660085136">Send a corporate enquiry ↗</a></div></section>
-    <p className="zmi-corporate-note">Public imagery is an illustrative mockup. Final relief geometry, finish, delivery and procurement terms are confirmed before payment or production.</p>
-  </div></main></ReliefLayout>;
+  return <ReliefLayout>
+    <SEO pageTitle="Corporate Geological Relief Maps of Zimbabwe | ZMI" description="Request physical A3 relief maps for a mine office, consultancy or boardroom. Specify the bulletin, quantity, delivery city and procurement requirements." canonicalPath="/corporate" />
+    <main className="zmi-page"><div className="container">
+      <section className="corporate-intro">
+        <div><p className="zmi-eyebrow">Corporate relief maps</p>
+          <h1>Bring the ground into the boardroom.</h1>
+          <p className="lede">Give your team a physical reference for the places you discuss. A3 maps start at <strong>{usd(A3_START_USD)} each</strong>, excluding delivery.</p>
+          <div className="zmi-actions">
+            <MessagingLink className="zmi-button zmi-button-ink" message={`Hello ZMI. I would like a corporate quotation for A3 raised geological maps starting at ${usd(A3_START_USD)} each. Please confirm the source, quantity, specifications, procurement options and delivery.`}>Request a corporate quote</MessagingLink>
+            <Link href="/shop" className="zmi-text-link">Explore Maps</Link>
+          </div>
+        </div>
+        <figure><Study name="gemini-01" eager /><figcaption>Display concept · Final format and finish to be confirmed</figcaption></figure>
+      </section>
+      <section className="brief">
+        <p className="zmi-eyebrow">Your enquiry</p><h2>What to include in your brief.</h2>
+        <div className="order-steps">
+          <article><h3>Area and bulletin</h3><p>Share a name, bulletin reference or nearest town. We check the source artwork and crop for the location.</p></article>
+          <article><h3>Quantity and setting</h3><p>Tell us how many maps you need and where they will be displayed. We’ll confirm the physical specifications.</p></article>
+          <article><h3>Procurement</h3><p>Include your contact, delivery city, target date and invoice or purchase order requirements. We’ll confirm timing and cost before payment.</p></article>
+        </div>
+      </section>
+      <FormatGuide />
+      <div className="custom-panel"><div><h2>{flagship.copy.sourceSubject} · {flagship.bulletinId}</h2><p>A3 raised relief · {priceLabel(flagship)}, excluding delivery.</p></div>
+        <Link className="zmi-button zmi-button-primary" href={`/products/${flagship.slug}`}>View the edition</Link>
+      </div>
+    </div></main>
+  </ReliefLayout>;
 }
