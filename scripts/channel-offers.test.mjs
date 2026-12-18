@@ -10,13 +10,13 @@ test("channel offers preserve the shared product identity while changing the doo
   assert.equal(offers[0].href, "/products/kwekwe-gold-belt");
   assert.match(offers[1].href, /^https:\/\/wa\.me\//);
   assert.equal(offers[2].href, "/corporate");
-  for (const offer of offers) assert.match(`${offer.title} ${offer.detail}`, /Kwekwe|Bulletin|US\$395/);
+  for (const offer of offers) assert.match(`${offer.title} ${offer.detail}`, /Kwekwe|Bulletin|US\$400\.95/);
 });
 
-test("local WhatsApp channel names the selected edition and does not imply a price", () => {
+test("local WhatsApp channel quotes the selected edition at its A3 starting price", () => {
   const product = getCatalogueProduct("chegutu-b44");
   const local = channelOffers(product).find((offer) => offer.id === "local");
   assert.match(local.title, /Chegutu.*B44/);
-  assert.match(local.detail, /Request a price/);
-  assert.doesNotMatch(local.detail + decodeURIComponent(local.href), /400\.95/);
+  assert.match(local.detail, /A3 from US\$400\.95/);
+  assert.match(decodeURIComponent(local.href), /B44.*US\$400\.95/);
 });

@@ -46,11 +46,21 @@ for (const product of getCatalogueProducts()) {
   const schema = graph.find(node => node["@type"] === "Product");
   assert.equal(schema.url, canonical);
   assert.ok(graph.some(node => node["@type"] === "BreadcrumbList"));
-  assert.equal(graph.find(node => node["@type"] === "FAQPage").mainEntity.length, (html.match(/<summary>/g) || []).length - 1);
-  if (!Number.isFinite(product.priceUsd)) {
-    assert.equal(schema.offers, undefined);
-    assert.doesNotMatch(html.match(/<main[\s\S]*?<\/main>/)[0], /400\.95/);
+  assert.equal(graph.find(node => node["@type"] === "FAQPage").mainEntity.length, (html.match(/<summary>/g) || []).length);
+  assert.equal(schema.offers.price, "400.95");
+  assert.equal(schema.offers.priceCurrency, "USD");
+  assert.equal(schema.offers.availability, undefined);
+  const label = "From US$400.95";
+  assert.ok(fact.includes(label), factPath);
+  assert.ok(readFileSync(path.join(out, product.thumbnail), "utf8").includes(label));
+  for (const route of [`products/${product.slug}.html`, `product-details/${product._id}.html`]) {
+    const main = readFileSync(path.join(out, route), "utf8").match(/<main[\s\S]*?<\/main>/)[0];
+    for (const price of [label, "US$780.95", "US$1,950.95"]) assert.ok(main.includes(price), route + " missing " + price);
+    assert.equal((main.match(/type="radio"/g) || []).length, 3);
+    assert.doesNotMatch(main, /Price on request|Price confirmed after request|Ask for a quote on WhatsApp/i);
   }
+  const source = readFileSync(path.join(out, `sources/${product.bulletinId.toLowerCase()}.html`), "utf8");
+  assert.ok(source.includes(label), product.slug);
   assert.ok(html.includes("https://shop.miningintelligence.co.zw/products/" + product.slug));
   for (const image of product.imageURLs) {
     assert.match(image.url, /^\/products\/(identity\/[^/]+\/(cover|format)\.svg|facts\/[^/]+\.svg|mockups\/(hard-rock|coal|mineral)-1200\.webp)$/);

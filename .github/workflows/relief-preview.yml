@@ -1,7 +1,7 @@
 name: Relief storefront checks
 on:
   push:
-    branches: [feat/map-trust-assets-seo-aeo]
+    branches: [feat/map-trust-assets-seo-aeo, main, zmi-relief-maps]
 permissions:
   contents: read
   checks: read
@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   storefront:
+    if: github.ref_name == 'feat/map-trust-assets-seo-aeo'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -53,6 +54,19 @@ jobs:
           retention-days: 2
           if-no-files-found: ignore
       - name: Verify the matching Cloudflare preview and campaign URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-pages-preview.mjs
+
+  release:
+    if: github.ref_name == 'main' || github.ref_name == 'zmi-relief-maps'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Cloudflare and check which build the shop is serving
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/check-pages-preview.mjs

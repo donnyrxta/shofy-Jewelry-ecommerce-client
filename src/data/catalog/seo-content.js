@@ -1,4 +1,4 @@
-import { flagship, priceLabel } from "./discovery.js";
+import { A3_START_USD, SLAB_GUIDE_USD, PLATE_GUIDE_USD, usd } from "./pricing.js";
 
 export const SITE_URL = "https://shop.miningintelligence.co.zw";
 export const ORGANIZATION_ID = "https://miningintelligence.co.zw/#organization";
@@ -10,7 +10,7 @@ export const COMMON_FAQS = [
   ["What does a bulletin number identify?", "The number links an area to its geological source reference. A place can appear in more than one edition. Open the bulletin link on the product page to check the reference."],
   ["Are these photographs of my map?", "No. Catalogue covers identify editions. The other images illustrate format, texture or display ideas. They do not show verified local terrain or a finished ZMI print. Ask to see the proposed crop and relief before ordering."],
   ["Can I request my own area?", "Yes. Send the nearest town or area and, if useful, coordinates. ZMI will check the source artwork and let you know what can be produced."],
-  ["What does a map cost?", `${flagship.copy.sourceSubject} (${flagship.bulletinId}) starts at ${priceLabel(flagship).replace("From ", "")} for A3, excluding delivery. Request a quote for other areas. We confirm the total before payment.`],
+  ["What does a map cost?", `Every catalogue edition starts at ${usd(A3_START_USD)} for the A3 Section. The larger Slab has a guide price of ${usd(SLAB_GUIDE_USD)} and the Plate has a guide price of ${usd(PLATE_GUIDE_USD)}. Ask ZMI to check feasibility and quote these two formats or a custom area. Delivery is separate. We confirm the total before payment.`],
   ["When will my map be made?", "Each map is made to order. ZMI confirms the approved artwork, crop, physical relief, finish and expected production time with you before payment."],
   ["How is delivery arranged?", "Include your delivery city and country in the request. ZMI will confirm available delivery options, cost and timing for your destination."],
   ["How do I pay?", "Send your request on WhatsApp. After agreeing on the map, total and delivery, ZMI sends a manual Linkwa payment link. Adding a map to the basket or opening WhatsApp does not charge you."],

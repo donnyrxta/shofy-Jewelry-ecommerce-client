@@ -1,8 +1,10 @@
+import { FormatGuide } from "@/components/relief/ReliefFormatSelector";
 import Link from "next/link";
 import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
 import { Study } from "@/components/relief/ReliefStudies";
 import { MessagingLink } from "@/components/relief/Campaign";
+import { A3_START_USD, usd } from "@/data/catalog/pricing";
 import { flagship, priceLabel } from "@/data/catalog/discovery";
 
 export default function CorporatePage() {
@@ -12,9 +14,9 @@ export default function CorporatePage() {
       <section className="corporate-intro">
         <div><p className="zmi-eyebrow">Corporate relief maps</p>
           <h1>Bring the ground into the boardroom.</h1>
-          <p className="lede">Give your team a physical reference for the places you discuss. Choose a named Zimbabwean geological bulletin for a made-to-order A3 relief map.</p>
+          <p className="lede">Give your team a physical reference for the places you discuss. A3 maps start at <strong>{usd(A3_START_USD)} each</strong>, excluding delivery.</p>
           <div className="zmi-actions">
-            <MessagingLink className="zmi-button zmi-button-ink" message="Hello ZMI. I would like a corporate quotation for A3 raised geological maps. Please confirm the source, quantity, specifications, procurement options and delivery.">Request a corporate quote</MessagingLink>
+            <MessagingLink className="zmi-button zmi-button-ink" message={`Hello ZMI. I would like a corporate quotation for A3 raised geological maps starting at ${usd(A3_START_USD)} each. Please confirm the source, quantity, specifications, procurement options and delivery.`}>Request a corporate quote</MessagingLink>
             <Link href="/shop" className="zmi-text-link">Explore Maps</Link>
           </div>
         </div>
@@ -28,7 +30,8 @@ export default function CorporatePage() {
           <article><h3>Procurement</h3><p>Include your contact, delivery city, target date and invoice or purchase order requirements. We’ll confirm timing and cost before payment.</p></article>
         </div>
       </section>
-      <div className="custom-panel"><div><h2>{flagship.copy.sourceSubject} · {flagship.bulletinId}</h2><p>A3 raised relief · {priceLabel(flagship)}, excluding delivery. Other areas quoted individually.</p></div>
+      <FormatGuide />
+      <div className="custom-panel"><div><h2>{flagship.copy.sourceSubject} · {flagship.bulletinId}</h2><p>A3 raised relief · {priceLabel(flagship)}, excluding delivery.</p></div>
         <Link className="zmi-button zmi-button-primary" href={`/products/${flagship.slug}`}>View the edition</Link>
       </div>
     </div></main>

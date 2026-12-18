@@ -10,12 +10,12 @@ import {
   searchCatalogue,
 } from "../src/data/catalog/catalogue-adapter.js";
 
-test("catalogue lists only printable maps, with Kwekwe first and as the only priced item", () => {
+test("catalogue lists only printable maps, with Kwekwe first and an explicit price for every A3 edition", () => {
   const products = getCatalogueProducts();
   assert.equal(products.length, 56);
   assert.equal(products[0].slug, "kwekwe-gold-belt");
   assert.equal(products[0].price, 400.95);
-  assert.equal(products.filter((product) => Number.isFinite(product.priceUsd)).length, 1);
+  assert.equal(products.filter((product) => product.priceUsd === 400.95 && product.price === product.priceUsd).length, 56);
   assert.equal(products.some((product) => /bulletin|report|chemical|palaeontology/i.test(product.title)), false);
   for (const product of products) {
     assert.equal(product.productType, "relief-map");

@@ -1,3 +1,4 @@
+import { FormatGuide } from "@/components/relief/ReliefFormatSelector";
 import Link from "next/link";
 import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
@@ -9,7 +10,8 @@ import ReliefFaq from "@/components/relief/ReliefFaq";
 import ReliefStudies, { Study } from "@/components/relief/ReliefStudies";
 import Mark from "@/components/relief/Mark";
 import { getCatalogueProducts } from "@/data/catalog/catalogue-adapter";
-import { flagship, priceLabel, highlights, collections, byCollection } from "@/data/catalog/discovery";
+import { A3_START_USD, usd } from "@/data/catalog/pricing";
+import { flagship, highlights, collections, byCollection } from "@/data/catalog/discovery";
 import { faqSchema, itemListSchema } from "@/data/catalog/seo-content";
 
 const products = getCatalogueProducts();
@@ -69,7 +71,7 @@ function Provenance() {
 
 export default function Home() {
   return <ReliefLayout>
-    <SEO pageTitle="Zimbabwe Geological Relief Maps | ZMI" description={`Explore ${products.length} raised printed geological maps of Zimbabwe. Order a physical A3 edition by area or bulletin. Kwekwe B20 · ${priceLabel(flagship)}.`} schemas={[itemListSchema(highlights), faqSchema()]} />
+    <SEO pageTitle="Zimbabwe Geological Relief Maps | ZMI" description={`Explore ${products.length} raised printed geological maps of Zimbabwe. Physical A3 editions from ${usd(A3_START_USD)}, excluding delivery. Find your area or bulletin.`} schemas={[itemListSchema(highlights), faqSchema()]} />
     <main>
       <ReliefHero product={flagship} />
       <ReliefFeatureStrip count={products.length} format={flagship.size} />
@@ -92,6 +94,7 @@ export default function Home() {
           <p className="image-note">Illustrative settings and format concepts.</p>
         </section>
         <Provenance />
+        <FormatGuide />
       </div>
       <section className="ordering" id="ordering"><div className="container">
         <p className="zmi-eyebrow">How to order</p><h2>Your ground. Made tangible.</h2>

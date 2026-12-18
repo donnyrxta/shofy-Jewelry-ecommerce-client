@@ -1,3 +1,5 @@
+import { restoreBasket } from "@/data/catalog/basket";
+import { startingSubtotal } from "@/data/catalog/pricing";
 import { track } from "@/data/catalog/tracking";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
@@ -7,7 +9,7 @@ const KEY = "01gold_order_request_cart";
 function readCart() {
   try {
     const value = JSON.parse(window.localStorage.getItem(KEY) || "[]");
-    return Array.isArray(value) ? value : [];
+    return restoreBasket(value);
   } catch {
     return [];
   }
@@ -27,7 +29,7 @@ export function CartProvider({ children }) {
 
   useEffect(() => {
     if (!ready) return;
-    try { window.localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* Keep the in-memory basket available. */ }
+    try { window.localStorage.setItem(KEY, JSON.stringify(items.map(({ _id, orderQuantity }) => ({ _id, orderQuantity })))); } catch { /* Keep the in-memory basket available. */ }
   }, [items, ready]);
 
   const value = useMemo(() => {
@@ -44,9 +46,8 @@ export function CartProvider({ children }) {
     const update = (id, quantity) => setItems((current) => current.map((item) => item._id === id ? { ...item, orderQuantity: Math.max(1, Math.min(10, quantity)) } : item));
     const clear = () => setItems([]);
     const quantity = items.reduce((sum, item) => sum + item.orderQuantity, 0);
-    const pricedItems = items.filter((item) => Number.isFinite(item.priceUsd));
-    const subtotal = pricedItems.reduce((sum, item) => sum + item.priceUsd * item.orderQuantity, 0);
-    return { items, add, remove, update, clear, quantity, subtotal, pricedItems, isCartOpen, openCart, closeCart };
+    const subtotal = startingSubtotal(items);
+    return { items, add, remove, update, clear, quantity, subtotal, isCartOpen, openCart, closeCart };
   }, [items, isCartOpen, openCart, closeCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

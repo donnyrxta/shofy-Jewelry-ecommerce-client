@@ -18,7 +18,7 @@ const fields = [
 ];
 
 export default function CheckoutPage() {
-  const { items, pricedItems, subtotal } = useCart();
+  const { items, subtotal } = useCart();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [manual, setManual] = useState(null);
@@ -70,7 +70,7 @@ export default function CheckoutPage() {
         <a className="zmi-text-link" href={manual.url} onClick={() => track("Contact")}>Open WhatsApp</a>
       </div>}
     </form>
-    <aside className="zmi-checkout-summary"><p className="zmi-eyebrow">Request summary</p>{items.length ? <><div className="zmi-checkout-items">{items.map((item) => <div key={item._id}><img src={item.img} width="120" height="90" loading="lazy" alt="" /><p><strong>{item.title || item.displayTitle}</strong><span>{item.selectedFormatName || "The Section"} · {item.bulletinId} · A3 · Qty {item.orderQuantity}</span></p><b>{Number.isFinite(item.priceUsd) ? usd(item.priceUsd * item.orderQuantity) : "On request"}</b></div>)}</div><div className="zmi-checkout-total"><span>Priced items subtotal</span><strong>{pricedItems.length ? usd(subtotal) : "On request"}</strong></div></> : <div className="zmi-checkout-empty"><p>No listed maps in your basket.</p><p>Use the custom-area fields to start a request, or <Link href="/shop">choose a relief map</Link>.</p></div>}<div className="zmi-checkout-assurance"><p><strong>Manual confirmation</strong>Map, production and delivery details are checked before payment.</p><p><strong>No card details</strong>Payment follows through a Linkwa link sent manually.</p></div></aside>
+    <aside className="zmi-checkout-summary"><p className="zmi-eyebrow">Request summary</p>{items.length ? <><div className="zmi-checkout-items">{items.map((item) => <div key={item._id}><img src={item.img} width="120" height="90" loading="lazy" alt="" /><p><strong>{item.title || item.displayTitle}</strong><span>{item.selectedFormatName || "The Section"} · {item.bulletinId} · A3</span><span>{item.orderQuantity} × {usd(item.priceUsd)}</span></p><b>{usd(item.priceUsd * item.orderQuantity)}</b></div>)}</div><div className="zmi-checkout-total"><span>Starting subtotal</span><strong>{usd(subtotal)}</strong></div></> : <div className="zmi-checkout-empty"><p>No listed maps in your basket.</p><p>Use the custom-area fields to start a request, or <Link href="/shop">choose a relief map</Link>.</p></div>}<div className="zmi-checkout-assurance"><p><strong>Manual confirmation</strong>Delivery and custom work are separate. We confirm your total before payment.</p><p><strong>No card details</strong>Payment follows through a Linkwa link sent manually.</p></div></aside>
     </div>
   </div></main></ReliefLayout>;
 }

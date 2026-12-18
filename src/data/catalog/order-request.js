@@ -1,3 +1,4 @@
+import { startingSubtotal, usd } from "./pricing.js";
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const WHATSAPP_NUMBER = "27660085136";
 const MAX_URL_LENGTH = 2000;
@@ -32,6 +33,7 @@ export function buildOrderMessage({ reference, items = [], name, whatsapp, email
     `Order ref: ${reference}`,
     `Attribution: ${utm}`,
     ...items.map((item) => `${item.title || item.displayTitle} · ${item.bulletinId || "Map source"} · ${item.size || "A3"} · Quantity ${item.orderQuantity}${Number.isFinite(item.priceUsd) ? ` · From US$${item.priceUsd.toFixed(2)} each` : " · Price to confirm"}${item.selectedFormatName ? ` · ${item.selectedFormatName}` : ""}`),
+    items.length && items.every(item => Number.isFinite(item.priceUsd)) ? `Starting subtotal: ${usd(startingSubtotal(items))} (maps only, delivery and custom work excluded)` : "",
     customArea.trim() ? `Custom area: ${customArea.trim()}` : "",
     coordinates.trim() ? `Coordinates: ${coordinates.trim()}` : "",
     "",

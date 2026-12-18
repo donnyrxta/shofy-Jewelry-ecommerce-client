@@ -28,7 +28,7 @@ test("the four labelled catalogue destinations partition all public editions exa
 });
 
 test("basket messages, subtotal labels and product schema respect real unit prices and quote-only status", () => {
-  for (const p of [...products, { ...flagship, priceUsd: 123.45 }]) {
+  for (const p of [...products, { ...flagship, priceUsd: 123.45 }, { ...flagship, priceUsd: null }]) {
     const message = buildOrderMessage({ reference: "test", name: "Test", whatsapp: "1234567", deliveryLocation: "Harare", items: [{ ...p, orderQuantity: 2 }] });
     const schema = productSchema(p);
     assert.ok(message.includes(p.title) && message.includes(p.bulletinId));

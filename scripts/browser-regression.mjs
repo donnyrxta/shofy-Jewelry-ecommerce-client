@@ -146,16 +146,43 @@ try {
         if (path === "/shop") {
           const links = await page.locator(".zmi-product-card a").evaluateAll(nodes => nodes.map(node => node.pathname));
           assert(links.length === 56 && new Set(links).size === 56, "shop editions missing or duplicated");
+          const cards = await page.locator(".zmi-product-card").allTextContents();
+          assert(cards.every(card => card.includes("From US$400.95")), "a shop card is missing its price");
           const price = await page.locator(".feature-card div span").first().boundingBox();
           assert(price && price.y + price.height < page.viewportSize().height, "first price is below the fold");
         }
+        if (path.startsWith("/products/")) {
+          const choices = page.locator('input[name="format"]');
+          assert(await choices.count() === 3 && await choices.first().isChecked(), "recommended format not preselected");
+          const labels = await page.locator("fieldset label").allTextContents();
+          assert(["From US$400.95", "US$780.95", "US$1,950.95"].every((price, i) => labels[i].includes(price)), "price ladder incorrect");
+          assert(await page.locator(".related small").count() === 4, "related edition prices missing");
+        }
+        if (process.env.CI && path === "/products/chegutu-b44") await page.locator(".zmi-pdp-purchase").screenshot({path:"review/" + width + "-offer.jpg",quality:85});
+        if (process.env.CI && path === "/") await page.locator("#formats").screenshot({path:"review/" + width + "-formats.jpg",quality:85});
         if (process.env.CI) await page.screenshot({ path: "review/" + width + "-" + (path.slice(1).replaceAll("/", "-") || "home") + ".jpg", fullPage: path === "/", quality: 80 });
         assert(!issues.length, issues.join(" | "));
       });
     }
   }
 
-  await check("FAQ keyboard, search box, collection filters and quote attribution", async () => {
+  await check("premium selections use keyboard-accessible, format-specific enquiries only", async () => {
+    await page.setViewportSize({width:360,height:844});
+    await page.goto(base + "/products/great-dyke?utm_source=facebook&utm_campaign=options", {waitUntil:"networkidle"});
+    await page.locator('input[value="section"]').focus();
+    for (const [format, price] of [["Slab", "780.95"], ["Plate", "1,950.95"]]) {
+      await page.keyboard.press("ArrowDown");
+      const button = page.locator("[data-campaign-whatsapp]");
+      const message = new URL(await button.getAttribute("href")).searchParams.get("text");
+      for (const token of [format, price, "Great Dyke", "B47", "utm_campaign=options"]) assert(message.includes(token), message);
+      assert(!message.includes("400.95") && !await page.locator("[data-add-product]").count(), "enquiry would add the wrong item");
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "format overflow");
+    }
+    await page.locator('input[value="section"]').check();
+    assert(await page.locator("[data-add-product]").isVisible(), "A3 action not restored");
+  });
+
+  await check("FAQ keyboard, search box, collection filters and campaign attribution", async () => {
     await page.goto(base + "/?utm_source=facebook&utm_campaign=zmi", {waitUntil:"networkidle"});
     const summary = page.locator("#questions summary").first();
     await summary.focus();
@@ -171,17 +198,29 @@ try {
     await page.waitForURL(/products\/great-dyke/);
     await page.waitForFunction(() => document.querySelector("[data-campaign-whatsapp]")?.href.includes("facebook"));
     const message = new URL(await page.locator("[data-campaign-whatsapp]").getAttribute("href")).searchParams.get("text");
-    assert(message.includes("B47") && message.includes("utm_campaign=zmi") && !message.includes("400.95"), message);
+    assert(message.includes("B47") && message.includes("utm_campaign=zmi") && message.includes("400.95"), message);
     await page.locator("[data-add-product]").click();
-    assert(await page.locator("[data-cart-drawer]").isVisible(), "quote basket did not open");
+    assert(await page.locator("[data-cart-drawer]").isVisible(), "A3 basket did not open");
     await page.keyboard.press("Escape");
     await page.goto(base + "/cart", {waitUntil:"networkidle"});
     await page.locator(".zmi-cart-row select").last().selectOption("2");
     assert(await page.locator(".zmi-cart-row select").last().inputValue() === "2", "quantity not updated");
   });
 
-  await check("priced and quoted products stay distinct through the prepared WhatsApp handoff", async () => {
+  await check("basket prices refresh on old selections and preserve quantity", async () => {
+    await page.evaluate(() => {
+      const key = "01gold_order_request_cart";
+      const old = JSON.parse(localStorage.getItem(key));
+      localStorage.setItem(key, JSON.stringify(old.map((item,i) => ({...item, priceUsd:i ? null : 0.01}))));
+    });
+    await page.reload({ waitUntil: "networkidle" });
+    assert((await page.locator(".zmi-cart-summary").textContent()).includes("US$1,202.85"), "stale price or quantity");
+    assert((await page.locator(".zmi-cart-row").last().textContent()).includes("US$801.90"), "line total");
+  });
+
+  await check("basket and checkout subtotal match both editions in the WhatsApp handoff", async () => {
     await page.goto(base + "/checkout", { waitUntil: "networkidle" });
+    assert((await page.locator(".zmi-checkout-total").textContent()).includes("US$1,202.85"), "wrong checkout total");
     await page.locator('[name="name"]').fill("QA Example");
     await page.locator('[name="whatsapp"]').fill("+263000000000");
     await page.locator('[name="deliveryLocation"]').fill("Harare");
@@ -191,7 +230,8 @@ try {
     await page.waitForURL(/order-request-sent/);
     const draft = await page.locator("[data-order-fallback]").inputValue();
     assert(draft.includes("B20 · A3 · Quantity 1 · From US$400.95 each"), "Missing flagship");
-    assert(draft.includes("B47 · A3 · Quantity 2 · Price to confirm"), "Mispriced quote");
+    assert(draft.includes("B47 · A3 · Quantity 2 · From US$400.95 each"), "wrong Great Dyke price");
+    assert(draft.includes("Starting subtotal: US$1,202.85") && !draft.includes("Price to confirm"), "wrong draft subtotal");
     assert(draft.includes("utm_source=facebook") && draft.includes("utm_campaign=zmi"), "Missing campaign");
   });
 

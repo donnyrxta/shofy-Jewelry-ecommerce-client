@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useCart } from "./CartContext";
 
 export default function CartDrawer() {
-  const { items, isCartOpen, closeCart, remove, update, pricedItems, subtotal } = useCart();
+  const { items, isCartOpen, closeCart, remove, update, subtotal } = useCart();
   const closeButton = useRef(null);
   const previousFocus = useRef(null);
 
@@ -38,10 +38,10 @@ export default function CartDrawer() {
       {items.length === 0 ? <div className="zmi-cart-empty"><p>Your basket is empty.</p><Link className="zmi-button zmi-button-primary" href="/shop" onClick={closeCart}>Choose a relief map</Link></div> : <>
         <div className="zmi-cart-drawer-items">{items.map((item) => <article className="zmi-drawer-item" key={item._id}>
           <img src={item.img} width="120" height="90" loading="lazy" alt="" />
-          <div><h3>{item.title || item.displayTitle}</h3><p>{item.selectedFormatName || "The Section"} · {item.bulletinId} · A3</p><label>Quantity <select aria-label={`Quantity for ${item.title}`} value={item.orderQuantity} onChange={(event) => update(item._id, Number(event.target.value))}>{Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}</select></label><button className="zmi-text-button" type="button" onClick={() => { remove(item._id); closeButton.current.focus(); }}>Remove</button></div>
-          <strong>{Number.isFinite(item.priceUsd) ? usd(item.priceUsd * item.orderQuantity) : "Price to confirm"}</strong>
+          <div><h3>{item.title || item.displayTitle}</h3><p>{item.selectedFormatName || "The Section"} · {item.bulletinId} · A3</p><p>From {usd(item.priceUsd)} each</p><label>Quantity <select aria-label={`Quantity for ${item.title}`} value={item.orderQuantity} onChange={(event) => update(item._id, Number(event.target.value))}>{Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}</select></label><button className="zmi-text-button" type="button" onClick={() => { remove(item._id); closeButton.current.focus(); }}>Remove</button></div>
+          <strong>{usd(item.priceUsd * item.orderQuantity)}</strong>
         </article>)}</div>
-        <div className="zmi-cart-drawer-foot"><div className="zmi-drawer-subtotal"><span>Priced items subtotal</span><strong>{pricedItems.length ? usd(subtotal) : "On request"}</strong></div><p>This is an order request. Final details are confirmed before a manual Linkwa payment link is sent.</p><Link className="zmi-button zmi-button-primary" href="/checkout" onClick={closeCart}>Continue to order details</Link><Link className="zmi-text-link" href="/cart" onClick={closeCart}>View full basket</Link></div>
+        <div className="zmi-cart-drawer-foot"><div className="zmi-drawer-subtotal"><span>Starting subtotal</span><strong>{usd(subtotal)}</strong></div><p>Delivery is separate. We confirm the total before sending a Linkwa payment link.</p><Link className="zmi-button zmi-button-primary" href="/checkout" onClick={closeCart}>Continue to order details</Link><Link className="zmi-text-link" href="/cart" onClick={closeCart}>View full basket</Link></div>
       </>}
     </aside>
   </div>;

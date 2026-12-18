@@ -191,6 +191,7 @@ summary::-webkit-details-marker { display:none; }
 .zmi-product-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 38px; }
 .zmi-product-grid .zmi-product-card a { display:grid; grid-template-columns:76px minmax(0,1fr); align-items:center; column-gap:18px; min-height:108px; padding-block:14px; border-bottom:1px solid var(--zmi-rule); text-decoration:none; }
 .zmi-page .feature-cards { margin-bottom:36px; }
+.zmi-store .shop-illustrations { margin:-12px 0 10px; }
 .zmi-page .feature-card { aspect-ratio:1.46; }
 .zmi-product-grid .zmi-product-card a:hover { border-color:var(--zmi-ink); }
 .zmi-product-image { grid-row:1/3; display:grid; place-items:center; overflow:hidden; background:#e1e0d7; border-radius:9px; padding:12% 8%; }
@@ -199,7 +200,7 @@ summary::-webkit-details-marker { display:none; }
 .edition-heading { align-self:end; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-top:0; }
 .edition-heading h3 { font-size:1.24rem; line-height:1.22; text-wrap:initial; }
 .edition-heading span { padding:3px 8px; }
-.zmi-product-card p { align-self:start; font-size:.94rem; margin-top:4px; }
+.zmi-product-card p { color:var(--zmi-ink); font-weight:600; align-self:start; font-size:.94rem; margin-top:4px; }
 .zmi-empty-state { padding:clamp(20px,4vw,60px); border-radius:var(--radius); margin-top:30px; background:var(--zmi-surface); }
 .zmi-empty-state p { margin-top:14px; }
 .custom-panel { display:flex; align-items:center; justify-content:space-between; gap:30px; margin-top:var(--space); }
@@ -210,7 +211,7 @@ summary::-webkit-details-marker { display:none; }
 .corporate-intro { grid-template-columns:5fr 6fr; gap:clamp(32px,4vw,65px); }
 .corporate-intro h1 { font-size:clamp(3.1rem,4.8vw,4.7rem); }
 .corporate-intro img { border-radius:var(--radius); object-fit:contain; height:auto; }
-.corporate-intro + .brief,.zmi-source-intro,.zmi-source-products { margin-top:var(--space); }
+.corporate-intro + .brief,.brief + #formats,.zmi-page #formats,.zmi-source-intro,.zmi-source-products { margin-top:var(--space); }
 .brief .order-steps > * { border-top:1px solid #b7b9af; padding-top:22px; }
 .brief .order-steps a { color:var(--zmi-ink); }
 .zmi-corporate-note { margin-top:30px; }
@@ -226,19 +227,16 @@ summary::-webkit-details-marker { display:none; }
 .zmi-pdp-intro h1 span { white-space:nowrap; color:#a44803; }
 .zmi-pdp-intro .zmi-eyebrow { margin-bottom:14px; }
 .zmi-pdp-intro .lede { margin-top:14px; }
-.zmi-detail-price { font-size:clamp(1.6rem,2.2vw,2rem); letter-spacing:-.05em; font-weight:700; line-height:1.12; margin:24px 0 7px; }
 .zmi-detail-actions { display:flex; gap:10px; margin:20px 0 14px; flex-wrap:wrap; }
 .zmi-detail-actions .zmi-button { padding-inline:18px; flex:1 0 auto; }
 .specs,.zmi-source-intro dl { border-top:1px solid var(--zmi-rule); margin-top:24px; }
 .specs div,.zmi-source-intro dl div { border-bottom:1px solid var(--zmi-rule); padding-block:13px; display:flex; gap:12px; justify-content:space-between; font-size:.95rem; }
 .specs dt,.zmi-source-intro dt { color:var(--zmi-muted); font-weight:400; }
 .specs dd,.zmi-source-intro dd { font-weight:600; text-align:right; }
-.format-choice summary { font-size:1rem; }
-.format-choice div { display:flex; align-items:center; gap:8px; justify-content:space-between; font-size:.875rem; }
-.format-choice div:last-child { margin-bottom:14px; }
 .zmi-detail .zmi-faq,.related { margin-top:var(--space); }
 .related > div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:30px; gap:var(--gap); }
 .related a { display:flex; flex-direction:column; align-items:flex-start; gap:10px; border-top:1px solid var(--zmi-rule); padding-top:20px; text-decoration:none; font-size:1.125rem; font-weight:600; line-height:1.25; }
+.related a small { color:var(--zmi-muted); font-weight:500; font-size:.94rem; margin-top:auto; }
 .related a:hover { border-top-color:var(--zmi-ink); }
 
 /* Footer */
@@ -519,7 +517,6 @@ summary::-webkit-details-marker { display:none; }
   .zmi-pdp-intro .zmi-eyebrow { margin-bottom:9px; }
   .zmi-pdp-intro .lede { margin-top:10px; font-size:1rem; line-height:1.42; }
   .zmi-detail-visual { grid-area:auto; }
-  .zmi-detail-price { margin-top:0; }
   .zmi-detail-actions { margin:15px 0; }
   .footer-cols { grid-template-columns:1fr 1fr; gap:30px 12px; }
   .footer-cols > div:last-child { grid-column:1/-1; }
