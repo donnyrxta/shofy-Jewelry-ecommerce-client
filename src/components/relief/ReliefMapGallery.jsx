@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./ReliefMapGallery.module.css";
-import { ZMI_HERO_MEDIA } from "@/data/catalog/media";
+import { ZMI_HERO_MEDIA, studySrcSet } from "@/data/catalog/media";
 import Mark from "./Mark";
 
 const extra = [
@@ -25,12 +25,12 @@ export default function ReliefMapGallery({ product }) {
   const active = assets[selected];
   return <div className={styles.gallery} data-map-gallery>
     <a className={styles.main} href={active.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${active.label} at full size in a new tab`}>
-      <img key={active.url} src={active.url} alt={active.alt} width={active.width || 1200} height={active.height || (active.kind === "reference" ? 800 : 900)} className={styles[active.kind]} loading="eager" />
+      <img key={active.url} src={active.url} srcSet={studySrcSet(active.url, active.width)} sizes="(max-width: 760px) 95vw, 50vw" alt={active.alt} width={active.width || 1200} height={active.height || (active.kind === "reference" ? 800 : 900)} className={styles[active.kind]} loading="eager" />
       <span><Mark name="zoom" size={18} /></span>
     </a>
     <div className={styles.tabs} role="group" aria-label="Product image views">{assets.map((asset, index) =>
       <button key={asset.url} type="button" aria-label={asset.label} title={asset.label} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-        <img src={asset.url} alt="" width="100" height="78" loading="lazy" />
+        <img src={asset.url} srcSet={studySrcSet(asset.url, asset.width)} sizes="100px" alt="" width="100" height="78" loading="lazy" />
       </button>
     )}</div>
     <p className={styles.caption} aria-live="polite"><strong>{active.label}</strong> · {captions[active.kind]}</p>

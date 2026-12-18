@@ -49,7 +49,7 @@ export function buildOrderMessage({ reference, items = [], name, whatsapp, email
   return lines.filter((line, index) => line || lines[index - 1]).join("\n");
 }
 
-export function buildWhatsAppUrl(input) {
+function fitRequest(input) {
   const prefix = `https://wa.me/${WHATSAPP_NUMBER}?text=`;
   const fullMessage = buildOrderMessage(input);
   const fullUrl = `${prefix}${encodeURIComponent(fullMessage)}`;
@@ -72,4 +72,20 @@ export function buildWhatsAppUrl(input) {
   }
   if (best) return best;
   return `${prefix}${encodeURIComponent(buildOrderMessage({ ...input, notes: "", notesTruncated: true }))}`;
+}
+
+// Never drop basket lines if even the required fields exceed a deep link.
+// The customer can still copy the complete request into the same conversation.
+export function prepareWhatsAppOrder(input) {
+  const url = fitRequest(input);
+  const full = buildOrderMessage(input);
+  const prepared = decodeURIComponent(url.split("?text=")[1]);
+  if (url.length >= MAX_URL_LENGTH) {
+    return { url: `https://wa.me/${WHATSAPP_NUMBER}`, message: full, copyRequired: true };
+  }
+  return { url, message: full, copyRequired: false, shortened: full !== prepared };
+}
+
+export function buildWhatsAppUrl(input) {
+  return prepareWhatsAppOrder(input).url;
 }

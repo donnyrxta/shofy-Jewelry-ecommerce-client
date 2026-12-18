@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { searchCatalogue, getCatalogueProducts, getCatalogueProduct } from "../src/data/catalog/catalogue-adapter.js";
 import { byCollection, collections, flagship, highlights, priceLabel, usd } from "../src/data/catalog/discovery.js";
 import { COMMON_FAQS, faqSchema, productSchema } from "../src/data/catalog/seo-content.js";
-import { buildOrderMessage } from "../src/data/catalog/order-request.js";
+import { buildOrderMessage, prepareWhatsAppOrder } from "../src/data/catalog/order-request.js";
 import { attribution, messageWithCampaign } from "../src/data/catalog/attribution.js";
 import { track, permitted } from "../src/data/catalog/tracking.js";
 import { confirmedOutcome } from "./confirmed-outcome.mjs";
@@ -97,6 +97,17 @@ test("intent cannot become a sale and no events leave the preview or an opted-ou
 
 test("all editorial studies exist in the supplied library and are separate from product evidence", () => {
   const source = readFileSync("src/components/relief/ReliefStudies.jsx", "utf8");
-  for (const [, name] of source.matchAll(/^  "([\w-]+)": \[/gm)) assert.ok(existsSync("public/products/media/" + name + ".webp"), name);
+  for (const [, name] of source.matchAll(/^  "([\w-]+)": \[/gm)) {
+    assert.ok(existsSync("public/products/media/" + name + ".webp"), name);
+    for (const width of [192, 640]) assert.ok(existsSync(`public/products/media/responsive/${name}-${width}.webp`), name);
+  }
   for (const p of products) assert.equal(p.mediaAssets.some(asset => asset.url.includes("/media/")), false);
+});
+
+test("oversized WhatsApp requests retain every selection in the manual copy", () => {
+  const input = { reference: "preview", name: "Test", whatsapp: "1234567", deliveryLocation: "Harare", items: products.map(p => ({ ...p, orderQuantity: 2 })) };
+  const result = prepareWhatsAppOrder(input);
+  assert.ok(result.copyRequired);
+  assert.equal(result.url, "https://wa.me/27660085136");
+  assert.ok(input.items.every(item => result.message.includes(item.title + " · " + item.bulletinId)));
 });

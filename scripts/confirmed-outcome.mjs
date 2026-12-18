@@ -1,5 +1,5 @@
 // Offline adapter only. Build payloads from reviewed business records.
- // It is never imported by the browser and does not transmit data.
+// It is never imported by the browser and does not transmit data.
 export function confirmedOutcome({ reference, status, evidenceId, amountUsd, consent }) {
   if (consent !== true || !reference || !evidenceId) return null;
   if (status === "qualified_enquiry") return { event_name: "Lead", event_id: "qualified-" + reference };

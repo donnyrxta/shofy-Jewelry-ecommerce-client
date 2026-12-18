@@ -143,6 +143,12 @@ try {
           }
           return list;
         });
+        if (path === "/shop") {
+          const links = await page.locator(".zmi-product-card a").evaluateAll(nodes => nodes.map(node => node.pathname));
+          assert(links.length === 56 && new Set(links).size === 56, "shop editions missing or duplicated");
+          const price = await page.locator(".feature-card div span").first().boundingBox();
+          assert(price && price.y + price.height < page.viewportSize().height, "first price is below the fold");
+        }
         if (process.env.CI) await page.screenshot({ path: "review/" + width + "-" + (path.slice(1).replaceAll("/", "-") || "home") + ".jpg", fullPage: path === "/", quality: 80 });
         assert(!issues.length, issues.join(" | "));
       });
@@ -172,6 +178,21 @@ try {
     await page.goto(base + "/cart", {waitUntil:"networkidle"});
     await page.locator(".zmi-cart-row select").last().selectOption("2");
     assert(await page.locator(".zmi-cart-row select").last().inputValue() === "2", "quantity not updated");
+  });
+
+  await check("priced and quoted products stay distinct through the prepared WhatsApp handoff", async () => {
+    await page.goto(base + "/checkout", { waitUntil: "networkidle" });
+    await page.locator('[name="name"]').fill("QA Example");
+    await page.locator('[name="whatsapp"]').fill("+263000000000");
+    await page.locator('[name="deliveryLocation"]').fill("Harare");
+    await page.locator('[name="manualPaymentAccepted"]').check();
+    await page.locator('[name="disclaimerAccepted"]').check();
+    await page.locator('.zmi-order-form button[type="submit"]').click();
+    await page.waitForURL(/order-request-sent/);
+    const draft = await page.locator("[data-order-fallback]").inputValue();
+    assert(draft.includes("B20 · A3 · Quantity 1 · From US$400.95 each"), "Missing flagship");
+    assert(draft.includes("B47 · A3 · Quantity 2 · Price to confirm"), "Mispriced quote");
+    assert(draft.includes("utm_source=facebook") && draft.includes("utm_campaign=zmi"), "Missing campaign");
   });
 
   await check("custom-area order reaches the sent page with a copy fallback", async () => {

@@ -15,3 +15,11 @@ export function mediaAssetsForRecord(record) {
   ];
 }
 export function mediaForRecord(record) { return mediaAssetsForRecord(record).map(item => item.url); }
+
+// WebP size variants of supplied illustrations. Originals stay available for zoom.
+export function studySrcSet(url, width) {
+  if (!url.startsWith("/products/media/")) return undefined;
+  const name = url.split("/").pop().replace(".webp", "");
+  return [192, 640].map(w => `/products/media/responsive/${name}-${w}.webp ${w}w`)
+    .concat(`${url} ${width}w`).join(", ");
+}

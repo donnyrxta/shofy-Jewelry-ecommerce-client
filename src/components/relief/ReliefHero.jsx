@@ -1,12 +1,15 @@
 import Link from "next/link";
-import Image from "next/image";
+import Head from "next/head";
 import { useRef } from "react";
-import { ZMI_HERO_MEDIA } from "@/data/catalog/media";
+import { ZMI_HERO_MEDIA, studySrcSet } from "@/data/catalog/media";
 import { priceLabel } from "@/data/catalog/discovery";
 import Mark from "./Mark";
 
 const alt = "A fingertip traces the ridges of a coloured relief map in warm light. Format illustration only.";
-const caption = "Format illustration · Kwekwe terrain unverified";
+const caption = "Format illustration · No verified terrain shown";
+
+const srcSet = studySrcSet(ZMI_HERO_MEDIA, 1120);
+const sizes = "(max-width: 760px) 95vw, (max-width: 1450px) 55vw, 800px";
 
 export default function ReliefHero({ product }) {
   const modal = useRef(null);
@@ -22,7 +25,8 @@ export default function ReliefHero({ product }) {
       </div>
     </div>
     <figure className="zmi-native-hero-thumb">
-      <Image src={ZMI_HERO_MEDIA} width={1120} height={1400} alt={alt} priority />
+      <Head><link rel="preload" as="image" imageSrcSet={srcSet} imageSizes={sizes} /></Head>
+      <img src={ZMI_HERO_MEDIA} srcSet={srcSet} sizes={sizes} width="1120" height="1400" alt={alt} loading="eager" />
       <button type="button" className="zoom-control" aria-haspopup="dialog" aria-label="Enlarge format illustration" onClick={() => modal.current?.showModal()}><Mark name="zoom" size={18} /></button>
       <figcaption>
         <Link href={route} className="hero-offer">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SEO from "@/components/seo";
 import ReliefLayout from "@/components/relief/ReliefLayout";
+import FeaturedEditions from "@/components/relief/FeaturedEditions";
 import ReliefHero from "@/components/relief/ReliefHero";
 import ReliefFeatureStrip from "@/components/relief/ReliefFeatureStrip";
 import ReliefSearch from "@/components/relief/ReliefSearch";
@@ -12,7 +13,6 @@ import { flagship, priceLabel, highlights, collections, byCollection } from "@/d
 import { faqSchema, itemListSchema } from "@/data/catalog/seo-content";
 
 const products = getCatalogueProducts();
-const formatDetails = ["concept-macro", "catalogue-07", "catalogue-11"];
 const spaces = [
   ["Mining professionals", "Bring familiar ground into the conversation.", "zmi-hero", "/shop"],
   ["Corporate teams", "Give geological heritage a presence in the boardroom.", "gemini-01", "/corporate"],
@@ -34,14 +34,8 @@ function Highlights() {
       <Link className="zmi-text-link" href="/shop">Explore All {products.length} Maps</Link>
     </div>
     <div>
-      <div className="feature-cards">{highlights.map((product, index) =>
-        <Link key={product.slug} href={`/products/${product.slug}`} className="feature-card">
-          <Study name={formatDetails[index]} decorative />
-          <span className="bulletin">Bulletin {product.bulletinId}</span>
-          <div><h3>{product.copy.sourceSubject}</h3><span>{priceLabel(product)}</span></div>
-        </Link>
-      )}</div>
-      <p className="image-note">Images illustrate the relief format. Each bulletin identifies a separate map edition.</p>
+      <FeaturedEditions />
+      <p className="image-note">Illustrative details only. The bulletin identifies each map edition.</p>
     </div>
   </section>;
 }
@@ -52,7 +46,7 @@ function Collections() {
     <div>{collections.map(group => {
       const count = byCollection(products, group.id).length;
       return <Link href={`/shop?collection=${group.id}`} key={group.id}>
-        <Study name={group.photo} decorative /><h3>{group.label}</h3><span>{count} editions</span>
+        <Study name={group.photo} sizes="82px" decorative /><h3>{group.label}</h3><span>{count} editions</span>
       </Link>;
     })}</div>
   </section>;
@@ -75,7 +69,7 @@ function Provenance() {
 
 export default function Home() {
   return <ReliefLayout>
-    <SEO pageTitle="Zimbabwe Geological Relief Maps | ZMI" description={`Explore ${products.length} raised printed geological maps of Zimbabwe. Order a physical A3 edition by area or bulletin. Kwekwe B20 from US$${flagship.priceUsd.toFixed(2)}.`} schemas={[itemListSchema(highlights), faqSchema()]} />
+    <SEO pageTitle="Zimbabwe Geological Relief Maps | ZMI" description={`Explore ${products.length} raised printed geological maps of Zimbabwe. Order a physical A3 edition by area or bulletin. Kwekwe B20 · ${priceLabel(flagship)}.`} schemas={[itemListSchema(highlights), faqSchema()]} />
     <main>
       <ReliefHero product={flagship} />
       <ReliefFeatureStrip count={products.length} format={flagship.size} />
@@ -93,7 +87,7 @@ export default function Home() {
         <section aria-labelledby="uses-title">
           <p className="zmi-eyebrow" id="uses-title">At work and at home</p>
           <div className="use-grid">{spaces.map(([name, text, photo, href]) =>
-            <Link key={name} href={href}><figure><Study name={photo} /></figure><h3>{name}</h3><p>{text}</p></Link>)}
+            <Link key={name} href={href}><figure><Study name={photo} sizes="(max-width: 760px) 95vw, 32vw" /></figure><h3>{name}</h3><p>{text}</p></Link>)}
           </div>
           <p className="image-note">Illustrative settings and format concepts.</p>
         </section>
